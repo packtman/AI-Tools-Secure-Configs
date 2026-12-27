@@ -2,9 +2,11 @@
 # Essential security only — suitable for startups and individual developers.
 
 sandbox_mode = "workspace-write"
-approval_policy = "never"
+# Only eligible approval requests go to the reviewer.
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"
 cli_auth_credentials_store = "keyring"
 model = "o4-mini"
 
 [sandbox_workspace_write]
-network_access = true
+network_access = false

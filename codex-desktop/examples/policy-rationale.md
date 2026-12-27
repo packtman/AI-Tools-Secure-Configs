@@ -18,17 +18,9 @@ Every setting below explains **what it does**, **why you should care**, and **th
 
 ---
 
-## `approval_policy`
+## `approval_policy` and `approvals_reviewer`
 
-**What it does:** Controls when the agent pauses to ask for human confirmation before executing actions.
-
-**Why it matters:** Without approval prompts, the agent can execute arbitrary commands autonomously. This is the human-in-the-loop control.
-
-| Environment | Recommended | Reasoning |
-|-------------|-------------|-----------|
-| Regulated | `on-request` | Every write/execute requires explicit approval. |
-| Standard enterprise | `on-request` | Default for most teams. Reads are automatic; writes need approval. |
-| Power users (trusted) | `never` | Only with `workspace-write` sandbox. Accept the risk of autonomous execution within the sandbox. |
+Use `on-request` and select `auto_review` for Baseline and Moderate. Strict requires a user for eligible approvals. Already permitted actions can run without review. App requests have their own defaults and browser controls are independent. Keep the vendor policy intact unless replacing it in full. See [review scope](../../rollout-guide/AUTO-REVIEW.md).
 
 ---
 
@@ -168,7 +160,7 @@ web_search = "cached"
 browser_use = false
 computer_use = false
 memories = false
-codex_hooks = true
+hooks = true
 ```
 
 ### Developer Teams
@@ -183,6 +175,6 @@ browser_use = true
 in_app_browser = true
 computer_use = false
 memories = true
-codex_hooks = true
+hooks = true
 multi_agent = true
 ```

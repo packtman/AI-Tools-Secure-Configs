@@ -1,10 +1,12 @@
 # Codex Desktop App — STRICT configuration
 # For regulated environments (finance, healthcare, government) where AI tool
-# access must be minimized and every action requires explicit human approval.
+# eligible approval requests must go to a person.
 # Deploy to: ~/.codex/config.toml or via managed_config.toml
 
 sandbox_mode = "read-only"
+# Only eligible approval requests go to the reviewer.
 approval_policy = "on-request"
+approvals_reviewer = "user"
 cli_auth_credentials_store = "keyring"
 model = "o4-mini"
 model_reasoning_effort = "high"
@@ -15,13 +17,29 @@ network_access = false
 
 [features]
 browser_use = false
+browser_use_external = false
+browser_use_full_cdp_access = false
 in_app_browser = false
 computer_use = false
 memories = false
-codex_hooks = true
+hooks = true
 multi_agent = false
 undo = false
 shell_snapshot = false
 
 [shell_environment_policy]
 include_only = ["PATH", "HOME"]
+
+# Keep connected app approvals with a person, even during automatic shell review.
+[apps._default]
+approvals_reviewer = "user"
+default_tools_approval_mode = "prompt"
+destructive_enabled = false
+open_world_enabled = false
+enabled = false
+
+[feedback]
+enabled = false
+
+[windows]
+sandbox = "elevated"

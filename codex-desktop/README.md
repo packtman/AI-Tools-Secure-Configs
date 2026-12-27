@@ -80,13 +80,16 @@ Managed defaults set values when Codex launches. Users can change them during a 
 | `workspace-write` | Read/write workspace | Disabled by default | Local development |
 | `danger-full-access` | Full system access | Enabled | **NOT recommended** |
 
-### Approval Policies
+### Approval policies
 
-| Policy | Behavior |
-|--------|----------|
-| `untrusted` | Requires approval for every tool use including reads |
-| `on-request` | Ask before every write/execute; reads are automatic |
-| `never` | No approval required (**use with extreme caution**) |
+`approval_policy = "on-request"` controls when a request can be raised. `approvals_reviewer` routes eligible requests. Actions already permitted in the sandbox may run without review. The `never` policy prevents escalation requests.
+
+| Tier | Reviewer default | Sandbox | Managed reviewer options |
+|---|---|---|---|
+| Baseline and Moderate | `auto_review` | Workspace write, sandbox network off | Automatic or user |
+| Strict | `user` | Read only | User only |
+
+Deploy the matching [requirements file](../codex-desktop/examples/requirements-moderate.toml) to constrain overrides. Both clients share these files. See [review scope, exceptions and rollback](../rollout-guide/AUTO-REVIEW.md).
 
 ### MCP Server Governance
 
@@ -109,7 +112,7 @@ If `mcp_servers` is present but empty, Codex disables all MCP servers.
 | `browser_use` | Browser Use and Browser Agent |
 | `in_app_browser` | In-app browser pane |
 | `computer_use` | Computer Use (macOS only) |
-| `codex_hooks` | Lifecycle hooks |
+| `hooks` | Lifecycle hooks |
 | `multi_agent` | Subagent collaboration |
 | `memories` | Cross-session memory |
 

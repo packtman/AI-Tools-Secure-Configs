@@ -2,6 +2,10 @@
 
 Use this file with the deployable `managed-settings-moderate.json`. Each key explains what it does, why Moderate sets it this way, and what breaks if it is wrong.
 
+## Auto mode
+
+Use `permissions.defaultMode: "auto"` and `autoMode.classifyAllShell: true`. Matching publication commands, WebFetch and remaining MCP calls prompt. Denials remain in force. Plan mode retains manual shell checkpoints. See [pilot checks](../../AUTO-REVIEW.md).
+
 ## `disableAgentView`
 
 **Value:** `true`
@@ -18,21 +22,9 @@ Use this file with the deployable `managed-settings-moderate.json`. Each key exp
 
 ---
 
-## `disableArtifact`
+## `enableArtifact`
 
-**Value:** `true`
-
-**What:** Disables the Artifact tool, which publishes session output as a separately stored web page on claude.ai.
-
-**Why (Moderate tier):** Prevents source code and session-derived data from leaving the repository review workflow through an artifact link.
-
-**What breaks if set to true:** Developers cannot publish interactive artifact pages from Claude Code. Use the organization's approved documentation or review platform instead.
-
-**Strict difference:** Also `true`.
-
-**Baseline difference:** `false`, preserving permission-gated artifact publishing.
-
----
+Moderate and Strict set this to `false` to prevent publishing session content to a shareable page. Baseline leaves it unset.
 
 ## `awaySummaryEnabled`
 
@@ -97,9 +89,9 @@ Use this file with the deployable `managed-settings-moderate.json`. Each key exp
 
 ---
 
-## `forceLoginMethod` / `forceLoginOrgUUID`
+## `requiredMinimumVersion`
 
-**Value:** `"2.1.212"`
+**Value:** `"2.1.345"`
 
 **What:** Blocks Claude Code startup on older clients while leaving update, install, and doctor commands available for recovery.
 
@@ -116,14 +108,14 @@ Use this file with the deployable `managed-settings-moderate.json`. Each key exp
 ### `sandbox.enabled: true`
 OS-level isolation for Bash commands. Defense-in-depth: the sandbox is enforced by the OS (Seatbelt on macOS, bubblewrap on Linux), not by Claude Code itself.
 
-### `sandbox.autoAllowBashIfSandboxed: true`
-Auto-approve sandboxed Bash commands. Reduces prompt fatigue while the sandbox limits blast radius.
+### `sandbox.autoAllowBashIfSandboxed: false`
+Keep sandbox isolation separate from the decision to approve a command.
 
 ### `sandbox.allowUnsandboxedCommands: false`
 Prevents the "try without sandbox" escape hatch. A crafted failure could trick users into approving unsandboxed commands.
 
-### `sandbox.failIfUnavailable: false`
-In Moderate tier, allow work to continue if the sandbox is unavailable (e.g., missing bubblewrap on a new machine). In Strict tier, this is `true` (fail-closed).
+### `sandbox.failIfUnavailable: true`
+Install sandbox prerequisites before rollout. Local clients must stop if isolation fails.
 
 ---
 
@@ -190,12 +182,9 @@ Blocks auto-installation of the Claude Code IDE extension so installs go through
 
 **What:** Keeps every MCP tool call in the foreground instead of automatically moving calls longer than two minutes to background tasks. This control applies to Claude Code 2.1.212 and later.
 
-**Why (Moderate tier):** MCP tools can modify external systems. Keeping a long call visible prevents Claude from starting unrelated work while the external operation is still running. Developers can still press Ctrl+B to background a call intentionally.
+**Why (Moderate tier)**
 
-**What breaks if removed:** Long MCP calls use the vendor default and move to the background after two minutes. The call continues while Claude works on something else, which can create unexpected concurrent side effects.
+The separate `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` also disables manual backgrounding. Keep both controls during a reviewer rollback.
 
-**Strict difference:** Strict sets `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"` instead, removing explicit and automatic backgrounding for Bash, subagent, and MCP work.
-
-**Baseline difference:** Baseline leaves both variables unset and uses the vendor default, including automatic backgrounding for MCP calls longer than two minutes on Claude Code 2.1.212 or later.
 ### `CLAUDE_CODE_DISABLE_FAST_MODE: "1"`
 Session kill switch for Fast mode. Read at startup. The `fastMode` settings key cannot turn Fast mode back on while this is set. Do not set `CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK` or `CLAUDE_CODE_SKIP_FAST_MODE_NETWORK_ERRORS`.

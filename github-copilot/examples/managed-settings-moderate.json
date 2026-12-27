@@ -46,7 +46,8 @@
       "network": {
         "allowLocalNetwork": false
       }
-    }
+    },
+    "learningMode": "deny"
   },
   "remoteControl": {
     "mode": "requireSSO",

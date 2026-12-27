@@ -6,7 +6,7 @@
 # Change to "read-only" for CI/code-review workflows.
 sandbox_mode = "workspace-write"
 
-# Require approval for all command execution.
+# Inherit the reviewer from user or managed settings.
 approval_policy = "on-request"
 
 # Project-specific model pinning.

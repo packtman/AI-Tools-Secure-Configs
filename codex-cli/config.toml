@@ -5,9 +5,9 @@
 # "workspace-write" limits writes to the active workspace and disables network.
 sandbox_mode = "workspace-write"
 
-# Approval policy controls when the agent pauses for human confirmation.
-# "on-request" = ask before every command execution.
+# Only eligible approval requests go to the reviewer.
 approval_policy = "on-request"
+approvals_reviewer = "auto_review"
 
 # Credential storage — "keyring" uses the OS credential store (most secure).
 cli_auth_credentials_store = "keyring"
@@ -18,3 +18,16 @@ model = "o4-mini"
 # Sandbox network settings — disabled by default for security.
 [sandbox_workspace_write]
 network_access = false
+
+# Keep connected app approvals with a person, even during automatic shell review.
+[apps._default]
+approvals_reviewer = "user"
+default_tools_approval_mode = "prompt"
+destructive_enabled = false
+open_world_enabled = false
+
+[feedback]
+enabled = false
+
+[windows]
+sandbox = "elevated"

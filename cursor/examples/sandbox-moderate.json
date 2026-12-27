@@ -2,6 +2,7 @@
   "_comment": "MODERATE Cursor sandbox.json. Deny-by-default network with common package registries and git hosts. Shared build cache on for productivity. Temp writes allowed.",
 
   "type": "workspace_readwrite",
+  "readBoundary": "workspace",
   "disableTmpWrite": false,
   "enableSharedBuildCache": true,
   "additionalReadwritePaths": [],

@@ -1,10 +1,25 @@
 # Codex CLI — MODERATE configuration
-# Balanced for development teams — write access allowed, network off, approval required.
+# Balanced for development teams — write access allowed, network off, automatic review.
 
 sandbox_mode = "workspace-write"
+# Only eligible approval requests go to the reviewer.
 approval_policy = "on-request"
+approvals_reviewer = "auto_review"
 cli_auth_credentials_store = "keyring"
 model = "o4-mini"
 
 [sandbox_workspace_write]
 network_access = false
+
+# Keep connected app approvals with a person, even during automatic shell review.
+[apps._default]
+approvals_reviewer = "user"
+default_tools_approval_mode = "prompt"
+destructive_enabled = false
+open_world_enabled = false
+
+[feedback]
+enabled = false
+
+[windows]
+sandbox = "elevated"

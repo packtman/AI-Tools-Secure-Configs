@@ -153,7 +153,12 @@ Replace `YOUR-ORG` and `YOUR-ORG/YOUR-PLUGIN-MARKETPLACE` before deploy. Never c
 | `deniedMcpServers` | filesystem MCP at `/` | filesystem MCP at `/` | filesystem MCP at `/` | Same concrete disk-exfil block in every tier. |
 | `sandbox.enabled` | omitted | `true` | `true` | CLI sandbox floor for enterprise. Baseline leaves it optional. |
 | `sandbox.allowBypass` | omitted | `false` | `false` | Model cannot request unsandboxed commands. |
-| `sandbox.gitAuth` / `ghAuth` / `allowDevToolAccess` | omitted | omitted | `false` | Strict blocks token injection and registry caches. |
+| `sandbox.learningMode` | omitted | `deny` | `deny` | Enforce Windows restrictions while recording blocked access. |
+| `sandbox.failIfUnavailable` | omitted | `true` | `true` | Stop if local isolation fails. |
+| `sandbox.userPolicy.network.allowOutbound` | omitted | omitted | `false` | Block outbound network from sandboxed commands. |
+| `sandbox.addCurrentWorkingDirectory` | omitted | omitted | `false` | Remove the automatic working directory grant. |
+| `forceRemoteSettingsRefresh` | omitted | omitted | `true` | Require connectivity for fresh policy at startup. |
+| `sandbox.auth.git` / `sandbox.auth.gh` / `allowDevToolAccess` | omitted | omitted | `false` | Strict blocks token injection and registry caches. |
 | `remoteControl.mode` | omitted | `requireSSO` | `disabled` | Strict blocks device-side remote control. Moderate requires SSO. |
 | Org policy MCP availability (companion) | often enabled | enabled | disabled | AI Controls kill switch is separate. Strict can disable MCP entirely. |
 

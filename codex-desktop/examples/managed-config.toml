@@ -6,7 +6,9 @@
 # These values override user config.toml and take effect at launch.
 # Users can change settings during a session; Codex reapplies on restart.
 
+# Only eligible approval requests go to the reviewer.
 approval_policy = "on-request"
+approvals_reviewer = "auto_review"
 sandbox_mode    = "workspace-write"
 web_search      = "cached"
 model           = "o4-mini"
@@ -19,11 +21,27 @@ network_access = false
 
 [features]
 browser_use = false
+browser_use_external = false
+browser_use_full_cdp_access = false
 computer_use = false
-codex_hooks = true
+hooks = true
 
 # OpenTelemetry — point at your corporate OTLP collector
 [otel]
 environment = "prod"
-exporter = "otlp-http"
+# Replace this reserved placeholder with the approved collector before deployment.
+exporter = { otlp-http = { endpoint = "https://collector.example.invalid/v1/logs", protocol = "binary" } }
 log_user_prompt = false
+
+# Keep connected app approvals with a person, even during automatic shell review.
+[apps._default]
+approvals_reviewer = "user"
+default_tools_approval_mode = "prompt"
+destructive_enabled = false
+open_world_enabled = false
+
+[feedback]
+enabled = false
+
+[windows]
+sandbox = "elevated"

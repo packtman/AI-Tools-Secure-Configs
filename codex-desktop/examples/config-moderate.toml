@@ -1,10 +1,12 @@
 # Codex Desktop App — MODERATE configuration
 # For standard enterprise development teams. Allows workspace writes with
-# approval prompts. Network disabled, high-risk features disabled.
+# automatic review. Network disabled, high-risk features disabled.
 # Deploy to: ~/.codex/config.toml or via managed_config.toml
 
 sandbox_mode = "workspace-write"
+# Only eligible approval requests go to the reviewer.
 approval_policy = "on-request"
+approvals_reviewer = "auto_review"
 cli_auth_credentials_store = "keyring"
 model = "o4-mini"
 model_reasoning_effort = "high"
@@ -15,12 +17,27 @@ network_access = false
 
 [features]
 browser_use = false
+browser_use_external = false
+browser_use_full_cdp_access = false
 in_app_browser = false
 computer_use = false
 memories = false
-codex_hooks = true
+hooks = true
 multi_agent = true
 undo = false
 
 [shell_environment_policy]
 include_only = ["PATH", "HOME", "USER", "SHELL", "LANG", "TERM"]
+
+# Keep connected app approvals with a person, even during automatic shell review.
+[apps._default]
+approvals_reviewer = "user"
+default_tools_approval_mode = "prompt"
+destructive_enabled = false
+open_world_enabled = false
+
+[feedback]
+enabled = false
+
+[windows]
+sandbox = "elevated"

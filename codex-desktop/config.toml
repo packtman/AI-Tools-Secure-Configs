@@ -7,9 +7,9 @@
 # in production or shared environments.
 sandbox_mode = "workspace-write"
 
-# Approval policy — "on-request" requires human confirmation before
-# every write/execute operation while allowing automatic reads.
+# Only eligible approval requests go to the reviewer.
 approval_policy = "on-request"
+approvals_reviewer = "auto_review"
 
 # Credential storage — "keyring" uses OS credential store (macOS Keychain,
 # Windows Credential Manager, Linux Secret Service). Avoids plaintext files.
@@ -32,12 +32,27 @@ network_access = false
 # Feature flags — disable high-risk features by default.
 [features]
 browser_use = false
+browser_use_external = false
+browser_use_full_cdp_access = false
 in_app_browser = false
 computer_use = false
 memories = false
-codex_hooks = true
+hooks = true
 multi_agent = true
 
 # Shell environment — only forward essential variables to spawned commands.
 [shell_environment_policy]
 include_only = ["PATH", "HOME", "USER", "SHELL", "LANG", "TERM"]
+
+# Keep connected app approvals with a person, even during automatic shell review.
+[apps._default]
+approvals_reviewer = "user"
+default_tools_approval_mode = "prompt"
+destructive_enabled = false
+open_world_enabled = false
+
+[feedback]
+enabled = false
+
+[windows]
+sandbox = "elevated"

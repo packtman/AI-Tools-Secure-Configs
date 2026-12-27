@@ -1,26 +1,29 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "_comment": "Enterprise managed-settings.json for Claude Code. Deploy to the OS-specific managed settings path. These settings CANNOT be overridden by user, project, or local scopes.",
-
   "permissions": {
     "allow": [
       "Read",
       "Grep",
-      "Glob",
-      "LS",
-      "Diff"
+      "Glob"
     ],
-
     "ask": [
-      "Write",
-      "Edit",
-      "MultiEdit",
-      "Bash",
+      "Bash(git push *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr merge *)",
+      "Bash(npm publish *)",
+      "Bash(pnpm publish *)",
+      "Bash(terraform apply *)",
+      "Bash(kubectl apply *)",
+      "PowerShell(git push *)",
+      "PowerShell(gh pr create *)",
       "WebFetch",
       "mcp__*"
     ],
-
     "deny": [
+      "mcp__github__delete_file",
+      "mcp__github__push_files",
+      "mcp__filesystem__*",
+      "mcp__shell__*",
       "Bash(curl * | bash)",
       "Bash(curl * | sh)",
       "Bash(wget * | bash)",
@@ -31,20 +34,17 @@
       "Bash(rm -rf ~/*)",
       "Bash(chmod 777 *)",
       "Bash(chmod -R 777 *)",
-      "Bash(eval *)",
       "Bash(sudo *)",
       "Bash(su *)",
+      "Bash(eval *)",
+      "Bash(exec *)",
       "Bash(nc *)",
       "Bash(ncat *)",
       "Bash(netcat *)",
       "Bash(python* -c *)",
       "Bash(python* -m http.server*)",
       "Bash(node -e *)",
-      "Bash(ruby -e *)",
-      "Bash(perl -e *)",
-      "Bash(exec *)",
       "Bash(nohup *)",
-      "Bash(setsid *)",
       "Read(./.env)",
       "Read(./.env.*)",
       "Read(./secrets/**)",
@@ -52,9 +52,7 @@
       "Read(./**/*.key)",
       "Read(./**/*.p12)",
       "Read(./**/*.pfx)",
-      "Read(./**/*.jks)",
       "Read(./**/credentials*)",
-      "Read(./**/token*)",
       "Read(~/.ssh/**)",
       "Read(~/.aws/**)",
       "Read(~/.config/gcloud/**)",
@@ -62,13 +60,11 @@
       "Read(~/.kube/config)",
       "Read(~/.docker/config.json)",
       "Read(~/.npmrc)",
-      "Read(~/.pypirc)",
       "Read(~/.gnupg/**)",
       "Read(~/.netrc)",
       "Read(~/.git-credentials)",
       "Read(//etc/shadow)",
       "Read(//etc/passwd)",
-      "Read(//etc/sudoers)",
       "Write(~/.ssh/**)",
       "Write(~/.aws/**)",
       "Write(~/.config/gcloud/**)",
@@ -79,84 +75,149 @@
       "Write(~/.bashrc)",
       "Write(~/.zshrc)",
       "Write(~/.profile)",
-      "Write(~/.bash_profile)",
       "Write(./.env)",
       "Write(./.env.*)",
       "Write(./secrets/**)",
       "Write(./**/*.pem)",
       "Write(./**/*.key)",
+      "Bash(ruby -e *)",
+      "Bash(perl -e *)",
+      "Bash(setsid *)",
+      "Read(./**/*.jks)",
+      "Read(./**/token*)",
+      "Read(~/.pypirc)",
+      "Read(//etc/sudoers)",
+      "Write(~/.bash_profile)",
       "Write(./**/*.p12)",
-      "Write(./**/*.pfx)"
+      "Write(./**/*.pfx)",
+      "Edit(~/.ssh/**)",
+      "Edit(~/.aws/**)",
+      "Edit(~/.config/gcloud/**)",
+      "Edit(~/.azure/**)",
+      "Edit(~/.kube/**)",
+      "Edit(~/.docker/**)",
+      "Edit(~/.gnupg/**)",
+      "Edit(~/.bashrc)",
+      "Edit(~/.zshrc)",
+      "Edit(~/.profile)",
+      "Edit(./.env)",
+      "Edit(./.env.*)",
+      "Edit(./secrets/**)",
+      "Edit(./**/*.pem)",
+      "Edit(./**/*.key)",
+      "Edit(~/.bash_profile)",
+      "Edit(./**/*.p12)",
+      "Edit(./**/*.pfx)",
+      "Read(./**/.env)",
+      "Read(./**/.env.*)",
+      "Edit(./**/.env)",
+      "Edit(./**/.env.*)"
     ],
-
-    "disableBypassPermissionsMode": "disable"
+    "disableBypassPermissionsMode": "disable",
+    "blockReadsOutsideWorkingDirectories": true,
+    "defaultMode": "auto",
+    "blockWritesOutsideWorkingDirectories": true
   },
-
-  "disableAutoMode": "disable",
-
   "allowManagedPermissionRulesOnly": false,
-
   "allowManagedHooksOnly": false,
-
   "allowManagedMcpServersOnly": false,
-
   "disableClaudeAiConnectors": true,
-
   "allowManagedPluginsOnly": false,
-
-  "forceRemoteSettingsRefresh": false,
-
-  "forceLoginMethod": "claudeai",
-
   "disableRemoteControl": true,
-
   "disableSkillShellExecution": false,
-
   "disableDeepLinkRegistration": "disable",
-
   "disableWorkflows": true,
-
   "disableAgentView": true,
-
-  "disableArtifact": true,
-
   "awaySummaryEnabled": false,
-
   "fastMode": false,
-
   "channelsEnabled": false,
-
   "autoMemoryEnabled": false,
-
-  "claudeMd": "",
-
-  "sandbox": {
-    "network": {
-      "allowManagedDomainsOnly": false
-    }
-  },
-
+  "forceRemoteSettingsRefresh": false,
+  "forceLoginMethod": "claudeai",
   "autoUpdatesChannel": "stable",
-
-  "requiredMinimumVersion": "2.1.212",
-
+  "requiredMinimumVersion": "2.1.345",
   "availableModels": [
     "sonnet",
     "haiku",
     "opus"
   ],
-
   "enforceAvailableModels": true,
-
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": false,
+    "allowUnsandboxedCommands": false,
+    "failIfUnavailable": true,
+    "filesystem": {
+      "denyRead": [
+        "~/.ssh",
+        "~/.aws",
+        "~/.gnupg",
+        "//etc/shadow",
+        "//etc/sudoers",
+        "~/.config/gcloud",
+        "~/.azure",
+        "~/.kube",
+        "~/.docker/config.json",
+        "~/.npmrc",
+        "~/.netrc",
+        "~/.git-credentials",
+        "~/**/.env",
+        "~/**/.env.*"
+      ],
+      "denyWrite": [
+        "~/",
+        "//etc/",
+        "//var/"
+      ],
+      "allowWrite": [
+        ".",
+        "/tmp"
+      ],
+      "disabled": false,
+      "allowManagedReadPathsOnly": true
+    },
+    "allowAppleEvents": false,
+    "enableWeakerNetworkIsolation": false,
+    "enableWeakerNestedSandbox": false,
+    "network": {
+      "allowLocalBinding": false,
+      "allowAllUnixSockets": false
+    },
+    "credentials": {
+      "allowPlaintextInject": false
+    }
+  },
   "env": {
     "CLAUDE_CODE_ENABLE_TELEMETRY": "0",
-    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
     "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS": "1",
     "CLAUDE_CODE_DISABLE_FAST_MODE": "1",
     "CLAUDE_CODE_ENABLE_AWAY_SUMMARY": "0",
     "CLAUDE_CODE_IDE_SKIP_AUTO_INSTALL": "1",
     "CLAUDE_CODE_MCP_ALLOWLIST_ENV": "1",
     "CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS": "0",
-    "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB": "1"
-  }
+    "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB": "1",
+    "CLAUDE_CODE_DISABLE_CRON": "1",
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"
+  },
+  "switchModelsOnFlag": false,
+  "cleanupPeriodDays": 30,
+  "browserExternalPageTools": "disabled",
+  "disableMobileSimulatorTools": true,
+  "wslInheritsWindowsSettings": true,
+  "enableAllProjectMcpServers": false,
+  "autoMode": {
+    "classifyAllShell": true
+  },
+  "useAutoModeDuringPlan": false,
+  "skipWebFetchPreflight": false,
+  "enableArtifact": false,
+  "autoContinueAtUsageLimit": false,
+  "attribution": {
+    "sessionUrl": false
+  },
+  "allowedChannelPlugins": [],
+  "syncClaudeAiSkills": false,
+  "disableCommandPluginSources": true,
+  "isolatePeerMachines": true,
+  "crossSessionInbound": "hold"
 }

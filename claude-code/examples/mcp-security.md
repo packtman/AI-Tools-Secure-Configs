@@ -112,7 +112,7 @@ These permissions are **included directly in each Claude Code managed-settings t
 | [Baseline](./managed-settings-baseline.json) | `github.search_repositories`, `github.get_file_contents` | `github.create_issue`, `github.create_pull_request` | Same destructive GitHub and filesystem/shell MCP calls |
 
 - Strict intentionally preserves the previous **deny-all MCP** posture; adding more specific allow or ask rules would not work because deny has precedence.
-- Moderate and Baseline set `permissions.defaultMode: "default"` so unmatched calls follow interactive default-mode permission handling. These are **illustrative per-tool rules, not a comprehensive deny-by-default allowlist**. Review unlisted MCP tools and their effective permissions before rollout.
+- Moderate and Baseline start in `auto`. Explicit MCP decisions above still apply. **Unlisted calls may run without a human prompt.** Inventory the actual tools before rollout. The [enterprise rollout](../../rollout-guide/configs/claude-code/managed-settings-moderate.json) uses a broader `mcp__*` ask rule for remaining tools.
 - The example MCP server name is `github`; replace it with your configured server's actual name and tool IDs. The tier files do not install or approve an MCP server by themselves.
 - If you need a stricter posture with approved exceptions, build a fully scoped server/tool exposure policy or enforce through an MCP gateway, rather than using a blanket `mcp__*` deny alongside narrower allows.
 

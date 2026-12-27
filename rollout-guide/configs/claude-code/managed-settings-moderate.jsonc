@@ -1,28 +1,32 @@
-// Claude Code Managed Settings: MODERATE (Enterprise) Tier
-// Deploy to the OS-specific managed settings path (see ROLLOUT-PLAN.md Section 4.1).
-// Strip comments before deploying as managed-settings.json, or deploy as-is if your
-// tooling supports JSONC. See managed-settings-moderate.comments.md for the deployable
-// rationale reference.
+// Moderate rollout. Deploy the parallel JSON file. See managed-settings-moderate.comments.md.
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-
+  // Keep all MCP calls behind a prompt or denial in this rollout.
   "permissions": {
     "allow": [
       "Read",
       "Grep",
-      "Glob",
-      "LS",
-      "Diff"
+      "Glob"
     ],
+    // Command patterns cover matching syntax only. Also enforce branch and deployment permissions.
     "ask": [
-      "Write",
-      "Edit",
-      "MultiEdit",
-      "Bash",
+      "Bash(git push *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr merge *)",
+      "Bash(npm publish *)",
+      "Bash(pnpm publish *)",
+      "Bash(terraform apply *)",
+      "Bash(kubectl apply *)",
+      "PowerShell(git push *)",
+      "PowerShell(gh pr create *)",
       "WebFetch",
       "mcp__*"
     ],
     "deny": [
+      "mcp__github__delete_file",
+      "mcp__github__push_files",
+      "mcp__filesystem__*",
+      "mcp__shell__*",
       "Bash(curl * | bash)",
       "Bash(curl * | sh)",
       "Bash(wget * | bash)",
@@ -78,157 +82,98 @@
       "Write(./.env.*)",
       "Write(./secrets/**)",
       "Write(./**/*.pem)",
-      "Write(./**/*.key)"
+      "Write(./**/*.key)",
+      "Bash(ruby -e *)",
+      "Bash(perl -e *)",
+      "Bash(setsid *)",
+      "Read(./**/*.jks)",
+      "Read(./**/token*)",
+      "Read(~/.pypirc)",
+      "Read(//etc/sudoers)",
+      "Write(~/.bash_profile)",
+      "Write(./**/*.p12)",
+      "Write(./**/*.pfx)",
+      "Edit(~/.ssh/**)",
+      "Edit(~/.aws/**)",
+      "Edit(~/.config/gcloud/**)",
+      "Edit(~/.azure/**)",
+      "Edit(~/.kube/**)",
+      "Edit(~/.docker/**)",
+      "Edit(~/.gnupg/**)",
+      "Edit(~/.bashrc)",
+      "Edit(~/.zshrc)",
+      "Edit(~/.profile)",
+      "Edit(./.env)",
+      "Edit(./.env.*)",
+      "Edit(./secrets/**)",
+      "Edit(./**/*.pem)",
+      "Edit(./**/*.key)",
+      "Edit(~/.bash_profile)",
+      "Edit(./**/*.p12)",
+      "Edit(./**/*.pfx)",
+      "Read(./**/.env)",
+      "Read(./**/.env.*)",
+      "Edit(./**/.env)",
+      "Edit(./**/.env.*)"
     ],
-    "disableBypassPermissionsMode": "disable"
+    // Do not let a session skip the permission system.
+    "disableBypassPermissionsMode": "disable",
+    "blockReadsOutsideWorkingDirectories": true,
+    "defaultMode": "auto",
+    "blockWritesOutsideWorkingDirectories": true
   },
-
-  // WHAT: When true, ignore user and project permission rules.
-  //   // WHY: Moderate allows teams to add project-specific rules while managed deny still wins.
-  //   // BREAKS IF true: Project allow/ask/deny rules stop applying.
+  // Teams can add project rules. Keep critical denials in this managed file.
   "allowManagedPermissionRulesOnly": false,
-
-  // WHAT: Controls auto mode, which auto-approves tools with background checks.
-  //   // WHY: Auto mode is still a research preview and can approve risky actions.
-  //   // BREAKS IF allow: Tools may run without interactive approval.
-  "disableAutoMode": "disable",
-
-  // WHAT: When true, only managed hooks run.
-  //   // WHY: Moderate lets project hooks aid local quality gates.
-  //   // BREAKS IF true: Project PreToolUse/PostToolUse hooks stop running.
   "allowManagedHooksOnly": false,
-
-  // WHAT: When true, only managed MCP allowlists connect.
-  //   // WHY: Moderate keeps project MCP usable with approval prompts.
-  //   // BREAKS IF true: Project .mcp.json servers will not connect.
   "allowManagedMcpServersOnly": false,
-
-  // WHAT: Blocks remote control of Claude Code sessions.
-  //   // WHY: Prevents external prompt or command injection into a local session.
-  //   // BREAKS IF false: Remote controllers can drive the agent.
-  // WHAT: Stops Claude Code from fetching MCP connectors attached to the user's
-  //      claude.ai account (Drive, Slack, custom connectors, and similar).
-  // WHY: Vendor default is false, so those connectors load even when you have not
-  //      deployed managed-mcp.json. allowManagedMcpServersOnly does not cover this
-  //      path. A true in managed settings cannot be turned back on by project
-  //      settings. Distinct from allowAllClaudeAiMcps, which only applies when
-  //      managed-mcp.json is already deployed (leave that key unset; default false
-  //      keeps exclusive control). Requires Claude Code v2.1.182+.
-  // BREAKS IF REMOVED: Personal claude.ai connectors load into Claude Code and can
-  //      read or send repo data outside the org MCP allowlist. Exception groups
-  //      must omit this key. Session env ENABLE_CLAUDEAI_MCP_SERVERS=false is a
-  //      one-session kill, not a substitute.
+  // Do not inherit connectors from personal accounts.
   "disableClaudeAiConnectors": true,
-
-  // WHAT: Blocks the remote control feature, which allows external tools to send
-  //      commands to Claude Code sessions.
-  // WHY: Remote control could be abused for prompt injection from untrusted sources.
-  // BREAKS IF REMOVED: External tools or scripts could inject prompts into active
-  //      Claude Code sessions.
+  "allowManagedPluginsOnly": false,
   "disableRemoteControl": true,
-
-  // WHAT: Controls deep-link handler registration.
-  //   // WHY: Disable reduces unexpected session starts from untrusted links.
-  //   // BREAKS IF allow: OS handlers may register for Claude Code deep links.
+  "disableSkillShellExecution": false,
   "disableDeepLinkRegistration": "disable",
-
-  // WHAT: Disables dynamic workflows and bundled workflow commands.
-  //   // WHY: Long-running multi-agent workflows need a monitored pilot first.
-  //   // BREAKS IF true: workflow commands and ultracode are unavailable.
   "disableWorkflows": true,
-
-  // WHAT: Turns off background agents and agent view.
-  //   // WHY: Background agents expand unsupervised shell, MCP, and network activity.
-  //   // BREAKS IF true: claude agents, --bg, and /background are unavailable.
   "disableAgentView": true,
-
-  // WHAT: Disables publishing session output as claude.ai Artifacts.
-  //   // WHY: Keeps source and session data out of an extra shareable web surface.
-  //   // BREAKS IF true: Developers cannot publish Artifact pages from Claude Code.
-  "disableArtifact": true,
-
-  // WHAT: Shows a one-line session recap after the user returns.
-  //   // WHY: Recaps can expose sensitive work on shared screens.
-  //   // BREAKS IF false: No automatic away-summary line appears.
   "awaySummaryEnabled": false,
-
-  // WHAT: Forces login through Claude.ai or Console.
-  //   // WHY: Keeps identity inside the managed org path.
-  //   // BREAKS IF wrong: Users may be unable to authenticate.
-  // WHAT: Turns Claude Code Fast mode off for every session.
-  // WHY: Fast mode is a research preview that uses Claude Opus at higher per-token
-  //      cost ($10 / $50 per million tokens on Opus 5 and Opus 4.8). /fast writes
-  //      fastMode: true to user settings and persists across sessions. Moderate
-  //      keeps standard-speed Opus available and blocks this spend path until
-  //      billing, usage-credit, and exception process exist. Pair with
-  //      CLAUDE_CODE_DISABLE_FAST_MODE=1 so --settings cannot turn it back on.
-  //      This is not Codex features.fast_mode: pin both if the org runs both tools.
-  // BREAKS IF SET TO FALSE: /fast stays disabled, the lightning icon does not
-  //      appear, and sessions stay on standard-speed Opus (or the current model).
   "fastMode": false,
-
-  // WHAT: Forces authentication through Claude.ai org accounts (supports SSO).
-  // WHY: Ensures all usage is under your organization's managed identity and billing.
-  //      Prevents personal account usage that bypasses managed settings.
-  // BREAKS IF REMOVED: Users could log in with personal accounts that are not subject
-  //      to your org's policies.
+  "channelsEnabled": false,
+  "autoMemoryEnabled": false,
+  "forceRemoteSettingsRefresh": false,
   "forceLoginMethod": "claudeai",
-
-  // WHAT: Restricts login to one organization UUID.
-  //   // WHY: Blocks personal accounts that bypass managed settings.
-  //   // BREAKS IF wrong UUID: All users are locked out.
+  // Replace with the organization UUID before deployment.
   "forceLoginOrgUUID": "REPLACE_WITH_YOUR_ORG_UUID",
-
-  // WHAT: Restricts auto-updates to a channel.
-  //   // WHY: Stable avoids preview behavior changes mid-rollout.
   "autoUpdatesChannel": "stable",
-
-  // WHAT: Refuses startup when the installed CLI is older than 2.1.212.
-  // WHY: 2.1.212 adds MCP backgrounding controls, 2.1.175 adds enforceAvailableModels.
-  //      The hard floor ensures both the MCP foreground policy and model allowlist
-  //      are understood by every active client.
-  // BREAKS IF TOO HIGH: Developers cannot start Claude Code until IT deploys an
-  //      approved version at or above this floor.
-  // BREAKS IF REMOVED: Older clients can start without the MCP foreground policy.
-  "requiredMinimumVersion": "2.1.212",
-
-  // WHAT: Allowlist of model families users may select for the main session,
-  //      subagents, skills, the advisor, and background agents.
-  // WHY: ANTHROPIC_MODEL, CLAUDE_MODEL, --model, and /model are session
-  //      overrides, not org policy. A managed availableModels list replaces
-  //      user and project entries as of v2.1.175, so developers cannot widen
-  //      it. Keep at least one guaranteed-available family; an empty array
-  //      blocks named models but still leaves the account Default usable.
+  // Upgrade endpoints before enforcing this startup floor.
+  "requiredMinimumVersion": "2.1.345",
+  // Verify that the account and model support auto mode.
   "availableModels": [
     "sonnet",
     "haiku",
     "opus"
   ],
-
-  // WHAT: Extends availableModels to the Default picker option.
-  // WHY: Without this, Default still resolves to the account or org default,
-  //      which can be a model you intended to restrict.
-  //      Requires Claude Code v2.1.175 or later and a non-empty availableModels list.
   "enforceAvailableModels": true,
-  // WHAT: Enforces a minimum CLI version.
-  // WHY: Older versions may not support managed settings or sandbox features.
-  //      Version 2.1.182 is the minimum that honors disableClaudeAiConnectors.
-  "minimumVersion": "2.1.182",
-
-  // WHAT: OS-level filesystem and network isolation for Bash commands.
-  // WHY: Defense-in-depth even if permission rules are bypassed by prompt injection.
+  // Require local isolation even when a classifier approves execution.
   "sandbox": {
     "enabled": true,
-    "autoAllowBashIfSandboxed": true,
+    "autoAllowBashIfSandboxed": false,
     "allowUnsandboxedCommands": false,
-    "failIfUnavailable": false,
+    "failIfUnavailable": true,
     "filesystem": {
       "denyRead": [
         "~/.ssh",
         "~/.aws",
         "~/.gnupg",
         "//etc/shadow",
-        "//etc/sudoers"
+        "//etc/sudoers",
+        "~/.config/gcloud",
+        "~/.azure",
+        "~/.kube",
+        "~/.docker/config.json",
+        "~/.npmrc",
+        "~/.netrc",
+        "~/.git-credentials",
+        "~/**/.env",
+        "~/**/.env.*"
       ],
       "denyWrite": [
         "~/",
@@ -238,38 +183,59 @@
       "allowWrite": [
         ".",
         "/tmp"
-      ]
+      ],
+      "disabled": false,
+      // Prevent lower scopes from adding read exceptions.
+      "allowManagedReadPathsOnly": true
+    },
+    "allowAppleEvents": false,
+    "enableWeakerNetworkIsolation": false,
+    "enableWeakerNestedSandbox": false,
+    "network": {
+      "allowLocalBinding": false,
+      "allowAllUnixSockets": false
+    },
+    "credentials": {
+      "allowPlaintextInject": false
     }
   },
-
-  // WHAT: Environment variables set for all Claude Code sessions.
-  // WHY: Disables telemetry (data minimization), disables auto-memory
-  //      (prevents persistent AI context), keeps long MCP calls in the
-  //      foreground, disables away summaries, and skips IDE auto-install.
+  // Keep agent work in the foreground and limit credential inheritance.
   "env": {
     "CLAUDE_CODE_ENABLE_TELEMETRY": "0",
-    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
     "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS": "1",
+    "CLAUDE_CODE_DISABLE_FAST_MODE": "1",
     "CLAUDE_CODE_ENABLE_AWAY_SUMMARY": "0",
     "CLAUDE_CODE_IDE_SKIP_AUTO_INSTALL": "1",
-
-    // WHAT: Gives stdio MCP servers only Claude Code's safe baseline environment
-    //      plus variables explicitly declared in that server's configuration.
-    // WHY: Prevents an MCP process from inheriting unrelated shell credentials.
     "CLAUDE_CODE_MCP_ALLOWLIST_ENV": "1",
-
-    // WHAT: Turns off automatic backgrounding for MCP calls that exceed two minutes.
-    // WHY: Keeps long external operations visible until they finish or the user cancels.
     "CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS": "0",
-
-    // WHAT: Scrubs sensitive env vars from subprocess (Bash, shell) invocations.
-    // WHY: Prevents leaking credentials via child processes.
     "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB": "1",
-
-    // WHAT: Session kill switch for Fast mode. Read at startup.
-    // WHY: A managed fastMode: false can still be overridden for one session by
-    //      --settings '{"fastMode": true}'. This env turns Fast mode off and the
-    //      settings key cannot turn it back on.
-    "CLAUDE_CODE_DISABLE_FAST_MODE": "1"
-  }
+    "CLAUDE_CODE_DISABLE_CRON": "1",
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"
+  },
+  "switchModelsOnFlag": false,
+  "cleanupPeriodDays": 30,
+  "browserExternalPageTools": "disabled",
+  "disableMobileSimulatorTools": true,
+  "wslInheritsWindowsSettings": true,
+  "enableAllProjectMcpServers": false,
+  "minimumVersion": "2.1.345",
+  // Suspend shell allow rules during auto mode. Explicit asks and denies still apply.
+  "autoMode": {
+    "classifyAllShell": true
+  },
+  // Keep a separate checkpoint while planning.
+  "useAutoModeDuringPlan": false,
+  // Keep the hostname check when the service is unreachable.
+  "skipWebFetchPreflight": false,
+  "enableArtifact": false,
+  "autoContinueAtUsageLimit": false,
+  "attribution": {
+    "sessionUrl": false
+  },
+  "allowedChannelPlugins": [],
+  "syncClaudeAiSkills": false,
+  "disableCommandPluginSources": true,
+  "isolatePeerMachines": true,
+  // Hold messages from other sessions for review.
+  "crossSessionInbound": "hold"
 }

@@ -2,6 +2,10 @@
 
 This directory contains security-hardened configurations for **GitHub Copilot** (Business and Enterprise), targeting organization and enterprise administrators who need to enforce content exclusion, network controls, and feature policies.
 
+## Review and sandbox policy
+
+Keep bypass disabled in all tiers. Moderate and Strict enforce Windows sandbox learning mode `deny`. Strict removes the automatic working-directory grant, Git and GitHub CLI token injection, and outbound sandbox traffic. Test local builds with explicitly provisioned paths and dependencies. Deploy `forceRemoteSettingsRefresh` locally for first startup. Strict requires connectivity to retrieve policy even though sandboxed commands have no outbound access. See the [review guide](../rollout-guide/AUTO-REVIEW.md).
+
 ## What Is Covered
 
 | File | Purpose |

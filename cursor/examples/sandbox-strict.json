@@ -2,6 +2,7 @@
   "_comment": "STRICT Cursor sandbox.json for ~/.cursor/sandbox.json or <repo>/.cursor/sandbox.json. Deny-by-default network. No temp writes. No shared build cache. Team-admin policy can only tighten this further.",
 
   "type": "workspace_readwrite",
+  "readBoundary": "workspace",
   "disableTmpWrite": true,
   "enableSharedBuildCache": false,
   "additionalReadwritePaths": [],

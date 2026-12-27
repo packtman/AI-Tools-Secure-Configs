@@ -1,17 +1,25 @@
-# Codex Desktop App — STRICT admin-enforced requirements
+# Codex CLI and Desktop — STRICT admin-enforced requirements
 # Users CANNOT override these constraints. Deploy via cloud-managed config,
 # macOS MDM, or system file (/etc/codex/requirements.toml).
 # For regulated environments (finance, healthcare, government).
 
-allowed_approval_policies = ["untrusted", "on-request"]
+allowed_approval_policies = ["on-request"]
+allowed_approvals_reviewers = ["user"]
+default_permissions = ":read-only"
 allowed_sandbox_modes = ["read-only"]
 allowed_web_search_modes = []
 allow_appshots = false
 allow_remote_control = false
+# Local system requirements or macOS MDM only. Cloud policy ignores this key.
+cli_auth_credentials_store = "keyring"
 enforce_residency = "us"
 
 # Disable all extended features
 [features]
+apps = false
+enable_mcp_apps = false
+browser_use_external = false
+browser_use_full_cdp_access = false
 browser_use = false
 in_app_browser = false
 computer_use = false
@@ -28,6 +36,7 @@ allow_global_persistent_approval = false
 disable_auto_review = true
 
 [computer_use]
+default_app_access = "deny"
 allow_persistent_approval = false
 
 [in_app_browser]
@@ -36,6 +45,10 @@ allow_external_browser_settings_import = false
 [browser_use.default_origin_policy]
 persistent_approval = false
 uploads = "deny"
+downloads = "deny"
+full_cdp_access = "deny"
+auto_review = "deny"
+access_approval_lifetime = "turn"
 
 # Deny reads to sensitive directories
 [permissions.filesystem]
@@ -46,6 +59,8 @@ deny_read = [
   "~/.aws",
   "~/.config/gcloud",
   ".env",
+  "**/.env",
+  "**/.env.*",
   "**/*.pem",
   "**/*.key",
 ]
@@ -62,3 +77,14 @@ prefix_rules = [
 # No MCP servers allowed
 # (empty mcp_servers table disables all MCP)
 [mcp_servers]
+
+[feedback]
+enabled = false
+
+# Restrict legacy Windows implementations. MXC remains available where supported.
+[windows]
+allowed_sandbox_implementations = ["elevated"]
+
+# Cover named profiles as well as clients that still select sandbox_mode.
+[allowed_permission_profiles]
+":read-only" = true

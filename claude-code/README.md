@@ -2,6 +2,12 @@
 
 This directory contains comprehensive, security-hardened configurations for **Claude Code** (Anthropic's AI coding agent), targeting organization administrators who need to enforce safe tool usage, permission boundaries, sandbox isolation, MCP governance, hooks-based audit logging, and compliance policies.
 
+## Review defaults
+
+Baseline and Moderate start in `auto` on supported interactive clients. Managed `autoMode.classifyAllShell` suspends shell allow rules during auto mode. The sandbox remains required. Matching publication and deployment commands, WebFetch and specified MCP calls still prompt. Strict disables auto and bypass. Review the [pilot checklist](../rollout-guide/AUTO-REVIEW.md) before upgrading.
+
+The general managed template and Moderate rollout prompt for all remaining MCP tools. The tier examples below illustrate narrower rules for a reviewed GitHub server. Choose one policy. Combining them changes precedence.
+
 ## What Is Covered
 
 ### Core Configuration Files
@@ -200,10 +206,10 @@ Claude Code 2.1.212 and later automatically moves a main-conversation MCP call t
 | Tier | Managed `env` control | Workflow effect |
 |------|-----------------------|-----------------|
 | Baseline | None | Vendor default, including automatic MCP backgrounding |
-| Moderate | `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS: "0"` | No implicit MCP backgrounding; intentional Ctrl+B backgrounding remains |
+| Moderate | `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS: "0"` | No implicit MCP backgrounding; the additional background-task lock also disables Ctrl+B |
 | Strict | `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"` | No automatic or explicit Bash, subagent, or MCP background tasks |
 
-Moderate and Strict use `requiredMinimumVersion: "2.1.212"` so clients that do not understand the new MCP control cannot start. Baseline retains the softer `minimumVersion` updater floor. See `examples/settings-rationale.md` and `examples/environment-variables-reference.md` for threat, rollback, and gateway compatibility guidance.
+Moderate and Strict use `requiredMinimumVersion: "2.1.345"` so clients that do not understand the new MCP control cannot start. Baseline retains the softer `minimumVersion` updater floor. See `examples/settings-rationale.md` and `examples/environment-variables-reference.md` for threat, rollback, and gateway compatibility guidance.
 
 ---
 
@@ -236,7 +242,7 @@ Moderate and Strict use `requiredMinimumVersion: "2.1.212"` so clients that do n
 ### Phase 2: Permissions
 - [ ] Deploy `managed-settings.json` with deny rules for dangerous patterns.
 - [ ] Set `disableBypassPermissionsMode: "disable"`.
-- [ ] Set `disableAutoMode: "disable"` (if not using auto mode).
+- [ ] Verify `/permissions`, `/status` and `claude auto-mode config`. Set `disableAutoMode: "disable"` for Strict.
 - [ ] Set `disableWorkflows: true` until dynamic workflows have a pilot and usage monitoring.
 - [ ] Set `fastMode: false` and `CLAUDE_CODE_DISABLE_FAST_MODE=1` until Fast mode has billing, usage-credit, and an exception process. This is not Codex `features.fast_mode`; pin both if the org runs both tools.
 - [ ] Consider `allowManagedPermissionRulesOnly: true` for maximum control.
@@ -255,7 +261,7 @@ Moderate and Strict use `requiredMinimumVersion: "2.1.212"` so clients that do n
 - [ ] Leave `allowAllClaudeAiMcps` unset (default `false`) unless you intentionally load claude.ai connectors beside `managed-mcp.json`.
 - [ ] Consider `allowManagedMcpServersOnly: true` for strict environments.
 - [ ] Set `CLAUDE_CODE_MCP_ALLOWLIST_ENV: "1"` and declare each server's required environment explicitly.
-- [ ] Set the tier-appropriate background task control and test a long MCP call on Claude Code 2.1.212 or later.
+- [ ] Set the tier-appropriate background task control and test a long MCP call on Claude Code 2.1.345 or later.
 
 ### Phase 5: Hooks & Monitoring
 - [ ] Deploy audit logging hooks (PostToolUse).

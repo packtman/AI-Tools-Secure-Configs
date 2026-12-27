@@ -7,6 +7,8 @@
 
 ---
 
+See the [review defaults and pilot checks](AUTO-REVIEW.md) before deploying. The Moderate rollout keeps an MCP ask rule for all remaining tools.
+
 ## Glossary (First-Time Definitions)
 
 | Term | Definition |
@@ -34,7 +36,7 @@
 
 **What to deploy:**
 - Claude Code managed-settings-moderate.json to pilot endpoints
-- Cursor permissions-moderate.json + settings.json to pilot endpoints
+- Cursor permissions-moderate.json, sandbox-moderate.json and settings.json to pilot endpoints
 - GitHub Copilot org policy (Moderate) scoped to a pilot team
 - GitHub Copilot `managed-settings-moderate.json` as `copilot/managed-settings.json` in `.github-private` (MCP allowlist + plugin catalog + YOLO disabled)
 
@@ -94,11 +96,10 @@
 | 11 | GitHub Copilot Enterprise/Business seats provisioned for pilot teams | IT Ops | [ ] |
 | 12 | Firewall rules drafted for Copilot hostname blocking (not yet applied) | Network | [ ] |
 | 13 | Linux onboarding script tested on Ubuntu, Fedora, and any other distros in use | IT Ops | [ ] |
-| 14 | Minimum tool versions enforced: Claude Code >= 2.1.212, Copilot Chat >= 0.17 | IT Ops | [ ] |
-| 15 | Claude Code background policy tested on 2.1.212 or later: a long MCP call stays in the foreground under Moderate | IT Ops | [ ] |
+| 14 | Minimum tool versions enforced: Claude Code >= 2.1.345, Cursor >= 3.23, Copilot Chat >= 0.17 | IT Ops | [ ] |
+| 15 | Claude Code background policy tested on 2.1.345 or later: a long MCP call stays in the foreground under Moderate | IT Ops | [ ] |
 | 16 | Every approved stdio MCP server declares its required environment; no server depends on ambient shell credentials | Security | [ ] |
 | 17 | Claude Code model allowlist reviewed: `availableModels` families match what the org is licensed and willing to run | Security | [ ] |
-| 14 | Minimum tool versions enforced: Claude Code >= 2.1.182, Copilot Chat >= 0.17 | IT Ops | [ ] |
 
 ---
 
@@ -118,21 +119,19 @@ Starting [DATE], we are rolling out security configurations for Claude Code, Cur
 
 **What changes:**
 
-1. **Claude Code**: Write, edit, and shell commands now require your approval before running. You will see a prompt asking "Allow this action?" Read-only operations (searching, reading files, listing directories) still run automatically. Dynamic workflows, background agents, and Artifact publishing are disabled in the Moderate tier until IT completes a monitored pilot. MCP calls stay in the foreground even when they run longer than two minutes, so you can see when an external operation is still active. Model selection is limited to Sonnet, Haiku, and Opus. Default in `/model` follows that list. Fable and other unlisted families are not available.
-1. **Claude Code**: Write, edit, and shell commands now require your approval before running. You will see a prompt asking "Allow this action?" Read-only operations (searching, reading files, listing directories) still run automatically. Dynamic workflows and Fast mode (`/fast`, the lightning-speed Opus path) are disabled in the Moderate tier until IT completes a pilot.
-1. **Claude Code**: Write, edit, and shell commands now require your approval before running. You will see a prompt asking "Allow this action?" Read-only operations (searching, reading files, listing directories) still run automatically. Dynamic workflows are disabled in the Moderate tier until IT completes a pilot for long-running, parallel agent work. MCP connectors from your personal claude.ai account (Drive, Slack, custom connectors) will not load. Use org-approved MCP servers from IT, or a project `.mcp.json` that you approve in the prompt.
+1. **Claude Code** uses auto mode for routine work. Review prompts for publication, deployment, web fetches and MCP calls. Background agents, dynamic workflows, Fast mode, personal connectors and artifact publishing remain disabled.
 
-2. **Cursor**: Only safe, read-only terminal commands auto-run (like `git status`, `npm test`, `npm run lint`). Other commands will ask for your approval. Build commands like `npm run build` and `go test` are included in the allowlist.
+2. **Cursor** uses Auto-review with workspace read controls. Review requests to access files outside the project.
 
 3. **GitHub Copilot**: Web/Bing search is disabled in Copilot Chat. Content exclusion rules now prevent Copilot from reading `.env` files, secrets directories, and cryptographic keys. Completions are disabled for `.ini` and `.properties` files.
 
 **What will feel different:**
-- You will be prompted more often when Claude Code wants to run shell commands or edit files. This is intentional.
+- Routine local work may proceed silently. Inspect the diff and test results before merging.
 - Claude Code workflow commands, workflow keyword triggers, and ultracode are unavailable in the Moderate tier.
-- Claude Code versions older than 2.1.212 will ask you to update and will not start. IT will deploy the approved version before the policy reaches your device.
+- Claude Code versions older than 2.1.345 will ask you to update and will not start. IT will deploy the approved version before the policy reaches your device.
 - Claude Code background agents (`claude agents`, `--bg`, `/background`) are unavailable. Keep work in the foreground session.
 - Claude Code cannot publish Artifacts to claude.ai. Use your team's approved docs or review system instead.
-- Long MCP calls no longer move to the background automatically. Press Ctrl+B only when you intentionally want the current call to continue in the background.
+- Long MCP calls no longer move to the background automatically. Manual backgrounding is also disabled.
 - Local MCP servers receive only a safe baseline environment and variables declared for that server. IT will migrate approved server credentials to explicit secrets-manager references before rollout.
 - The Claude Code IDE extension will not auto-install. Use the approved software catalog or MDM package.
 - Claude Code `/model`, `--model`, and `ANTHROPIC_MODEL` cannot select a family outside the org allowlist. Default remaps to the first allowed family.
@@ -165,7 +164,7 @@ Restart Claude Code after removal. Settings revert to user/project defaults imme
 
 If using server-managed settings (Admin Console): navigate to Claude.ai Admin Settings, remove or reset the managed settings JSON. Changes propagate on next CLI startup.
 
-To roll back only the background task change, remove `env.CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS` from Moderate or `env.CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` from Strict, redeploy the same MDM profile or Admin Console policy, then restart Claude Code. Do not remove the other permission, sandbox, or identity controls. If 2.1.212 itself causes the incident, restore the prior tested `requiredMinimumVersion` value or remove that key temporarily, then deploy the previously approved client version.
+Review the [rollback procedure](AUTO-REVIEW.md#rollback) before changing the reviewer. Keep both background-task controls in place.
 
 If `env.CLAUDE_CODE_MCP_ALLOWLIST_ENV` causes an approved MCP server outage, first add that server's required variables to its managed `env`. Remove the isolation key only as a time-bounded incident rollback, redeploy the policy, restart Claude Code, and notify developers that local MCP servers may temporarily receive their full shell environment.
 For a targeted Fast mode rollback, remove `fastMode` and `env.CLAUDE_CODE_DISABLE_FAST_MODE` from managed settings (or the `65-fast-mode.json` drop-in). Also confirm the Owner toggle at Claude.ai Admin Settings > Claude Code if you still need the console-level disable. Restart Claude Code and confirm `claude config list --managed` no longer reports those keys. `/fast` then follows the Owner toggle and user settings.
@@ -227,6 +226,8 @@ See file: [`rollout-guide/configs/claude-code/managed-settings-moderate.comments
 
 ### 2.3 Cursor: `permissions-moderate.json`
 
+Deploy [sandbox-moderate.json](../cursor/examples/sandbox-moderate.json) as `~/.cursor/sandbox.json` and enforce Workspace reads in the dashboard on Cursor 3.23 or later.
+
 See file: [`rollout-guide/configs/cursor/permissions-moderate.jsonc`](configs/cursor/permissions-moderate.jsonc)
 
 ### 2.4 Cursor: `settings.json`
@@ -259,22 +260,23 @@ Full Copilot managed-settings rollout (plan, MDM paths, validation, workflow not
 
 | Setting | Baseline | Moderate | Strict | Reason for Difference |
 |---------|----------|----------|--------|----------------------|
-| `permissions.allow` | Read, Grep, Glob, LS, Diff, Write, Edit, MultiEdit, WebFetch | Read, Grep, Glob, LS, Diff | Read, Grep, Glob, LS | Strict removes Diff from auto-allow; Moderate removes write/exec tools from auto-allow |
-| `permissions.ask` | Bash, mcp__* | Write, Edit, MultiEdit, Bash, WebFetch, mcp__* | Diff, Write, Edit, MultiEdit, Bash, WebFetch | Strict has no MCP in ask (all denied); Moderate requires approval for writes |
+| `permissions.allow` | Read tools and two GitHub reads | Read tools only in rollout | Read tools only | The separate Moderate example also allows GitHub metadata lookup |
+| `permissions.ask` | Selected commands, web and GitHub writes | Selected commands, web and all remaining MCP calls in rollout | Edits, shell and web | Retain checkpoints where they matter |
 | `permissions.deny` (shell patterns) | curl\|bash, rm -rf, sudo, eval, nc, python -m http.server | Same + chmod 777, exec, nohup, python -c, node -e | Same + ALL curl, ALL wget, ALL rm, ALL chmod, ALL chown, setsid, ruby -e, perl -e, php -r | Strict blocks entire command families, not just dangerous arguments |
 | `permissions.deny` (read patterns) | .env, *.pem, *.key, ~/.ssh, ~/.aws, ~/.gnupg, /etc/shadow | Same + credentials*, ~/.config/gcloud, ~/.azure, ~/.kube, ~/.docker, ~/.npmrc, ~/.netrc, ~/.git-credentials, /etc/passwd | Same + *.jks, *.keystore, *secret*, *token*, ~/.pypirc, /etc/sudoers, /etc/ssl/private | Each tier adds more credential file patterns |
-| `disableBypassPermissionsMode` | Not set | `"disable"` | `"disable"` | Moderate and Strict both block the dangerous skip-permissions flag |
+| `disableBypassPermissionsMode` | `"disable"` | `"disable"` | `"disable"` | Prevent skipping permission checks |
 | `allowManagedPermissionRulesOnly` | `false` | `false` | `true` | Strict prevents any user/project override of permission rules |
-| `disableAutoMode` | `"allow"` | `"disable"` | `"disable"` | Moderate disables auto mode (research preview, unreliable safety classifier) |
+| `permissions.defaultMode` | `auto` | `auto` | `default` | Keep classifier review distinct from bypass |
+| `disableAutoMode` | Omitted | Omitted | `"disable"` | Strict keeps manual review |
 | `disableWorkflows` | `false` | `true` | `true` | Baseline allows dynamic workflows with local confirmation; Moderate and Strict block research-preview long-running workflows until admins define rollout controls |
 | `disableAgentView` | `false` | `true` | `true` | Baseline allows background agents; Moderate and Strict keep agent work in the foreground |
-| `disableArtifact` | `false` | `true` | `true` | Baseline keeps permission-gated Artifact publishing; Moderate and Strict block claude.ai Artifact pages |
+| `enableArtifact` | Omitted | `false` | `false` | Block publishing session data |
 | `disableBundledSkills` | Not set | Not set | `true` | Only Strict removes bundled skills so orchestration is limited to reviewed custom or managed skills |
 | `fileCheckpointingEnabled` | Not set (default `true`) | Not set (default `true`) | `false` | Strict minimizes local source snapshots used by `/rewind` |
 | `awaySummaryEnabled` | `true` | `false` | `false` | Moderate and Strict hide return-to-terminal recaps that can expose sensitive work |
-| `requiredMinimumVersion` | Not set (uses soft `minimumVersion`) | `"2.1.212"` | `"2.1.212"` | Enterprise tiers hard-block startup on older clients that lack current controls |
+| `requiredMinimumVersion` | Not set (uses soft `minimumVersion`) | `"2.1.345"` | `"2.1.345"` | Enterprise tiers hard-block startup on older clients that lack current controls |
 | `CLAUDE_CODE_MCP_ALLOWLIST_ENV` | `"1"` | `"1"` | `"1"` | Every tier prevents local MCP servers from receiving unrelated shell credentials; required values must be declared per server |
-| Background task control | Not set, vendor default | `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS="0"` | `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS="1"` | Moderate blocks implicit MCP concurrency but preserves Ctrl+B; Strict removes every Bash, subagent, and MCP background path |
+| Background task control | Vendor defaults | Foreground | Foreground | Keep long operations visible |
 | `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` | Not set | `"1"` | `"1"` | Moderate and Strict keep Bash, subagent, and MCP work visible in the foreground |
 | `CLAUDE_CODE_IDE_SKIP_AUTO_INSTALL` | Not set | `"1"` | `"1"` | Enterprise tiers require IDE extension installs through the approved software channel |
 | `CLAUDE_CODE_AUTO_CONNECT_IDE` | Not set | Not set | `"false"` | Strict requires deliberate IDE attachment from an external terminal |
@@ -287,19 +289,20 @@ Full Copilot managed-settings rollout (plan, MDM paths, validation, workflow not
 | `disableClaudeAiConnectors` | Unset | `true` | `true` | Moderate and Strict stop fetching MCP connectors from the signed-in claude.ai account. Baseline leaves personal connectors available after the normal MCP approval prompt. Distinct from `allowAllClaudeAiMcps` (leave unset). Requires Claude Code 2.1.182+ |
 | `forceRemoteSettingsRefresh` | Not set | Not set | `true` | Strict fails-closed if managed settings cannot be fetched |
 | `disableRemoteControl` | `false` | `true` | `true` | Both Moderate and Strict block external prompt injection via remote control |
-| `sandbox.enabled` | Not set | `true` | `true` | OS-level isolation in both enterprise tiers |
-| `sandbox.autoAllowBashIfSandboxed` | Not set | `true` | `false` | Moderate auto-approves sandboxed commands for productivity; Strict still requires approval |
-| `sandbox.failIfUnavailable` | Not set | `false` | `true` | Strict refuses to run if sandbox cannot start |
+| `sandbox.enabled` | `true` | `true` | `true` | Isolate shell commands |
+| `sandbox.autoAllowBashIfSandboxed` | `false` | `false` | `false` | Sandboxing alone grants no approval |
+| `sandbox.failIfUnavailable` | `true` | `true` | `true` | Require local isolation |
 | `sandbox.network.allowManagedDomainsOnly` | Not set | `false` (users approve new domains) | `true` | Strict locks network egress to managed allowlist |
-| `autoMemoryEnabled` | Not set | Not set | `false` (disabled) | Strict prevents persistent AI memory across sessions |
+| `autoMemoryEnabled` | Unset | `false` | `false` | Reduce persistent state |
 | `forceLoginMethod` | Not set | `"claudeai"` | `"claudeai"` | Enterprise tiers force org-managed login |
 | `forceLoginOrgUUID` | Not set | Set to org UUID | Set to org UUID | Prevents personal account usage |
-| Version floor | `minimumVersion="2.1.38"` (updater floor only) | `requiredMinimumVersion="2.1.212"` | `requiredMinimumVersion="2.1.212"` | Enterprise tiers block outdated clients from starting so the background policy is supported; Baseline does not hard-block startup |
+| Version floor | `minimumVersion="2.1.345"` (updater floor only) | `requiredMinimumVersion="2.1.345"` | `requiredMinimumVersion="2.1.345"` | Enterprise tiers block outdated clients from starting so the background policy is supported; Baseline does not hard-block startup |
 
 ### 3.2 Cursor
 
 | Setting | Baseline | Moderate | Strict | Reason for Difference |
 |---------|----------|----------|--------|----------------------|
+| Read Controls | System | Workspace | Workspace, no user extensions | Restrict access outside the project |
 | Run Mode default | Auto-review | Auto-review | Allowlist | Strict prefers deterministic allowlists over classifier judgment |
 | Run Everything | Disabled | Disabled | Disabled | Unattended full autonomy is never acceptable on org devices |
 | `terminalAllowlist` length | ~48 commands (build, install, dev server included) | ~35 commands (read-only + test/lint/build) | ~11 commands (read-only + git status/diff/log only) | Each tier removes more auto-approved commands |
@@ -336,6 +339,11 @@ Full Copilot managed-settings rollout (plan, MDM paths, validation, workflow not
 | `allowedMcpServers` | omitted (all except deny) | GitHub Copilot MCP URL | `[]` (built-in only) | GA 2026-08-06. Empty array blocks non-built-in MCP. Cloud agent does not enforce this key. |
 | `deniedMcpServers` | filesystem MCP at `/` | filesystem MCP at `/` | filesystem MCP at `/` | Deny wins. Blocks a root-disk filesystem MCP in every tier. |
 | `strictKnownMarketplaces` | omitted | org GitHub marketplace repo | `[]` (lockdown) | Agent Plugins 1.0 GA 2026-08-12. Empty array blocks all plugin catalogs. |
+| `sandbox.learningMode` | omitted | `deny` | `deny` | Enforce Windows restrictions while recording blocked access. |
+| `sandbox.failIfUnavailable` | omitted | `true` | `true` | Stop if local isolation fails. |
+| `sandbox.userPolicy.network.allowOutbound` | omitted | omitted | `false` | Block outbound network from sandboxed commands. |
+| `sandbox.addCurrentWorkingDirectory` | omitted | omitted | `false` | Remove the automatic working directory grant. |
+| `forceRemoteSettingsRefresh` | omitted | omitted | `true` | Require connectivity for fresh policy at startup. |
 | `sandbox.enabled` (Copilot CLI) | omitted | `true` | `true` | Defense in depth if CLI is later enabled. Native MDM is not available on Linux. |
 
 ---
@@ -372,39 +380,19 @@ Full Copilot managed-settings rollout (plan, MDM paths, validation, workflow not
 #### Alternative: Server-Managed Settings (No MDM Required)
 1. Navigate to Claude.ai -> Admin Settings -> Claude Code -> Managed Settings
 2. Paste the JSON config into the editor
-3. Requires Claude for Teams or Enterprise plan. Server-managed delivery starts at Claude Code 2.1.38, while this Moderate/Strict policy requires 2.1.212.
+3. Requires Claude for Teams or Enterprise plan. Server-managed delivery starts at Claude Code 2.1.38, while this Moderate/Strict policy requires 2.1.345.
 4. Settings are fetched on each CLI startup (no file deployment needed)
 
 #### Validation
 
 ```bash
-# Verify managed settings are loaded
-claude config list --managed
-
-# Check that bypass mode is blocked
-claude --dangerously-skip-permissions
-# Expected: error message indicating bypass mode is disabled
-
-# Verify a denied command is blocked
-# In a Claude Code session, ask it to run: curl https://example.com | bash
-# Expected: the tool call is denied without prompting
-
-# Check version meets the hard floor used by Moderate and Strict
-# Verify Fast mode is off
-claude config list --managed
-# Expected: fastMode=false and env includes CLAUDE_CODE_DISABLE_FAST_MODE=1
-
-# In a Claude Code session, run: /fast
-# Expected: Fast mode stays off (disabled by managed settings or organization)
-
-# Check version meets minimum
+# Confirm the client and effective classifier rules before using a disposable repo.
 claude --version
-# Expected: version >= 2.1.212
-
-# Confirm agent view and artifacts are disabled under managed policy
-# In a Claude Code session, try: /background or ask to publish an Artifact
-# Expected: the feature is unavailable or blocked by managed settings
-# Expected: version >= 2.1.182 (needed for disableClaudeAiConnectors)
+# Expected version 2.1.345 or later
+claude auto-mode config
+# Inspect /status, /permissions and /sandbox inside an interactive session.
+# Verify the managed deny and ask rules with the pilot cases in AUTO-REVIEW.md.
+# Check that /fast, /background and Artifact publication are unavailable.
 
 # Verify org login
 claude auth status
@@ -413,11 +401,10 @@ claude auth status
 # Verify claude.ai connectors are off
 # In a Claude Code session, run /mcp
 # Expected: no Drive, Slack, or other claude.ai account connectors listed
-# Also check: claude config list --managed | grep disableClaudeAiConnectors
-# Expected: true
+
 ```
 
-On Claude Code 2.1.212 or later, start a test MCP call that runs for more than two minutes. Under Moderate it must remain in the main conversation. Pressing Ctrl+B should still background it intentionally. Under Strict, Ctrl+B and `run_in_background` must be unavailable. Run `/doctor` if the result differs, because invalid managed `env` entries are reported there.
+On Claude Code 2.1.345 or later, start a test MCP call that runs for more than two minutes. Under Moderate it must remain in the main conversation. Under both Moderate and Strict, Ctrl+B and `run_in_background` must be unavailable. Run `/doctor` if the result differs, because invalid managed `env` entries are reported there.
 
 For each approved stdio MCP server, remove a harmless test variable from the server's configured `env`, start Claude Code, and confirm the server does not receive the ambient shell value. Restore the variable explicitly in the test server configuration and confirm it starts. Never use a real token for this validation.
 
@@ -439,7 +426,7 @@ For each approved stdio MCP server, remove a harmless test variable from the ser
 | Secrets detected in diff (PostToolUse hook) | High | Credential may have been written to a file |
 | Config change detected (ConfigChange hook) | Medium | Someone modified project-level settings |
 | Bypass mode attempted | High | User tried `--dangerously-skip-permissions` |
-| MCP call overlaps a later write after two minutes | High | Moderate background policy may be missing or an endpoint may be below 2.1.212 |
+| MCP call overlaps a later write after two minutes | High | Moderate background policy may be missing or an endpoint may be below 2.1.345 |
 | Stdio MCP server receives an undeclared test variable | Critical | Environment isolation policy is missing or not enforced |
 
 ---
@@ -528,7 +515,7 @@ Commit `.cursor/rules/security.mdc` to each repository. This provides security i
 
 # Verify terminal allowlist
 # In Cursor Agent mode, ask it to run: rm -rf node_modules
-# Expected: Cursor asks for approval (not in allowlist)
+# Record the sandbox or reviewer decision. An allowlist miss alone need not prompt.
 
 # Verify allowed commands run without prompt
 # Ask Cursor to run: git status
@@ -685,15 +672,15 @@ GitHub also supports audit log streaming to: Amazon S3, Azure Blob Storage, Azur
 | `chmod 777 <path>` | Removes all file permission restrictions | Use specific permissions: `chmod 644` for files, `chmod 755` for executables | Claude Code |
 | Reading `.env` files | Credential theft | Use a secrets manager (Vault, AWS Secrets Manager, 1Password CLI). Reference secrets via environment variables: `$DATABASE_URL` | Claude Code, Cursor, Copilot |
 | Reading `~/.ssh/*`, `~/.aws/*` | Key/credential theft | Never let AI tools access credential directories. Configure credentials manually or via your secrets manager. | Claude Code |
-| `npm install` (auto-run in Cursor) | Supply chain attack via malicious packages | Cursor will prompt for approval. Review the package name, then approve. This is a one-click approval, not a workflow change. | Cursor |
+| `npm install` (auto-run in Cursor) | Supply chain attack via malicious packages | Verify registry restrictions and review dependency changes. An allowlist miss alone need not prompt. | Cursor |
 | `rm -rf <path>` (Strict only) | Data destruction | In Moderate tier, specific dangerous patterns like `rm -rf /` are blocked but `rm` generally works. In Strict, all `rm` is blocked; use `git clean` or manually delete. | Claude Code (Strict) |
 | Copilot CLI (`gh copilot suggest`) | Generated shell commands on shared systems | Use Copilot Chat in the IDE instead. It generates code snippets you can review before running. | Copilot |
 | Copilot web search | Code snippets sent to external search APIs | Use the IDE's built-in documentation features, or search manually in a browser. | Copilot |
 | Writing to `~/.bashrc`, `~/.zshrc` | Shell config poisoning (persistence attack) | Edit shell config files manually in a text editor, not through the AI tool. | Claude Code |
 | Claude Code dynamic workflows | Long-running, parallel agent work can consume more usage and execute broader plans than a normal interactive session | Use normal Claude Code sessions for now. Request a pilot exception if your team needs workflow commands or ultracode. | Claude Code |
 | Stdio MCP server relies on an inherited shell variable | Ambient inheritance can expose unrelated credentials to every local MCP process | Declare the required variable in that server's `env`; resolve secrets through the approved secrets manager or credential helper | Claude Code |
-| Automatic MCP backgrounding (Moderate and Strict) | A long external operation can keep changing a service while Claude begins unrelated work | Keep the call in the foreground, cancel it if it stalls, or press Ctrl+B under Moderate only after confirming that concurrent work is safe | Claude Code |
-| All background tasks (Strict only) | Hidden Bash, subagent, and MCP work is difficult to review in regulated sessions | Split work into shorter foreground steps, or request a time-bounded Moderate-tier pilot exception | Claude Code (Strict) |
+| Automatic MCP backgrounding (Moderate and Strict) | Concurrent external changes are hard to review | Keep the call visible or cancel it | Claude Code |
+| All background tasks (Strict only) | Hidden actions are hard to review | Split long tasks into smaller steps | Claude Code (Moderate and Strict) |
 | Claude Code background agents / agent view | Unsupervised agents can keep running shell, MCP, or network actions after the developer looks away | Use a foreground Claude Code session. For parallel work, open separate attended sessions or request a monitored background-agent pilot. | Claude Code |
 | Claude Code Artifacts | Session output published to a shareable claude.ai page can leave the approved review path | Export or document results in the organization's approved repository, wiki, or review system. | Claude Code |
 | Claude Code `/rewind` code restore (Strict) | Local checkpoints store additional copies of edited source on the endpoint | Use git commits, branches, or stash for recovery instead of `/rewind` file restore. | Claude Code (Strict) |
@@ -716,11 +703,11 @@ These settings commonly cause developer frustration that is NOT a security issue
 | `WebFetch` requires approval (Claude Code) | Developer wants Claude to read documentation URLs | Approval is a single click. If a team needs frequent web access, consider moving WebFetch to the allow list at the project level, with the understanding that it enables data exfiltration if the AI is compromised. |
 | `disableWorkflows: true` | Developer wants Claude Code to orchestrate a long-running multi-agent workflow | Treat this as an exception request. Approve only for pilot groups with usage monitoring, clear repository scope, and a rollback path. |
 | `CLAUDE_CODE_MCP_ALLOWLIST_ENV=1` | An approved local MCP server stops authenticating after rollout | Do not remove the isolation control. Add only the required variable names to that server's managed `env` and source values from the secrets manager. Review the server before granting each credential. |
-| `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` | A slow MCP report blocks the main conversation for more than two minutes | The developer may press Ctrl+B after checking that the MCP tool has no conflicting side effects. If this is routine, approve a pilot-specific nonzero delay and document the external systems the tool can modify. |
+| `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` | A long MCP report occupies the session | Let it finish or cancel it. Manual backgrounding is disabled. | Claude Code |
 | `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` | A Strict-tier developer needs a long build or subagent to run while they continue | Keep the task in the foreground or run the approved command manually outside Claude Code. Any exception should move that pilot endpoint to Moderate instead of weakening Strict with undocumented variables. |
-| `requiredMinimumVersion=2.1.212` | An endpoint missed the approved client deployment and Claude Code refuses to start | Fix software distribution first. Use `claude update`, `claude install`, or the managed installer. Temporarily lowering the floor requires an incident-approved rollback because the background policy will not be guaranteed. |
+| `requiredMinimumVersion=2.1.345` | An endpoint missed the approved client deployment and Claude Code refuses to start | Fix software distribution first. Use `claude update`, `claude install`, or the managed installer. Temporarily lowering the floor requires an incident-approved rollback because the background policy will not be guaranteed. |
 | `disableAgentView: true` | Developer wants background agents for long builds or parallel tasks | Approve only with SIEM coverage for shell and MCP events, a named owner, and a time-boxed pilot. Prefer foreground sessions when possible. |
-| `disableArtifact: true` | Developer wants to publish an Artifact page for design review | Keep blocked in Moderate and Strict. Offer an approved documentation or staging review path instead. |
+| `enableArtifact: false` | Developer wants to publish an Artifact page for design review | Keep blocked in Moderate and Strict. Offer an approved documentation or staging review path instead. |
 | `CLAUDE_CODE_IDE_SKIP_AUTO_INSTALL: "1"` | Developer cannot get the IDE extension automatically | Point them to the MDM or software-catalog package. Do not re-enable auto-install on managed endpoints. |
 | `availableModels` / `enforceAvailableModels` | Developer needs Opus (Strict) or Fable (Moderate/Strict) for a specific task | Add the family to the managed list for a time-boxed pilot. Do not tell the developer to export `ANTHROPIC_MODEL`. Keep at least one guaranteed-available entry. Never use `[]` as lockdown. |
 | `fastMode: false` / `CLAUDE_CODE_DISABLE_FAST_MODE=1` | Developer wants `/fast` for live debugging latency | Treat this as an exception request. Confirm usage credits or Console Fast mode access, a spend alert, and that Codex `features.fast_mode` is pinned separately if Codex is also deployed. Do not set `CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK` as a workaround. |
@@ -752,7 +739,7 @@ Both Claude Code and Cursor can execute shell commands in the terminal. This cre
 | Concern | Guidance |
 |---------|----------|
 | **Double prompting** | If a developer uses Claude Code inside Cursor's terminal, both tools may prompt for the same command. This is redundant but not harmful. The developer sees one prompt from each tool. |
-| **Gap: Cursor allowlist vs. Claude Code deny** | A command in Cursor's `terminalAllowlist` (like `npm test`) will auto-run in Cursor, but Claude Code has its own permission system. When Claude Code runs `npm test`, it follows Claude Code's rules (it is in `ask`, so it prompts). These are separate enforcement layers. |
+| **Gap: Cursor allowlist vs. Claude Code deny** | A command in Cursor's `terminalAllowlist` (like `npm test`) will auto-run in Cursor, but Claude Code has its own permission system. When Claude Code runs `npm test`, its own sandbox and review rules apply. These are separate enforcement layers. |
 | **Recommendation** | Configure both tools independently. Cursor's allowlist controls what auto-runs in the IDE terminal. Claude Code's permissions control what the Claude agent can do. They are complementary, not redundant. Do not weaken one because the other provides coverage. |
 | **MCP servers** | Claude Code, Cursor, and Copilot can each run MCP servers. Copilot now has a generally available `allowedMcpServers` allowlist in `managed-settings.json`. That list does not apply to Claude Code or Cursor. Copy the same server identity into Claude Code managed MCP and keep Cursor `mcpAllowlist` empty (prompt every tool). Copilot cloud agent does not enforce the Copilot allowlist. |
 | **Model allowlists** | Claude Code `availableModels` does not constrain Cursor or GitHub Copilot. If you need the same families everywhere, pin each tool separately (Cursor dashboard models, Copilot policy models, Claude Enterprise console restrictions). |
