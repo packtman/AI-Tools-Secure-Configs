@@ -4,7 +4,7 @@ A comprehensive collection of **security-hardened configurations** for popular A
 
 ## Choosing who reviews an action
 
-For routine development, start with **Moderate**. Claude Code and Cursor use their native classifiers. Codex CLI and Desktop route eligible approval requests to Auto-review. Keep explicit restrictions for credentials, publication and external tools. Strict retains tighter manual controls. Copilot keeps bypass disabled in every tier.
+For routine development, start with **Moderate**. Claude Code and Cursor use their native classifiers. Codex CLI and Desktop route eligible approval requests to Auto-review. Keep explicit restrictions for credentials, publication and external tools. Strict keeps tighter controls: Claude Code sessions start in manual review, with auto mode available inside the sandbox. Copilot keeps bypass disabled in every tier.
 
 See the [review policy and rollout tests](rollout-guide/AUTO-REVIEW.md) for the differences, prerequisites and rollback steps.
 

@@ -180,6 +180,13 @@
     "enableWeakerNetworkIsolation": false,
     "enableWeakerNestedSandbox": false,
     "network": {
+      "allowManagedDomainsOnly": true,
+      "allowedDomains": [
+        "registry.npmjs.org",
+        "pypi.org",
+        "files.pythonhosted.org",
+        "github.com"
+      ],
       "allowLocalBinding": false,
       "allowAllUnixSockets": false
     },

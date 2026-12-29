@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "_comment": "STRICT. Manual review of edits and commands. Deny MCP, bypass and auto mode.",
+  "_comment": "STRICT. Sessions start in manual review. Auto mode is available inside the required sandbox, which reaches only managed domains. Deny MCP and bypass mode.",
   "permissions": {
     "allow": [
       "Read",
@@ -8,12 +8,15 @@
       "Glob"
     ],
     "ask": [
-      "Write",
-      "Edit",
-      "MultiEdit",
-      "NotebookEdit",
-      "Bash",
-      "PowerShell",
+      "Bash(git push *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr merge *)",
+      "Bash(npm publish *)",
+      "Bash(pnpm publish *)",
+      "Bash(terraform apply *)",
+      "Bash(kubectl apply *)",
+      "PowerShell(git push *)",
+      "PowerShell(gh pr create *)",
       "WebFetch"
     ],
     "deny": [
@@ -122,7 +125,9 @@
     "blockWritesOutsideWorkingDirectories": true
   },
   "allowManagedPermissionRulesOnly": true,
-  "disableAutoMode": "disable",
+  "autoMode": {
+    "classifyAllShell": true
+  },
   "allowManagedHooksOnly": true,
   "allowManagedMcpServersOnly": true,
   "disableClaudeAiConnectors": true,

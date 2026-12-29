@@ -194,7 +194,7 @@ These keys are **only** read from managed settings and have no effect in user/pr
 | Key | Effect |
 |-----|--------|
 | `disableBypassPermissionsMode` | Prevents `--dangerously-skip-permissions` |
-| `disableAutoMode` | Prevents auto mode activation |
+| `disableAutoMode` | `"disable"` prevents auto mode activation. Leave unset in every tier |
 | `disableRemoteControl` | Blocks remote control feature |
 | `disableSkillShellExecution` | Blocks shell execution in skills |
 | `disableDeepLinkRegistration` | Prevents protocol handler registration |

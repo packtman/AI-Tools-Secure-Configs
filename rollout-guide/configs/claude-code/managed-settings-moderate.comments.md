@@ -115,7 +115,10 @@ Keep sandbox isolation separate from the decision to approve a command.
 Prevents the "try without sandbox" escape hatch. A crafted failure could trick users into approving unsandboxed commands.
 
 ### `sandbox.failIfUnavailable: true`
-Install sandbox prerequisites before rollout. Local clients must stop if isolation fails.
+Install sandbox prerequisites before rollout. Local clients must stop if isolation fails. Claude Code does not start on native Windows with this setting. Use WSL2 there, or do not deploy this policy to those machines.
+
+### `sandbox.network.allowManagedDomainsOnly: true`
+Sandboxed commands reach only the managed `allowedDomains`. Other domains are blocked without a prompt, and users cannot add their own. Replace the example list with your approved registries and Git host before rollout. `WebFetch` runs outside the sandbox, so it keeps its own approval rule.
 
 ---
 

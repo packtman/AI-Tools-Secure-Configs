@@ -37,17 +37,19 @@ class ReviewPolicyTests(unittest.TestCase):
                 self.assertTrue(sandbox["failIfUnavailable"])
                 self.assertFalse(sandbox["allowUnsandboxedCommands"])
                 self.assertFalse(sandbox["autoAllowBashIfSandboxed"])
-                if "strict" in path:
-                    self.assertEqual(config["disableAutoMode"], "disable")
-                    self.assertEqual(rules["defaultMode"], "default")
-                    self.assertIn("mcp__*", rules["deny"])
-                    continue
+                # Auto mode stays available in every tier. Blanket asks would still prompt.
                 self.assertNotIn("disableAutoMode", config)
                 self.assertNotIn("disableAutoMode", rules)
-                self.assertEqual(rules["defaultMode"], "auto")
                 self.assertTrue(config["autoMode"]["classifyAllShell"])
                 self.assertIn("Bash(git push *)", rules["ask"])
                 self.assertFalse({"Edit", "Write", "Bash"} & set(rules["allow"] + rules["ask"]))
+                if "baseline" not in path:
+                    self.assertTrue(sandbox["network"]["allowManagedDomainsOnly"])
+                if "strict" in path:
+                    self.assertEqual(rules["defaultMode"], "default")
+                    self.assertIn("mcp__*", rules["deny"])
+                    continue
+                self.assertEqual(rules["defaultMode"], "auto")
                 self.assertIn("mcp__github__push_files", rules["deny"])
                 if "/examples/" in path:
                     self.assertIn("mcp__github__create_issue", rules["ask"])
