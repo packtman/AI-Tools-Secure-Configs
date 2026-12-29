@@ -1,20 +1,12 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "_comment": "Sandbox configuration for Claude Code. Add to managed-settings.json or settings.json. Sandboxing provides OS-level filesystem and network isolation for Bash commands.",
-
   "sandbox": {
     "enabled": true,
-
-    "autoAllowBashIfSandboxed": true,
-
+    "autoAllowBashIfSandboxed": false,
     "allowUnsandboxedCommands": false,
-
     "failIfUnavailable": true,
-
-    "excludedCommands": [
-      "docker *"
-    ],
-
+    "excludedCommands": [],
     "filesystem": {
       "allowWrite": [
         ".",
@@ -22,7 +14,6 @@
         "~/.cache/pip",
         "~/.npm/_cacache"
       ],
-
       "denyWrite": [
         "~/",
         "//etc/",
@@ -31,7 +22,6 @@
         "//bin/",
         "//sbin/"
       ],
-
       "denyRead": [
         "~/.ssh",
         "~/.aws",
@@ -48,17 +38,14 @@
         "//etc/sudoers",
         "//etc/ssl/private"
       ],
-
       "allowRead": [
         ".",
         "//usr/lib",
         "//usr/share",
         "//etc/ssl/certs"
       ],
-
-      "allowManagedReadPathsOnly": false
+      "allowManagedReadPathsOnly": true
     },
-
     "network": {
       "allowedDomains": [
         "registry.npmjs.org",
@@ -72,7 +59,6 @@
         "proxy.golang.org",
         "sum.golang.org"
       ],
-
       "deniedDomains": [
         "*.onion",
         "pastebin.com",
@@ -80,7 +66,6 @@
         "ngrok.io",
         "*.ngrok-free.app"
       ],
-
       "allowManagedDomainsOnly": false
     }
   }

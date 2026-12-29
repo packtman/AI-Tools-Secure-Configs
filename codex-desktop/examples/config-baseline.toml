@@ -4,7 +4,9 @@
 # Deploy to: ~/.codex/config.toml
 
 sandbox_mode = "workspace-write"
+# Only eligible approval requests go to the reviewer.
 approval_policy = "on-request"
+approvals_reviewer = "auto_review"
 cli_auth_credentials_store = "keyring"
 model = "o4-mini"
 model_reasoning_effort = "high"
@@ -15,10 +17,11 @@ network_access = false
 
 [features]
 browser_use = true
+browser_use_external = false
 in_app_browser = true
 computer_use = false
 memories = true
-codex_hooks = true
+hooks = true
 multi_agent = true
 undo = true
 shell_snapshot = true

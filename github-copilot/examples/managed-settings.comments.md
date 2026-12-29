@@ -26,8 +26,13 @@ Do not put secrets, tokens, API keys, or Authorization headers in managed settin
 | `sandbox.allowBypass` | omitted | `false` | `false` | Prevents the model from requesting unsandboxed commands. |
 | `sandbox.sandboxMcpServers` | omitted | `true` | `true` | Local MCP processes started by Copilot CLI run inside the sandbox. |
 | `sandbox.sandboxLspServers` | omitted | `true` | `true` | Language servers started by Copilot CLI run inside the sandbox. |
-| `sandbox.gitAuth` | omitted | omitted | `false` | Strict blocks GitHub token injection for Git HTTPS inside the sandbox. |
-| `sandbox.ghAuth` | omitted | omitted | `false` | Strict blocks GitHub token injection for GitHub CLI inside the sandbox. |
+| `sandbox.learningMode` | omitted | `deny` | `deny` | Enforce Windows restrictions while recording blocked access. |
+| `sandbox.failIfUnavailable` | omitted | `true` | `true` | Stop if local isolation fails. |
+| `sandbox.userPolicy.network.allowOutbound` | omitted | omitted | `false` | Block outbound network from sandboxed commands. |
+| `sandbox.addCurrentWorkingDirectory` | omitted | omitted | `false` | Remove the automatic working directory grant. |
+| `forceRemoteSettingsRefresh` | omitted | omitted | `true` | Require connectivity for fresh policy at startup. |
+| `sandbox.auth.git` | omitted | omitted | `false` | Strict blocks GitHub token injection for Git HTTPS inside the sandbox. |
+| `sandbox.auth.gh` | omitted | omitted | `false` | Strict blocks GitHub token injection for GitHub CLI inside the sandbox. |
 | `sandbox.allowDevToolAccess` | omitted | omitted | `false` | Strict blocks automatic access to caches and registries that often hold tokens. |
 | `remoteControl.mode` | omitted | `requireSSO` | `disabled` | Strict blocks remote control of sessions on the device. Moderate requires SSO for listed orgs. |
 | `permissions.model` | omitted | omitted | omitted | Model picker is not a security control for these tiers. |
@@ -83,7 +88,7 @@ Do not put secrets, tokens, API keys, or Authorization headers in managed settin
 
 ### `sandbox`
 
-**What it does:** Sets a minimum Copilot CLI sandbox. `enabled: true` forces the sandbox on. `allowBypass: false` stops unsandboxed command requests. `sandboxMcpServers` / `sandboxLspServers: true` put local MCP and language servers inside the sandbox. Strict also sets `gitAuth`, `ghAuth`, and `allowDevToolAccess` to `false`.
+**What it does:** Sets a minimum Copilot CLI sandbox. `enabled: true` forces the sandbox on. `allowBypass: false` stops unsandboxed command requests. `sandboxMcpServers` / `sandboxLspServers: true` put local MCP and language servers inside the sandbox. Strict also sets `auth.git`, `auth.gh`, and `allowDevToolAccess` to `false`.
 
 **Why:** Copilot CLI is a shell agent. This sandbox does not replace Claude Code or Cursor shell policy. Configure those tools separately.
 

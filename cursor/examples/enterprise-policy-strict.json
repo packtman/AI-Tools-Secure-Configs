@@ -23,6 +23,8 @@
     "disable_run_everything": true,
     "allowed_modes": ["allowlist", "auto-review"],
     "sandbox_enforced": true,
+    "read_controls": "workspace",
+    "read_control_user_extensions": false,
     "browser_protection": true,
     "file_deletion_protection": true,
     "external_file_protection": true,

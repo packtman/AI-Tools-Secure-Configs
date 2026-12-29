@@ -1,24 +1,24 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "_comment": "Recommended project-level settings. Place at .claude/settings.json in each repository and commit to git.",
-
+  "_comment": "Project rules. Select auto mode in managed or user settings. Keep the managed deny list and sandbox deployed.",
   "permissions": {
     "allow": [
       "Read",
       "Grep",
-      "Glob",
-      "LS",
-      "Diff"
+      "Glob"
     ],
-
     "ask": [
-      "Write",
-      "Edit",
-      "MultiEdit",
-      "Bash",
+      "Bash(git push *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr merge *)",
+      "Bash(npm publish *)",
+      "Bash(pnpm publish *)",
+      "Bash(terraform apply *)",
+      "Bash(kubectl apply *)",
+      "PowerShell(git push *)",
+      "PowerShell(gh pr create *)",
       "WebFetch"
     ],
-
     "deny": [
       "Bash(curl * | bash)",
       "Bash(curl * | sh)",
@@ -43,10 +43,18 @@
       "Write(./.env.*)",
       "Write(./secrets/**)",
       "Write(./**/*.pem)",
-      "Write(./**/*.key)"
+      "Write(./**/*.key)",
+      "Edit(./.env)",
+      "Edit(./.env.*)",
+      "Edit(./secrets/**)",
+      "Edit(./**/*.pem)",
+      "Edit(./**/*.key)",
+      "Read(./**/.env)",
+      "Read(./**/.env.*)",
+      "Edit(./**/.env)",
+      "Edit(./**/.env.*)"
     ]
   },
-
   "hooks": {
     "PostToolUse": [
       {
@@ -62,7 +70,6 @@
       }
     ]
   },
-
   "env": {
     "CLAUDE_CODE_ENABLE_TELEMETRY": "0"
   }

@@ -24,42 +24,15 @@ These policies enforce constraints that users cannot override, ensuring consiste
 
 Admins can configure different policies for different user groups. If a user matches more than one group rule, the first matching rule applies. Codex does not fill unset fields from later matching rules.
 
-### Recommended Policy Tiers
+### Recommended policy tiers
 
-**Standard Developers:**
-```toml
-allowed_approval_policies = ["on-request"]
-allowed_sandbox_modes = ["read-only", "workspace-write"]
-allowed_web_search_modes = ["cached"]
+Deploy one complete requirements file per group. The same requirements cover Desktop and CLI.
 
-[features]
-browser_use = false
-computer_use = false
-```
+- [Moderate](examples/requirements-moderate.toml) allows automatic or user review and forbids direct pushes and recursive forced deletion matching the supplied prefixes.
+- [Baseline](examples/requirements-baseline.toml) allows either reviewer with fewer restrictions.
+- [Strict](examples/requirements-strict.toml) allows only the user reviewer and a read-only sandbox.
 
-**Senior/Trusted Developers:**
-```toml
-allowed_approval_policies = ["on-request", "never"]
-allowed_sandbox_modes = ["read-only", "workspace-write"]
-allowed_web_search_modes = ["cached", "live"]
-
-[features]
-browser_use = true
-computer_use = false
-```
-
-**Regulated Environments:**
-```toml
-allowed_approval_policies = ["on-request"]
-allowed_sandbox_modes = ["read-only"]
-allowed_web_search_modes = ["disabled"]
-
-[features]
-browser_use = false
-in_app_browser = false
-computer_use = false
-memories = false
-```
+Pair each with the corresponding `config-<tier>.toml`. The cloud service ignores `cli_auth_credentials_store`. Deliver that requirement on the endpoint. See [pilot checks](../rollout-guide/AUTO-REVIEW.md).
 
 ---
 

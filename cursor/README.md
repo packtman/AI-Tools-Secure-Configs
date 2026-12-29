@@ -2,6 +2,10 @@
 
 This directory contains security-hardened configurations for **Cursor** (the AI-powered code editor), targeting administrators who need to enforce tool restrictions, workspace trust, sandboxing, and compliance policies across their organization.
 
+## Review and workspace access
+
+Baseline and Moderate default to Auto-review. Strict defaults to Allowlist. On Cursor 3.23 or later set **Read Access** to **Workspace** in Moderate and Strict. Deploy the matching sandbox template and enforce Read Controls in the team dashboard. The enterprise policy JSON describes dashboard choices. Moderate permits reviewed path extensions, Strict disallows them. Keep external file protection for writes and leave Run Everything off. See the [pilot checklist](../rollout-guide/AUTO-REVIEW.md).
+
 ## What Is Covered
 
 | File | Purpose |

@@ -15,7 +15,7 @@ This directory contains security-hardened configurations for **OpenAI Codex CLI*
 
 ## Configuration Hierarchy (highest → lowest priority)
 
-1. **Command-line arguments** — Override everything for a single invocation
+1. **Command-line arguments** — Override defaults within managed constraints
 2. **Project config** — `.codex/config.toml` (loaded only for trusted projects)
 3. **User config** — `~/.codex/config.toml`
 4. **System config** — `/etc/codex/config.toml` (Unix only)
@@ -32,13 +32,16 @@ This directory contains security-hardened configurations for **OpenAI Codex CLI*
 
 **Security rule:** Never use `danger-full-access` in production or shared environments.
 
-### Approval Policies
+### Approval policies
 
-| Policy | Behavior |
-|--------|----------|
-| `untrusted` | Requires approval for every tool use including reads |
-| `on-request` | Ask before every write/execute operation; reads are automatic |
-| `never` | No approval required (use with extreme caution) |
+`approval_policy = "on-request"` controls when a request can be raised. `approvals_reviewer` routes eligible requests. Actions already permitted in the sandbox may run without review. The `never` policy prevents escalation requests.
+
+| Tier | Reviewer default | Sandbox | Managed reviewer options |
+|---|---|---|---|
+| Baseline and Moderate | `auto_review` | Workspace write, sandbox network off | Automatic or user |
+| Strict | `user` | Read only | User only |
+
+Deploy the matching [requirements file](../codex-desktop/examples/requirements-moderate.toml) to constrain overrides. Both clients share these files. See [review scope, exceptions and rollback](../rollout-guide/AUTO-REVIEW.md).
 
 ### Protected Paths
 

@@ -21,8 +21,6 @@
     "allowBypass": false,
     "sandboxMcpServers": true,
     "sandboxLspServers": true,
-    "gitAuth": false,
-    "ghAuth": false,
     "allowDevToolAccess": false,
     "failIfUnavailable": true,
     "userPolicy": {
@@ -30,11 +28,19 @@
         "keychainAccess": false
       },
       "network": {
-        "allowLocalNetwork": false
+        "allowLocalNetwork": false,
+        "allowOutbound": false
       }
+    },
+    "learningMode": "deny",
+    "addCurrentWorkingDirectory": false,
+    "auth": {
+      "git": false,
+      "gh": false
     }
   },
   "remoteControl": {
     "mode": "disabled"
-  }
+  },
+  "forceRemoteSettingsRefresh": true
 }

@@ -6,6 +6,8 @@
   // WHAT: Blocks bypass / YOLO / allow-all permission mode in Copilot CLI, VS Code, and the Copilot app.
   // WHY: Strict cannot allow unattended command, path, or URL access. Bypass skips every approval prompt.
   // BREAKS IF REMOVED: Users can start --yolo / --allow-all, re-enable chat.tools.global.autoApprove, or turn on Allow all in the Copilot app.
+  // Require a fresh policy on startup. Provision locally for first launch.
+  "forceRemoteSettingsRefresh": true,
   "permissions": {
     "disableBypassPermissionsMode": "disable"
   },
@@ -48,9 +50,23 @@
     "allowBypass": false,
     "sandboxMcpServers": true,
     "sandboxLspServers": true,
-    "gitAuth": false,
-    "ghAuth": false,
-    "allowDevToolAccess": false
+    "allowDevToolAccess": false,
+    "failIfUnavailable": true,
+    "userPolicy": {
+      "seatbelt": {
+        "keychainAccess": false
+      },
+      "network": {
+        "allowLocalNetwork": false,
+        "allowOutbound": false
+      }
+    },
+    "learningMode": "deny",
+    "addCurrentWorkingDirectory": false,
+    "auth": {
+      "git": false,
+      "gh": false
+    }
   },
 
   // WHAT: Whether another client can remotely control Copilot sessions hosted on this device.

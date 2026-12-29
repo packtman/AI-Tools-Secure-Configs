@@ -58,54 +58,13 @@ Read-only mode is too restrictive for most development work. The agent cannot wr
 
 ---
 
-## 2. Approval Policy (`approval_policy`)
+## 2. Approval policy and reviewer
 
-Controls when the agent pauses for human confirmation before executing commands.
+Use `on-request` across the tiers. The agent can work inside granted permissions. Requests for additional access can trigger review. `never` prevents escalation requests, so it cannot implement classifier review.
 
-### Available Policies
+Baseline and Moderate select `auto_review`. Strict selects `user` and restricts the managed reviewer list to that value. For sensitive operations, deploy a managed prohibition or gate the operation in the external service. A prompt can go to the automatic reviewer.
 
-| Policy | Behavior | Human in the loop? |
-|--------|----------|--------------------|
-| `untrusted` | Requires approval for every tool use including reads | Yes — maximum oversight |
-| `on-request` | Requires approval for every write/execute operation; reads are automatic | Yes — balanced |
-| `never` | No approval required; agent acts autonomously | No |
-
-### Why `on-request` Balances Security and Productivity
-
-| Factor | Explanation |
-|--------|-------------|
-| **Read operations are safe** | Reading files, listing directories, and searching code have no side effects. Approving each read adds friction without security benefit. |
-| **Write operations need review** | File modifications, command execution, and shell operations can cause damage. Human review catches mistakes and prompt injection attempts. |
-| **Developer flow** | Constant approval prompts (as in `untrusted`) break concentration. `on-request` lets the agent explore the codebase freely while stopping before any mutation. |
-| **Audit trail** | Each approval decision is a natural audit point. The developer actively acknowledges what the agent is about to do. |
-
-### When to Use `untrusted`
-
-Use `untrusted` when working with repositories you haven't reviewed, third-party codebases, or during security assessments where even read operations might trigger side effects (e.g., if a Makefile is sourced during directory listing).
-
-### When to Use `never`
-
-Almost never. The `never` policy is appropriate only in fully automated, sandboxed environments where:
-- The sandbox mode is `workspace-write` or `read-only`
-- The workspace is ephemeral (destroyed after each run)
-- There are no credentials or sensitive data in the environment
-- The operation is scripted and well-understood
-
-### Recommended Values
-
-| Environment | Policy | Rationale |
-|-------------|--------|-----------|
-| Regulated / sensitive repos | `untrusted` | Maximum oversight for high-risk code |
-| Day-to-day development | `on-request` | Balanced security and productivity |
-| Ephemeral CI analysis | `on-request` or `never` (if sandbox is read-only) | No human present; sandbox provides containment |
-
-### What Goes Wrong
-
-| Misconfiguration | Consequence |
-|-----------------|-------------|
-| `never` with `danger-full-access` sandbox | Agent has full system access with no human oversight — worst possible combination |
-| `untrusted` for daily development | Developer approves every read operation; approval fatigue leads to rubber-stamping |
-| `on-request` with no sandbox | Approval is the only safety layer; a single accidental "yes" can cause damage |
+Pair the settings with the matching [managed requirements](../../codex-desktop/examples/requirements-strict.toml). Check [pilot and rollback guidance](../../rollout-guide/AUTO-REVIEW.md) before expanding access.
 
 ---
 
@@ -627,7 +586,8 @@ Codex CLI distinguishes between trusted and untrusted projects. Project-level co
 | Setting | Strict (Regulated) | Standard (Development) | Permissive (Research) |
 |---------|-------------------|----------------------|----------------------|
 | `sandbox_mode` | `read-only` | `workspace-write` | `workspace-write` |
-| `approval_policy` | `untrusted` | `on-request` | `on-request` |
+| `approval_policy` | `on-request` | `on-request` | `on-request` |
+| `approvals_reviewer` | `user` | `auto_review` | `auto_review` |
 | `auth_storage` | `keyring` | `keyring` | `keyring` or `auto` |
 | `login_mechanism` | `api` (with rotation) | `chatgpt` or `api` | Either |
 | `workspace_write_allow_network` | `false` | `false` | `true` (temporary) |

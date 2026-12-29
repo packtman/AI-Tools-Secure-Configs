@@ -45,9 +45,9 @@ Every managed setting explained: **what it does**, **why it matters**, and **the
 | `Glob` | Yes | File listing only; no side effects |
 | `LS` | Yes | Directory listing only |
 | `Diff` | Yes | Comparison only |
-| `Write` | **No** | Creates/overwrites files — must require approval |
-| `Edit` | **No** | Modifies files — must require approval |
-| `Bash` | **No** | Executes arbitrary commands — must require approval |
+| `Write` | **No** | Creates/overwrites files — avoid unconditional grants |
+| `Edit` | **No** | Modifies files — avoid unconditional grants |
+| `Bash` | **No** | Executes arbitrary commands — avoid unconditional grants |
 | `WebFetch` | **No** | Makes network requests — data exfiltration risk |
 
 ### `permissions.disableBypassPermissionsMode`
@@ -76,17 +76,11 @@ Every managed setting explained: **what it does**, **why it matters**, and **the
 | Standard enterprise | `false` | Let teams add project-specific rules (they can tighten but not loosen managed deny rules). |
 | Developer | `false` | Maximum flexibility. |
 
-### `disableAutoMode`
+### `permissions.defaultMode` and `disableAutoMode`
 
-**What it does:** Prevents activation of auto mode, which auto-approves tool calls with background safety checks.
+Baseline and Moderate use `auto` with `autoMode.classifyAllShell: true`. Do not set `disableAutoMode` to `"allow"`. Omit it. Strict sets the mode to `default` and locks out auto with `"disable"`. All tiers block bypass and keep plan-mode shell review manual.
 
-**Why it matters:** Auto mode is a research preview. The background classifier may not catch all dangerous actions. In strict environments, every tool call should require human review.
-
-| Environment | Recommended | Reasoning |
-|-------------|-------------|-----------|
-| Regulated | `"disable"` | Auto-approval is unacceptable for compliance. |
-| Standard enterprise | `"disable"` | Until auto mode exits research preview and the classifier is proven reliable. |
-| Developer | Not set | Let developers opt in for personal productivity. |
+A blanket Bash, Write or Edit ask rule would interrupt routine work. Use explicit checkpoints for matching pushes, publishes, deployments and selected MCP calls. Local edits can proceed without a separate classifier decision. Retain branch protection, credential isolation and sandbox enforcement. See the [review guide](../../rollout-guide/AUTO-REVIEW.md).
 
 ### `disableWorkflows`
 
@@ -114,9 +108,9 @@ Every managed setting explained: **what it does**, **why it matters**, and **the
 | Standard enterprise | `true` | Prefer foreground sessions until a monitored background-agent pilot exists. |
 | Developer | `false` | Allow local background-agent experimentation. |
 
-### `disableArtifact`
+### `enableArtifact`
 
-**What it does:** Disables the Artifact tool, which publishes session output as a separately stored, shareable web page on claude.ai. Equivalent environment control: `CLAUDE_CODE_DISABLE_ARTIFACT=1`.
+**What it does:** Setting this to `false` disables the Artifact tool, which publishes session output as a separately stored, shareable web page on claude.ai. Equivalent environment control: `CLAUDE_CODE_DISABLE_ARTIFACT=1`.
 
 **Why it matters:** Artifact content can include source code and data from connected tools. Disabling it keeps review output inside approved repository and documentation workflows.
 
@@ -124,9 +118,9 @@ Every managed setting explained: **what it does**, **why it matters**, and **the
 
 | Environment | Recommended | Reasoning |
 |-------------|-------------|-----------|
-| Regulated | `true` | Removes an additional storage and sharing surface. |
-| Standard enterprise | `true` | Require publication through approved documentation or review systems. |
-| Developer | `false` | Preserve the permission-gated artifact workflow. |
+| Regulated | `false` | Removes an additional storage and sharing surface. |
+| Standard enterprise | `false` | Require publication through approved documentation or review systems. |
+| Developer | Unset | Preserve the permission-gated artifact workflow. |
 
 ### `awaySummaryEnabled`
 
@@ -151,12 +145,12 @@ Every managed setting explained: **what it does**, **why it matters**, and **the
 | Environment | Recommended | Reasoning |
 |-------------|-------------|-----------|
 | Regulated | `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` | No hidden or concurrent task execution. Every Bash, subagent, and MCP operation remains visible until it finishes or is cancelled. |
-| Standard enterprise | `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` | Prevent implicit MCP concurrency while preserving intentional Ctrl+B backgrounding for long developer tasks. |
+| Standard enterprise | `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` | Also sets `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` to keep all work in the foreground. |
 | Developer | Neither variable set | Keep the vendor default and maximum workflow flexibility. |
 
 **What breaks if the Strict control is set:** Ctrl+B and every `run_in_background` option become unavailable. Long-running commands and subagents must finish in the foreground.
 
-**What breaks if the Moderate control is removed:** Long MCP calls use the vendor default and automatically leave the foreground after two minutes, so external side effects may overlap with later work.
+**If both Moderate controls are removed**, long MCP calls use the vendor default and automatically leave the foreground after two minutes, so external side effects may overlap with later work.
 ### `fastMode`
 
 **What it does:** Turns Claude Code Fast mode on or off. Fast mode is a research preview that uses Claude Opus (Opus 5 or Opus 4.8) at higher per-token cost for lower latency. It is not a different model. Running `/fast` writes `fastMode: true` to `~/.claude/settings.json` and, by default, that preference persists across sessions.
@@ -265,8 +259,8 @@ Do not set `CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK` or `CLAUDE_CODE_SKIP_FAST_MODE
 
 | Environment | Recommended | Reasoning |
 |-------------|-------------|-----------|
-| Regulated | `"2.1.212"` or a newer security-approved release | Hard floor keeps background task and security behavior consistent. |
-| Standard enterprise | `"2.1.212"` or a newer pilot-tested release | Guarantees support for `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS`. |
+| Regulated | `"2.1.345"` or a newer security-approved release | Hard floor keeps background task and security behavior consistent. |
+| Standard enterprise | `"2.1.345"` or a newer pilot-tested release | Guarantees support for `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS`. |
 | Developer | Keep `minimumVersion` as an updater floor | Baseline prioritizes startup availability and does not depend on managed MCP backgrounding. |
 
 **What breaks if set too high:** Older clients refuse to start until IT deploys a compliant version. Test the floor on every supported OS and retain an approved installer before rollout.
@@ -295,7 +289,7 @@ Do not set `CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK` or `CLAUDE_CODE_SKIP_FAST_MODE
 |-------------|-------------|-----------|
 | Regulated | `false` | No escape hatch. All commands stay sandboxed. |
 | Standard enterprise | `false` | Prefer `excludedCommands` for specific known-incompatible tools. |
-| Developer | `true` | Convenience for edge cases, with user approval as the gate. |
+| Developer | `false` | Keep shell execution inside the sandbox. |
 
 ### `sandbox.network.allowManagedDomainsOnly`
 
@@ -464,8 +458,8 @@ Do not set `CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK` or `CLAUDE_CODE_SKIP_FAST_MODE
 
 | Environment | Recommended | Reasoning |
 |-------------|-------------|-----------|
-| Regulated | `"2.1.212"` or later validated version | Ensures current agent-view, artifact, and background-task enforcement. |
-| Standard enterprise | `"2.1.212"` or later validated version | Ensures the Moderate policy controls are implemented by the client. |
+| Regulated | `"2.1.345"` or later validated version | Ensures current agent-view, artifact, and background-task enforcement. |
+| Standard enterprise | `"2.1.345"` or later validated version | Ensures the Moderate policy controls are implemented by the client. |
 | Developer | Keep `minimumVersion` only | Avoid blocking startup while still preventing accidental downgrade. |
 
 ### Terms intentionally not pinned in tier files

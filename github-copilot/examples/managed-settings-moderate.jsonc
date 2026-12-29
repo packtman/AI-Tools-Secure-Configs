@@ -68,7 +68,17 @@
     "enabled": true,
     "allowBypass": false,
     "sandboxMcpServers": true,
-    "sandboxLspServers": true
+    "sandboxLspServers": true,
+    "failIfUnavailable": true,
+    "userPolicy": {
+      "seatbelt": {
+        "keychainAccess": false
+      },
+      "network": {
+        "allowLocalNetwork": false
+      }
+    },
+    "learningMode": "deny"
   },
 
   // WHAT: Allows remote control of sessions on this device only from an SSO-authorized client for the listed orgs.

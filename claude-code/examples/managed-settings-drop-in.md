@@ -38,6 +38,8 @@ managed-settings.d/
 
 ## Example Files
 
+These partial examples illustrate Moderate deployment. Use the [complete policy](../../rollout-guide/configs/claude-code/managed-settings-moderate.json) as the source when splitting files.
+
 ### `10-identity.json`
 
 ```json
@@ -45,7 +47,7 @@ managed-settings.d/
   "forceLoginMethod": "claudeai",
   "forceLoginOrgUUID": "YOUR_ORG_UUID",
 
-  "requiredMinimumVersion": "2.1.212",
+  "requiredMinimumVersion": "2.1.345",
   "autoUpdatesChannel": "stable"
 }
 ```
@@ -80,9 +82,12 @@ Do not put `ANTHROPIC_MODEL` or `CLAUDE_MODEL` in this fragment. Those variables
       "Read(~/.ssh/**)",
       "Read(~/.aws/**)"
     ],
+    "defaultMode": "auto",
+    "ask": ["Bash(git push *)", "Bash(gh pr create *)", "WebFetch", "mcp__*"],
     "disableBypassPermissionsMode": "disable"
   },
-  "disableAutoMode": "disable",
+  "autoMode": { "classifyAllShell": true },
+  "useAutoModeDuringPlan": false,
   "allowManagedPermissionRulesOnly": false
 }
 ```
@@ -93,7 +98,8 @@ Do not put `ANTHROPIC_MODEL` or `CLAUDE_MODEL` in this fragment. Those variables
 {
   "sandbox": {
     "enabled": true,
-    "autoAllowBashIfSandboxed": true,
+    "autoAllowBashIfSandboxed": false,
+    "failIfUnavailable": true,
     "allowUnsandboxedCommands": false,
     "filesystem": {
       "denyRead": ["~/.ssh", "~/.aws", "~/.gnupg"],

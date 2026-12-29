@@ -2,6 +2,12 @@
 
 A comprehensive collection of **security-hardened configurations** for popular AI and agentic coding tools. Designed for IT administrators, security teams, and DevOps engineers who need to enforce governance, access control, and data protection policies across their organizations.
 
+## Choosing who reviews an action
+
+For routine development, start with **Moderate**. Claude Code and Cursor use their native classifiers. Codex CLI and Desktop route eligible approval requests to Auto-review. Keep explicit restrictions for credentials, publication and external tools. Strict retains tighter manual controls. Copilot keeps bypass disabled in every tier.
+
+See the [review policy and rollout tests](rollout-guide/AUTO-REVIEW.md) for the differences, prerequisites and rollback steps.
+
 ## Supported Tools
 
 | Directory | Tool | Key Config Files |

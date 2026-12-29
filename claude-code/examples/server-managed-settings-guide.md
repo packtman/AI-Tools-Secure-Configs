@@ -104,9 +104,13 @@ If both are configured, **server-managed settings win**. Sources do not merge â€
 
 ### With auto mode configuration
 
+Add only verified destinations. Prose rules guide the classifier. Keep deterministic denies in the managed permission policy.
+
 ```json
 {
+  "permissions": { "defaultMode": "auto", "disableBypassPermissionsMode": "disable" },
   "autoMode": {
+    "classifyAllShell": true,
     "environment": [
       "Source control: github.example.com/acme-corp and all repos under it",
       "Trusted cloud buckets: s3://acme-build-artifacts",

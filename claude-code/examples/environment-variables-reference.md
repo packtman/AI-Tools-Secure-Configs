@@ -55,7 +55,7 @@ If `ANTHROPIC_MODEL` names a family outside the list, Claude Code substitutes an
 | `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY` | Suppress feedback surveys | `1` |
 | `CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS` | Remove built-in git instructions | As needed |
 | `CLAUDE_CODE_DISABLE_AGENT_VIEW` | Disable background agents and agent view | Prefer managed `disableAgentView: true` |
-| `CLAUDE_CODE_DISABLE_ARTIFACT` | Disable publishing session output as claude.ai artifacts | Prefer managed `disableArtifact: true` |
+| `CLAUDE_CODE_DISABLE_ARTIFACT` | Disable publishing session output as claude.ai artifacts | Prefer managed `enableArtifact: false` |
 | `CLAUDE_CODE_DISABLE_BUNDLED_SKILLS` | Disable Claude-provided skills and workflows | Prefer managed `disableBundledSkills: true` for Strict |
 | `CLAUDE_CODE_DISABLE_FILE_CHECKPOINTING` | Disable local file snapshots used by `/rewind` | Prefer managed `fileCheckpointingEnabled: false` for Strict |
 | `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` | Disable Bash, subagent, and MCP background tasks, auto-backgrounding, and Ctrl+B | `1` for Moderate and Strict |
@@ -74,7 +74,7 @@ If `ANTHROPIC_MODEL` names a family outside the list, Claude Code substitutes an
 | Tier | Managed value | What changes |
 |------|---------------|--------------|
 | Baseline | Neither variable set | Uses the vendor default. On Claude Code 2.1.212 or later, MCP calls longer than two minutes move to the background. |
-| Moderate | `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` | Long MCP calls stay visible. Developers can still intentionally background work with Ctrl+B. |
+| Moderate | `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` | Long MCP calls stay visible. The background-task lock also disables Ctrl+B. |
 | Strict | `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` | All automatic and explicit Bash, subagent, and MCP background task paths are disabled. |
 
 Do not set `CLAUDE_AUTO_BACKGROUND_TASKS=1` in an organization policy. It force-enables automatic backgrounding and extends it to non-interactive runs, where a one-shot process can end before the result arrives.

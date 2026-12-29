@@ -211,9 +211,9 @@ These keys are **only** read from managed settings and have no effect in user/pr
 
 | Mode | Behavior |
 |------|----------|
-| `default` | Prompts on first use of each tool |
+| `default` | Manual review where permission is required |
 | `acceptEdits` | Auto-accepts file edits and filesystem commands in workspace |
 | `plan` | Read-only: reads files and runs read-only shell commands only |
-| `auto` | Auto-approves with background safety checks (research preview) |
+| `auto` | Classifier reviews eligible actions. Explicit checkpoints remain. |
 | `dontAsk` | Auto-denies unless pre-approved via rules |
 | `bypassPermissions` | Skips all prompts (ONLY for isolated containers/VMs) |

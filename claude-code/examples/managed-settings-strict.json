@@ -1,19 +1,19 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "_comment": "STRICT enterprise lockdown. All write/exec tools are denied at managed level. Users cannot override any permission rules. Bypass mode, auto mode, and remote control are disabled. Use for regulated environments (finance, healthcare, government). All MCP tool calls remain denied by mcp__*; do not add allow/ask exceptions because deny wins.",
+  "_comment": "STRICT. Manual review of edits and commands. Deny MCP, bypass and auto mode.",
   "permissions": {
     "allow": [
       "Read",
       "Grep",
-      "Glob",
-      "LS"
+      "Glob"
     ],
     "ask": [
-      "Diff",
       "Write",
       "Edit",
       "MultiEdit",
+      "NotebookEdit",
       "Bash",
+      "PowerShell",
       "WebFetch"
     ],
     "deny": [
@@ -88,10 +88,38 @@
       "Write(./**/*.pem)",
       "Write(./**/*.key)",
       "Write(./**/*.p12)",
-      "Write(./**/*.pfx)"
+      "Write(./**/*.pfx)",
+      "Edit(~/.ssh/**)",
+      "Edit(~/.aws/**)",
+      "Edit(~/.config/gcloud/**)",
+      "Edit(~/.azure/**)",
+      "Edit(~/.kube/**)",
+      "Edit(~/.docker/**)",
+      "Edit(~/.gnupg/**)",
+      "Edit(~/.bashrc)",
+      "Edit(~/.zshrc)",
+      "Edit(~/.profile)",
+      "Edit(~/.bash_profile)",
+      "Edit(~/.npmrc)",
+      "Edit(~/.pypirc)",
+      "Edit(~/.netrc)",
+      "Edit(~/.git-credentials)",
+      "Edit(./.env)",
+      "Edit(./.env.*)",
+      "Edit(./secrets/**)",
+      "Edit(./**/*.pem)",
+      "Edit(./**/*.key)",
+      "Edit(./**/*.p12)",
+      "Edit(./**/*.pfx)",
+      "Read(./**/.env)",
+      "Read(./**/.env.*)",
+      "Edit(./**/.env)",
+      "Edit(./**/.env.*)"
     ],
     "disableBypassPermissionsMode": "disable",
-    "blockReadsOutsideWorkingDirectories": true
+    "blockReadsOutsideWorkingDirectories": true,
+    "defaultMode": "default",
+    "blockWritesOutsideWorkingDirectories": true
   },
   "allowManagedPermissionRulesOnly": true,
   "disableAutoMode": "disable",
@@ -104,7 +132,6 @@
   "disableDeepLinkRegistration": "disable",
   "disableWorkflows": true,
   "disableAgentView": true,
-  "disableArtifact": true,
   "disableBundledSkills": true,
   "fileCheckpointingEnabled": false,
   "awaySummaryEnabled": false,
@@ -113,7 +140,7 @@
   "forceLoginMethod": "claudeai",
   "forceLoginOrgUUID": "REPLACE_WITH_YOUR_ORG_UUID",
   "autoUpdatesChannel": "stable",
-  "requiredMinimumVersion": "2.1.212",
+  "requiredMinimumVersion": "2.1.345",
   "availableModels": [
     "sonnet",
     "haiku"
@@ -129,7 +156,19 @@
       "denyRead": [
         "~/",
         "//etc/",
-        "//var/"
+        "//var/",
+        "~/.ssh",
+        "~/.aws",
+        "~/.gnupg",
+        "~/.config/gcloud",
+        "~/.azure",
+        "~/.kube",
+        "~/.docker/config.json",
+        "~/.npmrc",
+        "~/.netrc",
+        "~/.git-credentials",
+        "~/**/.env",
+        "~/**/.env.*"
       ],
       "allowRead": [
         "."
@@ -140,12 +179,14 @@
         "//var/",
         "//tmp/"
       ],
-      "disabled": false
+      "disabled": false,
+      "allowManagedReadPathsOnly": true
     },
     "network": {
       "allowManagedDomainsOnly": true,
       "allowLocalBinding": false,
-      "allowAllUnixSockets": false
+      "allowAllUnixSockets": false,
+      "strictAllowlist": true
     },
     "allowAppleEvents": false,
     "enableWeakerNetworkIsolation": false,
@@ -172,5 +213,17 @@
   "disableBrowserExternalNavigation": true,
   "disableMobileSimulatorTools": true,
   "wslInheritsWindowsSettings": true,
-  "enableAllProjectMcpServers": false
+  "enableAllProjectMcpServers": false,
+  "useAutoModeDuringPlan": false,
+  "skipWebFetchPreflight": false,
+  "enableArtifact": false,
+  "autoContinueAtUsageLimit": false,
+  "attribution": {
+    "sessionUrl": false
+  },
+  "allowedChannelPlugins": [],
+  "syncClaudeAiSkills": false,
+  "disableCommandPluginSources": true,
+  "isolatePeerMachines": true,
+  "crossSessionInbound": "refuse"
 }

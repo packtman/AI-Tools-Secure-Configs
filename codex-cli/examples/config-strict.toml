@@ -4,7 +4,9 @@
 # or use requirements.toml for admin-enforced constraints.
 
 sandbox_mode = "read-only"
+# Only eligible approval requests go to the reviewer.
 approval_policy = "on-request"
+approvals_reviewer = "user"
 cli_auth_credentials_store = "keyring"
 model = "o4-mini"
 web_search = "disabled"
@@ -15,6 +17,22 @@ network_access = false
 # Disable high-risk features (pinnable via requirements.toml in Enterprise)
 [features]
 browser_use = false
+browser_use_external = false
+browser_use_full_cdp_access = false
 computer_use = false
 memories = false
 multi_agent = false
+
+# Keep connected app approvals with a person, even during automatic shell review.
+[apps._default]
+approvals_reviewer = "user"
+default_tools_approval_mode = "prompt"
+destructive_enabled = false
+open_world_enabled = false
+enabled = false
+
+[feedback]
+enabled = false
+
+[windows]
+sandbox = "elevated"

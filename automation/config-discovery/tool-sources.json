@@ -66,7 +66,16 @@
             "allowAllClaudeAiMcps",
             "managed settings",
             "permissions",
-            "MCP"
+            "MCP",
+            "classifyAllShell",
+            "defaultMode",
+            "disableAutoMode",
+            "useAutoModeDuringPlan",
+            "blockReadsOutsideWorkingDirectories",
+            "blockWritesOutsideWorkingDirectories",
+            "enableArtifact",
+            "skipWebFetchPreflight",
+            "allowManagedReadPathsOnly"
           ]
         },
         {
@@ -80,6 +89,17 @@
             "managed-mcp.json",
             "connectors"
           ]
+        },
+        {
+          "name": "Auto mode configuration",
+          "kind": "docs",
+          "url": "https://code.claude.com/docs/en/auto-mode-config",
+          "watch_for": [
+            "autoMode",
+            "permissions.ask",
+            "permissions.deny",
+            "classifier"
+          ]
         }
       ]
     },
@@ -92,15 +112,21 @@
       ],
       "tier_files": {
         "strict": [
-          "cursor/examples/permissions-strict.json"
+          "cursor/examples/permissions-strict.json",
+          "cursor/examples/sandbox-strict.json",
+          "cursor/examples/enterprise-policy-strict.json"
         ],
         "moderate": [
           "cursor/examples/permissions-moderate.json",
           "rollout-guide/configs/cursor/permissions-moderate.json",
-          "rollout-guide/configs/cursor/settings.json"
+          "rollout-guide/configs/cursor/settings.json",
+          "cursor/examples/sandbox-moderate.json",
+          "cursor/examples/enterprise-policy-moderate.json"
         ],
         "baseline": [
-          "cursor/examples/permissions-baseline.json"
+          "cursor/examples/permissions-baseline.json",
+          "cursor/examples/sandbox-baseline.json",
+          "cursor/examples/enterprise-policy-baseline.json"
         ]
       },
       "sources": [
@@ -113,7 +139,10 @@
             "team",
             "policy",
             "audit",
-            "privacy"
+            "privacy",
+            "readBoundary",
+            "Read Controls",
+            "Auto-review"
           ]
         },
         {
@@ -139,14 +168,18 @@
       ],
       "tier_files": {
         "strict": [
-          "github-copilot/examples/org-policy-strict.json"
+          "github-copilot/examples/org-policy-strict.json",
+          "github-copilot/examples/managed-settings-strict.json"
         ],
         "moderate": [
           "github-copilot/examples/org-policy-moderate.json",
-          "rollout-guide/configs/github-copilot/org-policy-moderate.json"
+          "rollout-guide/configs/github-copilot/org-policy-moderate.json",
+          "github-copilot/examples/managed-settings-moderate.json",
+          "rollout-guide/configs/github-copilot/managed-settings-moderate.json"
         ],
         "baseline": [
-          "github-copilot/examples/org-policy-baseline.json"
+          "github-copilot/examples/org-policy-baseline.json",
+          "github-copilot/examples/managed-settings-baseline.json"
         ]
       },
       "sources": [
@@ -172,6 +205,20 @@
             "patterns",
             "excluded",
             "audit"
+          ]
+        },
+        {
+          "name": "Enterprise managed settings",
+          "kind": "docs",
+          "url": "https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings",
+          "watch_for": [
+            "learningMode",
+            "auth.git",
+            "auth.gh",
+            "allowOutbound",
+            "addCurrentWorkingDirectory",
+            "forceRemoteSettingsRefresh",
+            "disableBypassPermissionsMode"
           ]
         }
       ]
@@ -217,6 +264,18 @@
             "policy",
             "permissions"
           ]
+        },
+        {
+          "name": "Codex config schema",
+          "kind": "repository",
+          "url": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/core/config.schema.json",
+          "watch_for": [
+            "approvals_reviewer",
+            "auto_review",
+            "default_tools_approval_mode",
+            "approval_policy",
+            "sandbox_mode"
+          ]
         }
       ]
     },
@@ -255,14 +314,34 @@
         },
         {
           "name": "OpenAI Codex config reference",
-          "kind": "repository",
-          "url": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/config.md",
+          "kind": "docs",
+          "url": "https://developers.openai.com/codex/config-reference/",
           "watch_for": [
-            "config",
-            "sandbox",
-            "approval",
-            "model",
-            "profiles"
+            "approvals_reviewer",
+            "allowed_approvals_reviewers",
+            "guardian_policy_config",
+            "browser_use_external",
+            "allowed_sandbox_implementations",
+            "feedback.enabled",
+            "cli_auth_credentials_store",
+            "full_cdp_access",
+            "default_app_access",
+            "downloads",
+            "access_approval_lifetime",
+            "auto_review"
+          ]
+        },
+        {
+          "name": "Managed configuration",
+          "kind": "docs",
+          "url": "https://developers.openai.com/codex/enterprise/managed-configuration/",
+          "watch_for": [
+            "auto_review",
+            "allowed_approvals_reviewers",
+            "allowed_permission_profiles",
+            "permissions.filesystem",
+            "browser_use",
+            "computer_use"
           ]
         }
       ]
