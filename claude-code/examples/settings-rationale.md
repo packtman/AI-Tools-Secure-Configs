@@ -78,7 +78,7 @@ Every managed setting explained: **what it does**, **why it matters**, and **the
 
 ### `permissions.defaultMode` and `disableAutoMode`
 
-Baseline and Moderate use `auto` with `autoMode.classifyAllShell: true`. Do not set `disableAutoMode` to `"allow"`. Omit it. Strict sets the mode to `default` and locks out auto with `"disable"`. All tiers block bypass and keep plan-mode shell review manual.
+Baseline and Moderate use `auto` with `autoMode.classifyAllShell: true`. Omit `disableAutoMode` in every tier. Its only valid value is `"disable"`, and managed settings treat an invalid value such as `"allow"` as `"disable"`. Strict sets the mode to `default`, so sessions start in manual review and people can switch to auto. Blanket `ask` rules for `Bash`, `Write` or `Edit` would still prompt for every call in auto mode, so each tier asks only for specific publishing and deployment commands. All tiers block bypass and keep plan-mode shell review manual.
 
 A blanket Bash, Write or Edit ask rule would interrupt routine work. Use explicit checkpoints for matching pushes, publishes, deployments and selected MCP calls. Local edits can proceed without a separate classifier decision. Retain branch protection, credential isolation and sandbox enforcement. See the [review guide](../../rollout-guide/AUTO-REVIEW.md).
 
@@ -300,7 +300,7 @@ Do not set `CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK` or `CLAUDE_CODE_SKIP_FAST_MODE
 | Environment | Recommended | Reasoning |
 |-------------|-------------|-----------|
 | Regulated | `true` | Strict network control. Only approved registries and APIs. |
-| Standard enterprise | `false` | Let users approve new domains via prompts during development. |
+| Standard enterprise | `true` | Auto mode needs a fixed boundary. Replace the example `allowedDomains` with your approved registries and Git host. |
 
 ---
 

@@ -104,6 +104,10 @@ Do not put `ANTHROPIC_MODEL` or `CLAUDE_MODEL` in this fragment. Those variables
     "filesystem": {
       "denyRead": ["~/.ssh", "~/.aws", "~/.gnupg"],
       "denyWrite": ["~/", "//etc/"]
+    },
+    "network": {
+      "allowManagedDomainsOnly": true,
+      "allowedDomains": ["registry.npmjs.org", "pypi.org", "files.pythonhosted.org", "github.com"]
     }
   }
 }

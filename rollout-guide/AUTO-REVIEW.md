@@ -4,7 +4,7 @@ Use Moderate for a pilot on a trusted development repository. Let routine edits 
 
 | Client | Baseline and Moderate | Strict | What to verify |
 |---|---|---|---|
-| [Claude Code](../claude-code/examples/managed-settings-moderate.json) | Start in auto mode with shell classification | Manual, auto disabled | Explicit asks and denies still match |
+| [Claude Code](../claude-code/examples/managed-settings-moderate.json) | Start in auto mode with shell classification | Start in manual review, auto available inside the sandbox | Explicit asks and denies still match |
 | [Codex CLI](../codex-cli/examples/config-moderate.toml) and [Desktop](../codex-desktop/examples/config-moderate.toml) | Auto-review eligible requests, allow switching to a person | User reviewer only | Pair client defaults with managed requirements |
 | [Cursor](../cursor/examples/enterprise-policy-moderate.json) | Auto-review | Allowlist by default | Set the team policy and deploy the sandbox |
 | [GitHub Copilot](../github-copilot/examples/managed-settings-moderate.json) | Bypass disabled | Bypass disabled, tighter sandbox | Keep global approval off |

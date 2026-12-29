@@ -65,7 +65,7 @@ These settings control Claude Code and Claude Desktop behavior:
 | `permissions.allow` | Array | Tools/commands always allowed without prompting |
 | `permissions.deny` | Array | Tools/commands permanently blocked |
 | `permissions.disableBypassPermissionsMode` | String | Set to `"disable"` to prevent `--dangerously-skip-permissions` |
-| `permissions.disableAutoMode` | String | Set to `"disable"` to prevent auto mode activation |
+| `permissions.disableAutoMode` | String | `"disable"` removes auto mode. Leave it unset to keep auto mode available inside the sandbox. No other value is valid |
 | `allowManagedPermissionRulesOnly` | Boolean | Only managed permission rules apply; user/project rules ignored |
 | `allowedMcpServers` | Array | MCP server allowlist (blocks all others) |
 | `deniedMcpServers` | Array | MCP server denylist |
@@ -300,7 +300,7 @@ Within the managed tier, the first source delivering a non-empty configuration w
 - [ ] Set `isDesktopExtensionEnabled: false` — disable all extensions
 - [ ] Set `secureVmFeaturesEnabled: false` — disable computer use sandbox
 - [ ] Set `permissions.disableBypassPermissionsMode: "disable"` — prevent permission bypass mode
-- [ ] Set `permissions.disableAutoMode: "disable"` — require manual approval for each tool
+- [ ] Leave `permissions.disableAutoMode` unset, and require the sandbox: `sandbox.enabled`, `sandbox.failIfUnavailable` and `sandbox.network.allowManagedDomainsOnly` set to `true`, with approved `allowedDomains`
 - [ ] Deploy approved MCP servers via `allowedMcpServers` list only
 - [ ] Configure data retention per compliance requirements
 - [ ] Route audit logs to SIEM

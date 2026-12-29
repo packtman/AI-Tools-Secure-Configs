@@ -104,7 +104,7 @@ If both are configured, **server-managed settings win**. Sources do not merge â€
 
 ### With auto mode configuration
 
-Add only verified destinations. Prose rules guide the classifier. Keep deterministic denies in the managed permission policy.
+Add only verified destinations. Prose rules guide the classifier. Keep `"$defaults"` in each list, because leaving it out can replace the built-in rules. Keep deterministic denies in the managed permission policy.
 
 ```json
 {
@@ -112,11 +112,13 @@ Add only verified destinations. Prose rules guide the classifier. Keep determini
   "autoMode": {
     "classifyAllShell": true,
     "environment": [
+      "$defaults",
       "Source control: github.example.com/acme-corp and all repos under it",
       "Trusted cloud buckets: s3://acme-build-artifacts",
       "Trusted internal domains: *.corp.example.com"
     ],
     "hard_deny": [
+      "$defaults",
       "Never run terraform destroy",
       "Never run kubectl delete namespace",
       "Never push to main or master branches"

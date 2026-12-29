@@ -41,7 +41,7 @@
         "Read(**/.env)"
       ],
       "disableBypassPermissionsMode": "disable",
-      "disableAutoMode": "disable"
+      "defaultMode": "auto"
     },
     "allowManagedPermissionRulesOnly": true,
     "allowManagedMcpServersOnly": true,
@@ -50,7 +50,11 @@
     "forceRemoteSettingsRefresh": true,
     "claudeMd": "Follow security guidelines. Never commit secrets. Use approved package registries only.",
     "sandbox": {
+      "enabled": true,
+      "failIfUnavailable": true,
+      "allowUnsandboxedCommands": false,
       "network": {
+        "allowManagedDomainsOnly": true,
         "allowedDomains": [
           "*.github.com",
           "*.npmjs.org",

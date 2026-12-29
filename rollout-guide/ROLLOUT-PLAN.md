@@ -261,13 +261,13 @@ Full Copilot managed-settings rollout (plan, MDM paths, validation, workflow not
 | Setting | Baseline | Moderate | Strict | Reason for Difference |
 |---------|----------|----------|--------|----------------------|
 | `permissions.allow` | Read tools and two GitHub reads | Read tools only in rollout | Read tools only | The separate Moderate example also allows GitHub metadata lookup |
-| `permissions.ask` | Selected commands, web and GitHub writes | Selected commands, web and all remaining MCP calls in rollout | Edits, shell and web | Retain checkpoints where they matter |
+| `permissions.ask` | Selected commands, web and GitHub writes | Selected commands, web and all remaining MCP calls in rollout | Selected commands and web (all MCP denied) | Retain checkpoints where they matter. A blanket Bash or Edit rule would prompt for every call in auto mode |
 | `permissions.deny` (shell patterns) | curl\|bash, rm -rf, sudo, eval, nc, python -m http.server | Same + chmod 777, exec, nohup, python -c, node -e | Same + ALL curl, ALL wget, ALL rm, ALL chmod, ALL chown, setsid, ruby -e, perl -e, php -r | Strict blocks entire command families, not just dangerous arguments |
 | `permissions.deny` (read patterns) | .env, *.pem, *.key, ~/.ssh, ~/.aws, ~/.gnupg, /etc/shadow | Same + credentials*, ~/.config/gcloud, ~/.azure, ~/.kube, ~/.docker, ~/.npmrc, ~/.netrc, ~/.git-credentials, /etc/passwd | Same + *.jks, *.keystore, *secret*, *token*, ~/.pypirc, /etc/sudoers, /etc/ssl/private | Each tier adds more credential file patterns |
 | `disableBypassPermissionsMode` | `"disable"` | `"disable"` | `"disable"` | Prevent skipping permission checks |
 | `allowManagedPermissionRulesOnly` | `false` | `false` | `true` | Strict prevents any user/project override of permission rules |
 | `permissions.defaultMode` | `auto` | `auto` | `default` | Keep classifier review distinct from bypass |
-| `disableAutoMode` | Omitted | Omitted | `"disable"` | Strict keeps manual review |
+| `disableAutoMode` | Omitted | Omitted | Omitted | Auto mode stays available in every tier. Strict starts in manual review |
 | `disableWorkflows` | `false` | `true` | `true` | Baseline allows dynamic workflows with local confirmation; Moderate and Strict block research-preview long-running workflows until admins define rollout controls |
 | `disableAgentView` | `false` | `true` | `true` | Baseline allows background agents; Moderate and Strict keep agent work in the foreground |
 | `enableArtifact` | Omitted | `false` | `false` | Block publishing session data |
@@ -292,7 +292,7 @@ Full Copilot managed-settings rollout (plan, MDM paths, validation, workflow not
 | `sandbox.enabled` | `true` | `true` | `true` | Isolate shell commands |
 | `sandbox.autoAllowBashIfSandboxed` | `false` | `false` | `false` | Sandboxing alone grants no approval |
 | `sandbox.failIfUnavailable` | `true` | `true` | `true` | Require local isolation |
-| `sandbox.network.allowManagedDomainsOnly` | Not set | `false` (users approve new domains) | `true` | Strict locks network egress to managed allowlist |
+| `sandbox.network.allowManagedDomainsOnly` | Not set | `true`, with example `allowedDomains` | `true`, with no domains until you add them | Auto mode runs in a sandbox that reaches only approved domains |
 | `autoMemoryEnabled` | Unset | `false` | `false` | Reduce persistent state |
 | `forceLoginMethod` | Not set | `"claudeai"` | `"claudeai"` | Enterprise tiers force org-managed login |
 | `forceLoginOrgUUID` | Not set | Set to org UUID | Set to org UUID | Prevents personal account usage |

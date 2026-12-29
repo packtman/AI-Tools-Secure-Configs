@@ -4,7 +4,7 @@ This directory contains comprehensive, security-hardened configurations for **Cl
 
 ## Review defaults
 
-Baseline and Moderate start in `auto` on supported interactive clients. Managed `autoMode.classifyAllShell` suspends shell allow rules during auto mode. The sandbox remains required. Matching publication and deployment commands, WebFetch and specified MCP calls still prompt. Strict disables auto and bypass. Review the [pilot checklist](../rollout-guide/AUTO-REVIEW.md) before upgrading.
+Baseline and Moderate start in `auto` on supported interactive clients. Managed `autoMode.classifyAllShell` suspends shell allow rules during auto mode. The sandbox remains required. Matching publication and deployment commands, WebFetch and specified MCP calls still prompt. Moderate and Strict limit sandboxed commands to managed domains. Strict starts in manual review, lets people switch to auto, and disables bypass. Review the [pilot checklist](../rollout-guide/AUTO-REVIEW.md) before upgrading.
 
 The general managed template and Moderate rollout prompt for all remaining MCP tools. The tier examples below illustrate narrower rules for a reviewed GitHub server. Choose one policy. Combining them changes precedence.
 
@@ -242,7 +242,7 @@ Moderate and Strict use `requiredMinimumVersion: "2.1.345"` so clients that do n
 ### Phase 2: Permissions
 - [ ] Deploy `managed-settings.json` with deny rules for dangerous patterns.
 - [ ] Set `disableBypassPermissionsMode: "disable"`.
-- [ ] Verify `/permissions`, `/status` and `claude auto-mode config`. Set `disableAutoMode: "disable"` for Strict.
+- [ ] Verify `/permissions`, `/status` and `claude auto-mode config`. Leave `disableAutoMode` unset in every tier.
 - [ ] Set `disableWorkflows: true` until dynamic workflows have a pilot and usage monitoring.
 - [ ] Set `fastMode: false` and `CLAUDE_CODE_DISABLE_FAST_MODE=1` until Fast mode has billing, usage-credit, and an exception process. This is not Codex `features.fast_mode`; pin both if the org runs both tools.
 - [ ] Consider `allowManagedPermissionRulesOnly: true` for maximum control.
@@ -251,7 +251,7 @@ Moderate and Strict use `requiredMinimumVersion: "2.1.345"` so clients that do n
 - [ ] Enable sandbox with `sandbox.enabled: true`.
 - [ ] Configure `filesystem.denyRead` for sensitive paths.
 - [ ] Configure `filesystem.denyWrite` to restrict writes.
-- [ ] Configure `network.allowedDomains` for legitimate package registries.
+- [ ] Configure `network.allowedDomains` for approved registries and set `network.allowManagedDomainsOnly: true` for Moderate and Strict.
 - [ ] Set `allowUnsandboxedCommands: false`.
 
 ### Phase 4: MCP Governance

@@ -191,7 +191,17 @@
     "allowAppleEvents": false,
     "enableWeakerNetworkIsolation": false,
     "enableWeakerNestedSandbox": false,
+    // Auto mode runs inside a sandbox that reaches only these domains. Replace the
+    // list with your approved registries and Git host. Other domains are blocked
+    // without a prompt, and users cannot add their own.
     "network": {
+      "allowManagedDomainsOnly": true,
+      "allowedDomains": [
+        "registry.npmjs.org",
+        "pypi.org",
+        "files.pythonhosted.org",
+        "github.com"
+      ],
       "allowLocalBinding": false,
       "allowAllUnixSockets": false
     },
