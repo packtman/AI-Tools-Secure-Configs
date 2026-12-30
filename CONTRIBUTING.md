@@ -19,7 +19,7 @@ For a new tool or a change to a tier's defaults, open an issue first so the appr
 4. Use placeholders for hostnames, organization names and identities. Never commit real credentials.
 
 5. If the file has a commented `.jsonc` copy, change both.
-6. Add a line to `CHANGELOG.md` under Unreleased.
+6. Add a line to `CHANGELOG.md` under the current month.
 
 ## Adding a tool
 

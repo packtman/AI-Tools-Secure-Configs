@@ -1,10 +1,8 @@
 # Changelog
 
-Changes to configurations, guides and tooling. Versions follow [Semantic Versioning](https://semver.org): a major version can change what an existing tier allows or blocks.
+Changes to configurations, guides and tooling, newest first. Use it to decide whether your own policy needs a review. This repo is a reference, so it has no releases to install.
 
-## Unreleased
-
-Planned as 1.0.0, the first tagged release.
+## December 2026
 
 ### Removed
 
@@ -15,7 +13,8 @@ Planned as 1.0.0, the first tagged release.
 ### Changed
 
 - Each tool's README opens with its status, how its tier files are used, and what was last verified.
-- Configs that no product loads are marked as references, in place of a placeholder schema address.
+- The main page presents the repo as a reference to read and adapt, with no install steps.
+- Configs that no product loads are marked as reference checklists, in place of a placeholder schema address.
 - Windsurf documentation uses the new name, Devin Desktop, and its current policy paths.
 - Retired Claude and OpenAI model names are replaced.
 - Gemini CLI files use `general.enableAutoUpdate`. The earlier name is not in the vendor's reference.
