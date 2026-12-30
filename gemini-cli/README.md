@@ -3,7 +3,7 @@
 | At a glance | |
 |---|---|
 | **Status** | [Closed to consumer plans](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) since June 18, 2026. Enterprise licenses and paid API keys keep access. |
-| **Tier files** | Deployable. Copy a `settings-*.json` file to a [settings path](#configuration-file-locations). |
+| **Tier files** | Vendor format (`settings-*.json`). Adapt them to your own policy, then see [where it goes](#configuration-file-locations). |
 | **Last verified** | Security settings checked against the vendor reference on December 30, 2026 |
 | **Roll back** | Restore the previous policy, restart the client, then confirm the change took effect. |
 

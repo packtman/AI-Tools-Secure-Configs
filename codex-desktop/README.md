@@ -3,7 +3,7 @@
 | At a glance | |
 |---|---|
 | **Status** | Merged into the [ChatGPT desktop app](https://support.addigy.com/hc/en-us/articles/53439709931155-ChatGPT-and-Codex-Desktop-App-Merger-What-This-Means-for-Your-Fleet) on July 9, 2026. The Codex configuration files still apply. |
-| **Tier files** | Deployable. Copy the `config-*.toml` and `requirements-*.toml` files to a [configuration path](#configuration-file-locations). |
+| **Tier files** | Vendor format (`config-*.toml` and `requirements-*.toml`). Adapt them to your own policy, then see [where it goes](#configuration-file-locations). |
 | **Last verified** | Requirement names checked against the vendor reference on December 30, 2026 |
 | **Roll back** | Restore the previous policy, restart the client, then confirm the change took effect. |
 

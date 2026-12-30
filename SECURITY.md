@@ -18,4 +18,8 @@ Please include, once you have a private channel, the tool and version, operating
 
 ## Supported versions
 
-Fixes are made on `main`. Older copies are not maintained, so compare your deployed policies with the latest files.
+Fixes are made on `main`. Older copies are not maintained.
+
+## Using this repository safely
+
+This is a reference, not a package or an update channel. Do not point device management, scripts or pipelines at it. Keep your own reviewed policy in a repository you control, and treat any change you take from here like other third-party code: read it, confirm it in the vendor documentation and test it.

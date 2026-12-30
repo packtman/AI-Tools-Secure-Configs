@@ -3,7 +3,7 @@
 | At a glance | |
 |---|---|
 | **Status** | Active. [Renamed Devin Desktop](https://devin.ai/blog/windsurf-is-now-devin-desktop) on June 2, 2026. |
-| **Tier files** | Reference. Apply the values through the admin portal and [device policies](#enterprise-policies). |
+| **Tier files** | Checklist. Apply the values through the admin portal and [device policies](#enterprise-policies). |
 | **Last verified** | Policy paths checked against the vendor guide on December 30, 2026 |
 | **Roll back** | Restore the previous values, then confirm the change took effect. |
 

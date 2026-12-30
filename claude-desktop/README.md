@@ -3,7 +3,7 @@
 | At a glance | |
 |---|---|
 | **Status** | Active |
-| **Tier files** | `mcpServers` is deployable. The `_enterprise_policies` block is a reference for MDM keys. |
+| **Tier files** | `mcpServers` uses the vendor format. The `_enterprise_policies` block is a checklist for MDM keys. |
 | **Last verified** | Not yet recorded |
 | **Roll back** | Restore the previous policy, restart the client, then confirm the change took effect. |
 

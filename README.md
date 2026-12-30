@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" alt="AI Tools Secure Configs: hardened, ready-to-adapt policies for AI coding tools" width="100%">
+  <img src=".github/assets/banner.svg" alt="AI Tools Secure Configs: hardened policies to read and adapt" width="100%">
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> ·
+  <a href="#how-to-use-this-repo">How to use</a> ·
   <a href="#choose-a-tier">Choose a tier</a> ·
   <a href="#supported-tools">Supported tools</a> ·
   <a href="#guides">Guides</a> ·
@@ -19,43 +19,27 @@
 
 # AI Tools Secure Configs
 
-Security-hardened configurations for 13 AI tools, from Claude Code, Cursor and GitHub Copilot to the OpenAI and Claude APIs. They are written for the IT, security and platform teams who decide what an AI agent may read, run and send.
+A reference of security-hardened configurations for 13 AI tools, from Claude Code, Cursor and GitHub Copilot to the OpenAI and Claude APIs. They are written for the IT, security and platform teams who decide what an AI agent may read, run and send.
 
 - **Three tiers for every tool.** Pick Strict, Moderate or Baseline and adapt from there.
 - **Reasons, not just settings.** Each tool has a rationale document covering what a setting does, the threat it addresses and what goes wrong without it.
-- **Built for rollout.** Includes deployment checklists, pilot tests, rollback steps and MDM guidance where the tool supports it.
+- **Help with rollout.** Includes deployment checklists, pilot tests, rollback steps and MDM guidance where the tool supports it.
 
-## Quick start
+## How to use this repo
 
-This example puts the Moderate policy for Claude Code on one Linux or macOS test machine.
+Treat this as a reference to read and adapt, not a package to install. Your risks, tools and obligations are your own, and so is the policy you deploy.
 
-**1. Get the configs**
+1. **Find your tool** in [Supported tools](#supported-tools) and check its status.
+2. **Compare the three tiers** and note where they differ. Those differences are the decisions you need to make.
+3. **Read the rationale** for each setting: what it does, the threat it addresses and what breaks.
+4. **Confirm each setting** in the vendor's current documentation. Names and defaults change.
+5. **Write your own policy** and keep it in a repository you control, with your own review and change history.
+6. **Pilot it** on test machines. The [pilot checks](rollout-guide/AUTO-REVIEW.md#pilot-checks) are a starting point.
 
-```bash
-git clone https://github.com/packtman/AI-Tools-Secure-Configs.git
-cd AI-Tools-Secure-Configs
-```
+You can also point your AI assistant at this repo and ask it to compare your current policy with a tier. Review what it suggests before you use it.
 
-**2. Read the policy and its [rationale](claude-code/examples/settings-rationale.md)**, then edit the allowed domains and MCP servers for your organization.
-
-**3. Install it.** This replaces any managed settings already on the machine, so back those up first.
-
-```bash
-# Linux and WSL
-sudo install -D -m 644 claude-code/examples/managed-settings-moderate.json \
-  /etc/claude-code/managed-settings.json
-```
-
-```bash
-# macOS
-sudo mkdir -p "/Library/Application Support/ClaudeCode"
-sudo install -m 644 claude-code/examples/managed-settings-moderate.json \
-  "/Library/Application Support/ClaudeCode/managed-settings.json"
-```
-
-**4. Check it.** Restart Claude Code, then look at `/status`, `/permissions` and `/sandbox`. Run the [pilot checks](rollout-guide/AUTO-REVIEW.md#pilot-checks) before you deploy to anyone else.
-
-Using a different tool? Open its folder in [Supported tools](#supported-tools). Its README covers deployment for that tool.
+> [!IMPORTANT]
+> Don't connect managed devices, scripts or pipelines directly to this repo. These files control what AI agents may do, so an unwanted change here could weaken every machine that follows it. Bring in only what you have reviewed.
 
 ## Choose a tier
 
@@ -94,23 +78,23 @@ Start with **Moderate** for routine development. Tiers behave differently across
 
 ### Tool status
 
-| Tool | Status | Tier files |
+| Tool | Status | Tier file format |
 |---|---|---|
-| Claude Code | Active | Deployable |
-| OpenAI Codex CLI | Active | Deployable |
-| OpenAI Codex Desktop | Merged into the ChatGPT desktop app, July 2026 | Deployable |
-| Cursor | Active | Deployable, except the enterprise policy |
-| GitHub Copilot | Active | Managed settings are deployable, org policy is a reference |
-| Google Gemini CLI | Enterprise and paid API keys only since June 2026 | Deployable |
-| Devin Desktop | Renamed from Windsurf, June 2026 | Reference |
-| Amazon Q Developer | IDE plugins and paid plans end April 30, 2027 | Deployable IAM policies |
-| Tabnine Enterprise | Active | Reference |
-| Claude Desktop | Active | MCP settings are deployable, policy keys are a reference |
-| Anthropic Claude API | Active | Reference |
-| OpenAI API Platform | Active | Reference |
-| Google Gemini | Active | Reference |
+| Claude Code | Active | Vendor format |
+| OpenAI Codex CLI | Active | Vendor format |
+| OpenAI Codex Desktop | Merged into the ChatGPT desktop app, July 2026 | Vendor format |
+| Cursor | Active | Vendor format, except the enterprise policy |
+| GitHub Copilot | Active | Vendor format for managed settings, checklist for org policy |
+| Google Gemini CLI | Enterprise and paid API keys only since June 2026 | Vendor format |
+| Devin Desktop | Renamed from Windsurf, June 2026 | Checklist |
+| Amazon Q Developer | IDE plugins and paid plans end April 30, 2027 | Vendor format (IAM policies) |
+| Tabnine Enterprise | Active | Checklist |
+| Claude Desktop | Active | Vendor format for MCP settings, checklist for policy keys |
+| Anthropic Claude API | Active | Checklist |
+| OpenAI API Platform | Active | Checklist |
+| Google Gemini | Active | Checklist |
 
-**Deployable** files are read by the product. **Reference** files are checklists of values to set in an admin console, API or application. Each tool's README shows what was last verified and when.
+**Vendor format** files use the syntax the product reads, so you can compare them with your own. **Checklist** files list values to set in an admin console, API or application. Each tool's README shows what was last verified and when.
 
 > [!NOTE]
 > Policy syntax differs between tools. Don't copy one tool's JSON into another.

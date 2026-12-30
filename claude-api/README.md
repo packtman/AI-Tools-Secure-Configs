@@ -3,7 +3,7 @@
 | At a glance | |
 |---|---|
 | **Status** | Active |
-| **Tier files** | Reference. Apply the values in the Claude Console or through the Admin API. |
+| **Tier files** | Checklist. Apply the values in the Claude Console or through the Admin API. |
 | **Last verified** | Models checked on December 30, 2026 |
 | **Roll back** | Restore the previous values, then confirm the change took effect. |
 

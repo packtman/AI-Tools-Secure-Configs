@@ -3,7 +3,7 @@
 | At a glance | |
 |---|---|
 | **Status** | Active |
-| **Tier files** | Reference. Apply the values in the Google Cloud console and your application code. |
+| **Tier files** | Checklist. Apply the values in the Google Cloud console and your application code. |
 | **Last verified** | Not yet recorded |
 | **Roll back** | Restore the previous values, then confirm the change took effect. |
 

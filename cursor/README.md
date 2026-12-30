@@ -3,7 +3,7 @@
 | At a glance | |
 |---|---|
 | **Status** | Active |
-| **Tier files** | `permissions-*.json` and `sandbox-*.json` are deployable. `enterprise-policy-*.json` is a reference for dashboard settings. |
+| **Tier files** | `permissions-*.json` and `sandbox-*.json` use the vendor format. `enterprise-policy-*.json` is a checklist for dashboard settings. |
 | **Last verified** | Not yet recorded |
 | **Roll back** | Restore the previous policy, restart the client, then confirm the change took effect. |
 

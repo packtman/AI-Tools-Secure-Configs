@@ -78,7 +78,7 @@ Claude Code can make a **per-tool decision** independently of whether the MCP se
 | **Ask** | GitHub `create_issue`, `create_pull_request` | Prompts the user to approve the call |
 | **Deny** | GitHub `delete_file`, `push_files`; all filesystem/shell MCP tools | Blocks the call |
 
-A copyable **Claude Code** example is in [`mcp-tool-permissions.json`](./mcp-tool-permissions.json). Merge its `permissions` object into the appropriate `settings.json` or enterprise `managed-settings.json` (do **not** replace the entire managed settings file):
+A **Claude Code** example is in [`mcp-tool-permissions.json`](./mcp-tool-permissions.json). Merge its `permissions` object into the appropriate `settings.json` or enterprise `managed-settings.json` (do **not** replace the entire managed settings file):
 
 ```json
 {

@@ -3,7 +3,7 @@
 | At a glance | |
 |---|---|
 | **Status** | Active |
-| **Tier files** | Deployable. Copy a `managed-settings-*.json` file to the [managed settings path](#managed-settings-deployment). |
+| **Tier files** | Vendor format (`managed-settings-*.json`). Adapt them to your own policy, then see [where it goes](#managed-settings-deployment). |
 | **Last verified** | Setting names checked against the vendor reference on December 30, 2026 |
 | **Roll back** | Restore the previous policy, restart the client, then confirm the change took effect. |
 
@@ -34,11 +34,11 @@ The general managed template and Moderate rollout prompt for all remaining MCP t
 | `examples/managed-settings-baseline.json` | **Baseline** — Essential security only (startups, individual devs) |
 | `examples/managed-settings-drop-in.md` | Multi-file drop-in directory guide |
 | `examples/hooks-security.json` | Security-focused hooks (audit, secret scanning, destructive command blocking) |
-| `examples/hook-scripts/*.sh` | Ready-to-use hook shell scripts |
+| `examples/hook-scripts/*.sh` | Example hook shell scripts to review and adapt |
 | `examples/sandbox-config.json` | OS-level sandbox (filesystem + network isolation) |
 | `examples/managed-mcp.json` | Managed MCP server configuration |
 | `examples/mcp-security.md` | MCP server security guide (risk model, allowlists, best practices) |
-| `examples/mcp-tool-permissions.json` | Copyable example: allow, ask, or deny specific MCP tool calls |
+| `examples/mcp-tool-permissions.json` | Example: allow, ask, or deny specific MCP tool calls |
 | `examples/server-managed-settings-guide.md` | Claude.ai Admin Console deployment guide |
 | `examples/environment-variables-reference.md` | Security-relevant env vars reference |
 | `examples/permissions-cheatsheet.md` | Complete permission rules quick reference |
@@ -159,7 +159,7 @@ Hooks execute at specific points in Claude Code's lifecycle. Security-relevant h
 
 Hook types: `command` (shell), `http` (webhook), `mcp_tool`, `prompt` (LLM), `agent`.
 
-See `examples/hooks-security.json` and `examples/hook-scripts/` for ready-to-use examples.
+See `examples/hooks-security.json` and `examples/hook-scripts/` for examples.
 
 ### Managed hooks control
 

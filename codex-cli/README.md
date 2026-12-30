@@ -3,7 +3,7 @@
 | At a glance | |
 |---|---|
 | **Status** | Active |
-| **Tier files** | Deployable. Copy a `config-*.toml` file to a [configuration path](#configuration-hierarchy-highest--lowest-priority). |
+| **Tier files** | Vendor format (`config-*.toml`). Adapt them to your own policy, then see [where it goes](#configuration-hierarchy-highest--lowest-priority). |
 | **Last verified** | Models checked on December 30, 2026 |
 | **Roll back** | Restore the previous policy, restart the client, then confirm the change took effect. |
 
