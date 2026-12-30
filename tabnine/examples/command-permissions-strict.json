@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ai-secure-configs.example/schemas/tabnine/command-permissions.json",
+  "_usage": "Reference checklist. The product does not load this file. Apply the values through Tabnine Admin Console.",
   "_comment": "STRICT Tabnine command permissions. Read-only commands only. All write, infrastructure, and package management commands disabled. Use for regulated environments.",
 
   "default_permission": "disabled",

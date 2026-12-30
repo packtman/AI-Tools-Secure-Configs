@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ai-secure-configs.example/schemas/claude-api/rate-limits.json",
+  "_usage": "Reference checklist. The product does not load this file. Apply the values through Claude Console and Admin API.",
   "_comment": "Rate-limit and spend-cap policy per workspace. Apply via the Admin API Rate Limits endpoint.",
 
   "workspaces": [

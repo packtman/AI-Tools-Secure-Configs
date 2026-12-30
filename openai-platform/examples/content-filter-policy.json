@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ai-secure-configs.example/schemas/openai/content-filter-policy.json",
+  "_usage": "Reference checklist. The product does not load this file. Apply the values through OpenAI Platform settings and Admin API.",
   "_comment": "Content filtering and safety configuration for OpenAI API calls. Apply these settings in your application layer when making API requests.",
 
   "moderation": {
@@ -23,8 +23,7 @@
     "max_tokens_per_request": 4096,
     "max_input_tokens": 128000,
     "allowed_models": [
-      "gpt-4o",
-      "gpt-4o-mini"
+      "gpt-6-luna"
     ],
     "temperature_range": {
       "min": 0.0,

@@ -1,6 +1,5 @@
 {
   "Version": "2012-10-17",
-  "_comment": "STRICT — Read-only Q access. Denies all admin, customization, and agent actions. Region-locked. MFA required. Use for regulated environments.",
   "Statement": [
     {
       "Sid": "AllowQReadOnly",

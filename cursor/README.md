@@ -1,5 +1,12 @@
 # Cursor: Secure Admin Configuration
 
+| At a glance | |
+|---|---|
+| **Status** | Active |
+| **Tier files** | `permissions-*.json` and `sandbox-*.json` use the vendor format. `enterprise-policy-*.json` is a checklist for dashboard settings. |
+| **Last verified** | Not yet recorded |
+| **Roll back** | Restore the previous policy, restart the client, then confirm the change took effect. |
+
 This directory contains security-hardened configurations for **Cursor** (the AI-powered code editor), targeting administrators who need to enforce tool restrictions, workspace trust, sandboxing, and compliance policies across their organization.
 
 ## Review and workspace access

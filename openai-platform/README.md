@@ -1,5 +1,12 @@
 # OpenAI Platform — Secure Admin Configuration
 
+| At a glance | |
+|---|---|
+| **Status** | Active |
+| **Tier files** | Checklist. Apply the values in OpenAI Platform settings or through the Admin API. |
+| **Last verified** | Models checked on December 30, 2026 |
+| **Roll back** | Restore the previous values, then confirm the change took effect. |
+
 This directory contains security-hardened configurations for the **OpenAI API platform** (platform.openai.com), targeting organization owners and security teams who need to enforce access control, audit logging, and data governance.
 
 ## What Is Covered

@@ -1,5 +1,12 @@
 # Google Gemini — Secure Admin Configuration
 
+| At a glance | |
+|---|---|
+| **Status** | Active |
+| **Tier files** | Checklist. Apply the values in the Google Cloud console and your application code. |
+| **Last verified** | Not yet recorded |
+| **Roll back** | Restore the previous values, then confirm the change took effect. |
+
 This directory contains security-hardened configurations for **Google Gemini** (Gemini API, Gemini for Google Cloud, and Gemini Code Assist), targeting GCP administrators who need to enforce safety settings, VPC controls, and organizational policies.
 
 ## What Is Covered

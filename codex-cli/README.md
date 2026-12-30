@@ -1,5 +1,12 @@
 # OpenAI Codex CLI — Secure Admin Configuration
 
+| At a glance | |
+|---|---|
+| **Status** | Active |
+| **Tier files** | Vendor format (`config-*.toml`). Adapt them to your own policy, then see [where it goes](#configuration-hierarchy-highest--lowest-priority). |
+| **Last verified** | Models checked on December 30, 2026 |
+| **Roll back** | Restore the previous policy, restart the client, then confirm the change took effect. |
+
 This directory contains security-hardened configurations for **OpenAI Codex CLI** (the AI coding agent), targeting administrators who need to enforce sandbox restrictions, approval policies, and credential management.
 
 ## What Is Covered

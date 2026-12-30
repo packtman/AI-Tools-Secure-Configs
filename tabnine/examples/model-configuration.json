@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ai-secure-configs.example/schemas/tabnine/model-configuration.json",
+  "_usage": "Reference checklist. The product does not load this file. Apply the values through Tabnine Admin Console.",
   "_comment": "Private LLM endpoint configuration for Tabnine Enterprise. Configure via the Admin Console → Models.",
 
   "private_endpoints": [
@@ -8,7 +8,7 @@
       "provider": "azure",
       "endpoint": "https://your-resource.openai.azure.com",
       "api_version": "2024-06-01",
-      "deployment_name": "gpt-4o",
+      "deployment_name": "YOUR-AZURE-DEPLOYMENT",
       "authentication": {
         "type": "api_key",
         "key_source": "secrets_manager",
@@ -24,7 +24,7 @@
       "name": "bedrock-prod",
       "provider": "amazon_bedrock",
       "region": "us-east-1",
-      "model_id": "anthropic.claude-3-sonnet-20240229-v1:0",
+      "model_id": "YOUR-BEDROCK-MODEL-ID",
       "authentication": {
         "type": "iam_role",
         "role_arn": "arn:aws:iam::ACCOUNT_ID:role/TabnineBedrock"

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ai-secure-configs.example/schemas/windsurf/rbac-roles.json",
+  "_usage": "Reference checklist. The product does not load this file. Apply the values through Devin Desktop admin portal and device policies.",
   "_comment": "Custom RBAC role definitions for Windsurf enterprise. Configure via the Admin Portal.",
 
   "custom_roles": [

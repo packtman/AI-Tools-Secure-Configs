@@ -1,5 +1,12 @@
 # Claude Desktop — Secure Admin Configuration
 
+| At a glance | |
+|---|---|
+| **Status** | Active |
+| **Tier files** | `mcpServers` uses the vendor format. The `_enterprise_policies` block is a checklist for MDM keys. |
+| **Last verified** | Not yet recorded |
+| **Roll back** | Restore the previous policy, restart the client, then confirm the change took effect. |
+
 This directory contains comprehensive, security-hardened configurations for **Claude Desktop** (Anthropic's desktop application), targeting administrators who need to control MCP server access, tool permissions, extension policies, and enterprise-wide deployment.
 
 ## What Is Covered

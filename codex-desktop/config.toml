@@ -16,7 +16,7 @@ approvals_reviewer = "auto_review"
 cli_auth_credentials_store = "keyring"
 
 # Model — pin to a specific model to prevent drift across the team.
-model = "o4-mini"
+model = "gpt-5.6-terra"
 
 # Web search — "cached" returns pre-indexed results, reducing exposure
 # to prompt injection from live web content.

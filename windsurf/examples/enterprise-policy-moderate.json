@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ai-secure-configs.example/schemas/windsurf/enterprise-policy.json",
+  "_usage": "Reference checklist. The product does not load this file. Apply the values through Devin Desktop admin portal and device policies.",
   "_comment": "MODERATE Windsurf enterprise policy. Approved extensions only, workspace trust enabled, telemetry off. Use for standard enterprise teams.",
 
   "AllowedExtensions": [

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ai-secure-configs.example/schemas/claude-api/workspace-rbac.json",
+  "_usage": "Reference checklist. The product does not load this file. Apply the values through Claude Console and Admin API.",
   "_comment": "Example workspace RBAC configuration for the Claude Admin API. Use as a reference when scripting workspace provisioning via the Admin API.",
 
   "organization": {
@@ -23,7 +23,7 @@
           "name": "ml-inference-service",
           "scope": "model_calls_only",
           "rotation_days": 90,
-          "allowed_models": ["claude-sonnet-4-20250514", "claude-haiku-4-20250414"]
+          "allowed_models": ["claude-sonnet-5-5", "claude-haiku-5-5"]
         }
       ]
     },
@@ -41,7 +41,7 @@
           "name": "staging-test-harness",
           "scope": "model_calls_only",
           "rotation_days": 90,
-          "allowed_models": ["claude-sonnet-4-20250514", "claude-haiku-4-20250414", "claude-opus-4-20250514"]
+          "allowed_models": ["claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-5-5"]
         }
       ]
     },
@@ -56,7 +56,7 @@
           "name": "sandbox-exploration",
           "scope": "model_calls_only",
           "rotation_days": 30,
-          "allowed_models": ["claude-haiku-4-20250414"]
+          "allowed_models": ["claude-haiku-5-5"]
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ai-secure-configs.example/schemas/google-gemini/safety-settings.json",
+  "_usage": "Reference checklist. The product does not load this file. Apply the values through Google Cloud console and your application code.",
   "_comment": "Apply these safety settings in your application code when calling the Gemini API. These are NOT server-side configurations — they must be included in each API request.",
 
   "recommended_safety_settings": {

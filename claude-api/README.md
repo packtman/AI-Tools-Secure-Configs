@@ -1,5 +1,12 @@
 # Claude API — Secure Admin Configuration
 
+| At a glance | |
+|---|---|
+| **Status** | Active |
+| **Tier files** | Checklist. Apply the values in the Claude Console or through the Admin API. |
+| **Last verified** | Models checked on December 30, 2026 |
+| **Roll back** | Restore the previous values, then confirm the change took effect. |
+
 This directory contains security-hardened configurations for the **Anthropic Claude API platform** (console.anthropic.com), targeting organization administrators who need to enforce governance, access control, and compliance policies across their teams.
 
 ## What Is Covered

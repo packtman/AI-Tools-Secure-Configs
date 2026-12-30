@@ -1,5 +1,12 @@
 # Amazon Q Developer — Secure Admin Configuration
 
+| At a glance | |
+|---|---|
+| **Status** | Winding down. IDE plugins and paid subscriptions [end on April 30, 2027](https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/). AWS recommends Kiro. |
+| **Tier files** | Vendor format (IAM policies). Adapt them to your own accounts and regions. |
+| **Last verified** | Product status checked on December 30, 2026 |
+| **Roll back** | Restore the previous values, then confirm the change took effect. |
+
 This directory contains security-hardened configurations for **Amazon Q Developer**, targeting AWS administrators who need to enforce IAM policies, encryption settings, and access controls.
 
 ## What Is Covered

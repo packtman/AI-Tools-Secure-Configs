@@ -1,5 +1,12 @@
 # Tabnine — Secure Admin Configuration
 
+| At a glance | |
+|---|---|
+| **Status** | Active. Tabnine is [moving CLI users to its OpenCode plugin](https://docs.tabnine.com/main/getting-started/tabnine-cli/features/yolo-mode). |
+| **Tier files** | Checklist. Apply the values in the Tabnine Admin Console. |
+| **Last verified** | Product status checked on December 30, 2026 |
+| **Roll back** | Restore the previous values, then confirm the change took effect. |
+
 This directory contains security-hardened configurations for **Tabnine** (Enterprise), targeting administrators who need to enforce sandbox restrictions, command permissions, and workspace boundaries.
 
 ## What Is Covered

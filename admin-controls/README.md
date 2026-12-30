@@ -138,7 +138,7 @@ Both files contain the same content: per-tool admin settings summaries followed 
 
 ## Examples
 
-The [`examples/`](./examples/) directory contains ready-to-use admin configuration templates:
+The [`examples/`](./examples/) directory contains example admin configurations to adapt:
 
 | File | Description |
 |------|-------------|

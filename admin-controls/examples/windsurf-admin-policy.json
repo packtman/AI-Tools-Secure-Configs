@@ -53,7 +53,7 @@
     "supercomplete": true,
     "model_access": {
       "mode": "per_team",
-      "default_models": ["claude-sonnet-4", "gpt-4o"],
+      "default_models": ["claude-sonnet-5-5", "gpt-6-luna"],
       "restricted_models": []
     }
   },

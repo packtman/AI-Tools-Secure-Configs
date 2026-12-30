@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ai-secure-configs.example/schemas/google-gemini/safety-settings.json",
+  "_usage": "Reference checklist. The product does not load this file. Apply the values through Google Cloud console and your application code.",
   "_comment": "STRICT Gemini safety settings. Maximum content filtering, aggressive PII handling, tight output limits. Use for regulated environments (healthcare, finance, government).",
 
   "safety_settings": [

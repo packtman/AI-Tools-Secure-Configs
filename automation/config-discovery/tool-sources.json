@@ -347,55 +347,8 @@
       ]
     },
     {
-      "id": "continue-dev",
-      "display_name": "Continue.dev",
-      "repo_paths": [
-        "continue-dev/"
-      ],
-      "tier_files": {
-        "strict": [
-          "continue-dev/examples/config-strict.yaml",
-          "continue-dev/examples/permissions-strict.yaml"
-        ],
-        "moderate": [
-          "continue-dev/examples/config-moderate.yaml",
-          "continue-dev/examples/permissions-moderate.yaml"
-        ],
-        "baseline": [
-          "continue-dev/examples/config-baseline.yaml",
-          "continue-dev/examples/permissions-baseline.yaml"
-        ]
-      },
-      "sources": [
-        {
-          "name": "Configuration reference",
-          "kind": "docs",
-          "url": "https://docs.continue.dev/reference",
-          "watch_for": [
-            "config",
-            "permissions",
-            "models",
-            "context",
-            "MCP"
-          ]
-        },
-        {
-          "name": "Continue repository",
-          "kind": "repository",
-          "url": "https://github.com/continuedev/continue",
-          "watch_for": [
-            "config.yaml",
-            "policy",
-            "secrets",
-            "permissions",
-            "telemetry"
-          ]
-        }
-      ]
-    },
-    {
       "id": "windsurf",
-      "display_name": "Windsurf",
+      "display_name": "Devin Desktop (formerly Windsurf)",
       "repo_paths": [
         "windsurf/"
       ],

@@ -526,58 +526,6 @@
         "... Codex CLI is a coding agent from OpenAI that runs locally on your computer. If you want Codex in your code editor (VS Code, Cursor, Windsurf), install in your IDE. If you want the desktop app experience, run codex app or visit the Codex App page . If you are looking for the cloud-based agent from OpenAI, Codex Web , go to chatgpt.com/codex . Quickstart Installing a ..."
       ]
     },
-    "continue-dev:Configuration reference": {
-      "config_candidates": [
-        "mcpServers",
-        "models"
-      ],
-      "config_candidates_missing_locally": [],
-      "content_length": 196193,
-      "content_type": "text/html; charset=utf-8",
-      "etag": "\"6a5eef26-2fe61\"",
-      "final_url": "https://docs.continue.dev/reference",
-      "hash_basis": "normalized-source-v1",
-      "kind": "docs",
-      "last_changed_at": "2026-09-01T13:09:10+00:00",
-      "last_modified": "Tue, 21 Jul 2026 04:01:42 GMT",
-      "name": "Configuration reference",
-      "sha256": "59e364950be55dcc95bbede696a9025edba6b5f38d59ab85cf7a242eac5339cd",
-      "status": 200,
-      "title_or_prefix": "config.yaml Reference | Continue Docs Search... \u2318 K Docs Blog IDE Extensions CLI Getting Started Install Quick Start Cus",
-      "tool_display_name": "Continue.dev",
-      "tool_id": "continue-dev",
-      "url": "https://docs.continue.dev/reference",
-      "watch_snippets": [
-        "config.yaml Reference | Continue Docs Search... \u2318 K Docs Blog IDE Extensions CLI Getting Started Install Quick Start Customization Overview Features Agent Chat Autocomplete Edit Customiz ...",
-        "... e Docs Search... \u2318 K Docs Blog IDE Extensions CLI Getting Started Install Quick Start Customization Overview Features Agent Chat Autocomplete Edit Customize Customization Overview Models MCP servers Rules Prompts Model Providers Model Roles Deep Dives Reference config.yaml Reference Migrating Config to YAML Continue Documentation MCP Server config.json Reference ( ...",
-        "... Rules Prompts Model Providers Model Roles Deep Dives Reference config.yaml Reference Migrating Config to YAML Continue Documentation MCP Server config.json Reference (Deprecated) Context Providers (Deprecated) @Codebase (Deprecated) @Docs (Deprecated) Guides How to Understand Configuration Configuring Models, Rules, and Tools Codebase and Documentation Awareness U ...",
-        "... Search... \u2318 K Docs Blog IDE Extensions CLI Getting Started Install Quick Start Customization Overview Features Agent Chat Autocomplete Edit Customize Customization Overview Models MCP servers Rules Prompts Model Providers Model Roles Deep Dives Reference config.yaml Reference Migrating Config to YAML Continue Documentation MCP Server config.json Reference (Depr ..."
-      ]
-    },
-    "continue-dev:Continue repository": {
-      "config_candidates": [],
-      "config_candidates_missing_locally": [],
-      "content_length": 365041,
-      "content_type": "text/html; charset=utf-8",
-      "etag": "W/\"205273da1beb776db2e15a2e7fd60b40\"",
-      "final_url": "https://github.com/continuedev/continue",
-      "hash_basis": "normalized-source-v1",
-      "kind": "repository",
-      "last_changed_at": "2026-09-01T13:09:10+00:00",
-      "last_modified": null,
-      "name": "Continue repository",
-      "sha256": "b1c5040605828c24b4e30134d80a77006e745e249556d3adc1120b4480d0b45b",
-      "status": 200,
-      "title_or_prefix": "GitHub - continuedev/continue: open-source coding agent \u00b7 GitHub Skip to content Navigation Menu Sign in Appearance sett",
-      "tool_display_name": "Continue.dev",
-      "tool_id": "continue-dev",
-      "url": "https://github.com/continuedev/continue",
-      "watch_snippets": [
-        "... ESTING.md TESTING.md docs-search-dark-mode-fix.png docs-search-dark-mode-fix.png package-lock.json package-lock.json package.json package.json tsconfig.json tsconfig.json worktree-config.yaml worktree-config.yaml View all files Repository files navigation README Code of conduct Contributing Apache-2.0 license Security More items Continue Pioneering open-source coding a ...",
-        "... ce coding agent continue.dev Topics agent ai cli developer-tools open-source Resources Readme Apache-2.0 license Code of conduct Code of conduct Contributing Contributing Security policy Security policy Activity Custom properties Stars 35.7k stars Watchers 165 watching Forks 5.3k forks Report repository Releases Used by Contributors Languages Footer \u00a9 2026 GitHub, ...",
-        "... ut the Continue Docs . Final 2.0.0 Release We polished Continue and did a final 2.0.0 release of the VS Code extension, CLI, and JetBrains plugin. This included removing anonymous telemetry, pulling out authentication, squashing bugs, and more. VS Code CLI JetBrains Note: We recommend using the Continue CLI instead of the JetBrains plugin. Contributors Thank you to t ..."
-      ]
-    },
     "cursor:MCP documentation": {
       "config_candidates": [],
       "config_candidates_missing_locally": [],
