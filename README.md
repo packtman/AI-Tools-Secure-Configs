@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" alt="AI Tools Secure Configs: hardened policies to read and adapt" width="100%">
+  <img src=".github/assets/banner.svg" alt="AI Tools Secure Configs: security guidelines for configuring AI tools" width="100%">
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#how-to-use-this-repo">How to use</a> ·
+  <a href="#about-these-guidelines">About</a> ·
   <a href="#choose-a-tier">Choose a tier</a> ·
   <a href="#supported-tools">Supported tools</a> ·
   <a href="#guides">Guides</a> ·
@@ -19,27 +19,37 @@
 
 # AI Tools Secure Configs
 
-A reference of security-hardened configurations for 13 AI tools, from Claude Code, Cursor and GitHub Copilot to the OpenAI and Claude APIs. They are written for the IT, security and platform teams who decide what an AI agent may read, run and send.
+**Security guidelines for configuring AI tools.** This project gives IT, security and platform teams practical guidance on what an AI agent should be able to read, run and send. It covers 13 tools, from Claude Code, Cursor and GitHub Copilot to the OpenAI and Claude APIs.
 
-- **Three tiers for every tool.** Pick Strict, Moderate or Baseline and adapt from there.
-- **Reasons, not just settings.** Each tool has a rationale document covering what a setting does, the threat it addresses and what goes wrong without it.
-- **Help with rollout.** Includes deployment checklists, pilot tests, rollback steps and MDM guidance where the tool supports it.
+Each guideline has three parts:
 
-## How to use this repo
+- **Example policies** at three levels: Strict, Moderate and Baseline
+- **Rationale** for the settings: what they do, the threat they address and what can break
+- **Rollout advice**, such as checklists, pilot tests and rollback steps
 
-Treat this as a reference to read and adapt, not a package to install. Your risks, tools and obligations are your own, and so is the policy you deploy.
+## About these guidelines
 
-1. **Find your tool** in [Supported tools](#supported-tools) and check its status.
-2. **Compare the three tiers** and note where they differ. Those differences are the decisions you need to make.
-3. **Read the rationale** for each setting: what it does, the threat it addresses and what breaks.
-4. **Confirm each setting** in the vendor's current documentation. Names and defaults change.
-5. **Write your own policy** and keep it in a repository you control, with your own review and change history.
-6. **Pilot it** on test machines. The [pilot checks](rollout-guide/AUTO-REVIEW.md#pilot-checks) are a starting point.
+This is guidance, not a standard, a certification or a product to install. The examples show one reasonable way to apply each control. Your risks and obligations decide what is right for you.
 
-You can also point your AI assistant at this repo and ask it to compare your current policy with a tier. Review what it suggests before you use it.
+| Use it to | Don't use it as |
+|---|---|
+| Learn which controls each tool offers | Proof of compliance |
+| Review your current policy for gaps | A finished policy to deploy unchanged |
+| Start a discussion about acceptable risk | A replacement for vendor documentation |
+| Draft your own policy | A live source for devices, scripts or pipelines |
+
+### How to apply them
+
+1. **Assess.** Decide what your agents can reach and what would hurt most if it leaked or changed.
+2. **Compare.** Read the three levels for your tool. Where they differ is where you have a decision to make.
+3. **Adapt.** Write your own policy, confirm each setting in the vendor's documentation and record your exceptions.
+4. **Test.** Pilot it before wider use. The [pilot checks](rollout-guide/AUTO-REVIEW.md#pilot-checks) are a starting point.
+5. **Review.** Revisit it when the tool, your risks or this guidance changes.
+
+An AI assistant can help you compare your policy with these guidelines. Check what it suggests before you use it.
 
 > [!IMPORTANT]
-> Don't connect managed devices, scripts or pipelines directly to this repo. These files control what AI agents may do, so an unwanted change here could weaken every machine that follows it. Bring in only what you have reviewed.
+> Keep your policy in a repository you control. If your systems pulled settings straight from here, one bad change could weaken all of them.
 
 ## Choose a tier
 
@@ -125,7 +135,7 @@ Corrections, new tools and better defaults are welcome. Read [CONTRIBUTING.md](C
 
 ## Disclaimer
 
-These configurations are starting points, provided without warranty. Vendors change settings often, so check them against current vendor documentation and test outside production before you deploy. The authors are not responsible for security incidents resulting from their use. This is an independent project, and product names belong to their owners.
+These guidelines are provided for information, without warranty. Following them does not guarantee security or compliance. Vendors change settings often, so check their current documentation. The authors are not responsible for security incidents resulting from their use. This is an independent project, and product names belong to their owners.
 
 ## License
 

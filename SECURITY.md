@@ -22,4 +22,4 @@ Fixes are made on `main`. Older copies are not maintained.
 
 ## Using this repository safely
 
-This is a reference, not a package or an update channel. Do not point device management, scripts or pipelines at it. Keep your own reviewed policy in a repository you control, and treat any change you take from here like other third-party code: read it, confirm it in the vendor documentation and test it.
+This project is guidance, not a package or an update channel. Do not point device management, scripts or pipelines at it. Keep your own reviewed policy in a repository you control, and treat any change you take from here like other third-party code: read it, confirm it in the vendor documentation and test it.

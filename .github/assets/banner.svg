@@ -2,7 +2,7 @@
   <rect width="1200" height="320" rx="16" fill="#0b1f2a"/>
   <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="72" y="142" font-size="60" font-weight="700" fill="#f4f8f9">AI Tools Secure Configs</text>
-    <text x="72" y="196" font-size="27" fill="#a9c3cb">Hardened policies to read and adapt</text>
+    <text x="72" y="196" font-size="27" fill="#a9c3cb">Security guidelines for configuring AI tools</text>
     <g font-size="21" font-weight="600">
       <circle cx="80" cy="249" r="7" fill="#f2b84b"/><text x="98" y="256" fill="#f4f8f9">Strict</text>
       <circle cx="196" cy="249" r="7" fill="#3fc1ad"/><text x="214" y="256" fill="#f4f8f9">Moderate</text>
