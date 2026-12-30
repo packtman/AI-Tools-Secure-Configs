@@ -10,6 +10,8 @@ approvals_reviewer = "user"
 cli_auth_credentials_store = "keyring"
 model = "o4-mini"
 web_search = "disabled"
+# Skip login shell startup files, which often export credentials.
+allow_login_shell = false
 
 [sandbox_workspace_write]
 network_access = false

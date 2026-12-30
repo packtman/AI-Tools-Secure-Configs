@@ -339,7 +339,7 @@ Full Copilot managed-settings rollout (plan, MDM paths, validation, workflow not
 | `allowedMcpServers` | omitted (all except deny) | GitHub Copilot MCP URL | `[]` (built-in only) | GA 2026-08-06. Empty array blocks non-built-in MCP. Cloud agent does not enforce this key. |
 | `deniedMcpServers` | filesystem MCP at `/` | filesystem MCP at `/` | filesystem MCP at `/` | Deny wins. Blocks a root-disk filesystem MCP in every tier. |
 | `strictKnownMarketplaces` | omitted | org GitHub marketplace repo | `[]` (lockdown) | Agent Plugins 1.0 GA 2026-08-12. Empty array blocks all plugin catalogs. |
-| `sandbox.learningMode` | omitted | `deny` | `deny` | Enforce Windows restrictions while recording blocked access. |
+| `sandbox.learningMode` | omitted | `deny` | `deny` | Matches the vendor default. Copilot reads this key only from native Windows device management and ignores it in `managed-settings.json`. |
 | `sandbox.failIfUnavailable` | omitted | `true` | `true` | Stop if local isolation fails. |
 | `sandbox.userPolicy.network.allowOutbound` | omitted | omitted | `false` | Block outbound network from sandboxed commands. |
 | `sandbox.addCurrentWorkingDirectory` | omitted | omitted | `false` | Remove the automatic working directory grant. |

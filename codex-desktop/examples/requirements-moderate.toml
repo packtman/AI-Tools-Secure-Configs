@@ -20,6 +20,8 @@ browser_use_full_cdp_access = false
 browser_use = false
 computer_use = false
 hooks = true
+plugin_sharing = false
+skill_mcp_dependency_install = false
 in_app_local_automation = false
 in_app_dictation = false
 realtime_conversation = false
@@ -31,6 +33,7 @@ allow_global_persistent_approval = false
 disable_auto_review = true
 
 [computer_use]
+allow_locked_computer_use = false
 default_app_access = "deny"
 allow_persistent_approval = false
 

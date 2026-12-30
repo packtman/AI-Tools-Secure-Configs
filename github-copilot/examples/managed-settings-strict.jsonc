@@ -69,6 +69,14 @@
     }
   },
 
+  // WHAT: Keeps prompts, responses and tool content out of telemetry, and stops local settings from adding them.
+  // WHY: Exported content can include source code and credentials. This does not turn telemetry on.
+  // BREAKS IF REMOVED: A user can enable content capture in local settings.
+  "telemetry": {
+    "captureContent": false,
+    "lockCaptureContent": true
+  },
+
   // WHAT: Whether another client can remotely control Copilot sessions hosted on this device.
   // WHY: Remote control is a prompt-injection path from a second machine. Strict disables it on the device.
   // BREAKS IF SET TO enabled: Any authorized client can drive a session on this endpoint.

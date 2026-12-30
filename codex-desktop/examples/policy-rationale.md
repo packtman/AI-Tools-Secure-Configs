@@ -132,6 +132,22 @@ Use `on-request` and select `auto_review` for Baseline and Moderate. Strict requ
 
 ---
 
+## Plugins, hooks and unattended work (in requirements.toml)
+
+| Setting | Strict | Moderate | Reason |
+|---|---|---|---|
+| `allow_managed_hooks_only` | `true` | Unset | Hooks run commands. Strict accepts only managed ones. |
+| `features.plugins`, `features.remote_plugin` | `false` | Unset | Plugins can add tools and instructions that nobody reviewed. |
+| `marketplaces.restrict_to_allowed_sources` | `true`, with no sources | Unset | Add approved sources under `marketplaces.allowed_sources`. |
+| `features.plugin_sharing` | `false` | `false` | Stops people sharing local plugins outside review. |
+| `features.skill_mcp_dependency_install` | `false` | `false` | Stops skills prompting to install missing MCP servers. |
+| `features.goals` | `false` | Unset | Goals can continue work without a new prompt. |
+| `computer_use.allow_locked_computer_use` | `false` | `false` | Blocks Computer Use while a Mac is locked. |
+
+In Strict, `allow_login_shell = false` in the CLI config also stops shell commands from loading login startup files. Tools that depend on those files, such as version managers, may need an explicit path.
+
+---
+
 ## Summary: Recommended Profiles
 
 ### Maximum Lockdown (Regulated)

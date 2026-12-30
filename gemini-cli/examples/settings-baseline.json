@@ -2,7 +2,7 @@
   "_comment": "BASELINE Gemini CLI config — full tool access with sandbox, open MCP, essential restrictions only. Use for startups and individual developers.",
 
   "general": {
-    "disableAutoUpdate": false
+    "enableAutoUpdate": true
   },
 
   "privacy": {
@@ -23,6 +23,7 @@
   "mcpServers": {},
 
   "security": {
+    "disableYoloMode": true,
     "folderTrust": {
       "enabled": true
     }

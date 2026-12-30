@@ -2,7 +2,7 @@
   "_comment": "MODERATE Gemini CLI config — read/write tools with sandbox, scoped MCP servers, telemetry enabled without prompt logging. Use for standard enterprise development teams.",
 
   "general": {
-    "disableAutoUpdate": false
+    "enableAutoUpdate": true
   },
 
   "privacy": {
@@ -41,6 +41,11 @@
   },
 
   "security": {
+    "disableYoloMode": true,
+    "disableAlwaysAllow": true,
+    "environmentVariableRedaction": {
+      "enabled": true
+    },
     "folderTrust": {
       "enabled": true
     },

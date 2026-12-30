@@ -26,7 +26,7 @@ Do not put secrets, tokens, API keys, or Authorization headers in managed settin
 | `sandbox.allowBypass` | omitted | `false` | `false` | Prevents the model from requesting unsandboxed commands. |
 | `sandbox.sandboxMcpServers` | omitted | `true` | `true` | Local MCP processes started by Copilot CLI run inside the sandbox. |
 | `sandbox.sandboxLspServers` | omitted | `true` | `true` | Language servers started by Copilot CLI run inside the sandbox. |
-| `sandbox.learningMode` | omitted | `deny` | `deny` | Enforce Windows restrictions while recording blocked access. |
+| `sandbox.learningMode` | omitted | `deny` | `deny` | Matches the vendor default. Copilot reads this key only from native Windows device management and ignores it in `managed-settings.json`. |
 | `sandbox.failIfUnavailable` | omitted | `true` | `true` | Stop if local isolation fails. |
 | `sandbox.userPolicy.network.allowOutbound` | omitted | omitted | `false` | Block outbound network from sandboxed commands. |
 | `sandbox.addCurrentWorkingDirectory` | omitted | omitted | `false` | Remove the automatic working directory grant. |
@@ -36,7 +36,7 @@ Do not put secrets, tokens, API keys, or Authorization headers in managed settin
 | `sandbox.allowDevToolAccess` | omitted | omitted | `false` | Strict blocks automatic access to caches and registries that often hold tokens. |
 | `remoteControl.mode` | omitted | `requireSSO` | `disabled` | Strict blocks remote control of sessions on the device. Moderate requires SSO for listed orgs. |
 | `permissions.model` | omitted | omitted | omitted | Model picker is not a security control for these tiers. |
-| `telemetry` | omitted | omitted | omitted | OTEL export can carry Authorization headers. Configure collector auth in a secrets manager, not in this JSON. |
+| `telemetry` | omitted | content capture off and locked | content capture off and locked | Does not turn export on. If you add a collector, keep its credentials in a secrets manager and keep the lock in the same object. |
 
 ## Key-by-key rationale
 

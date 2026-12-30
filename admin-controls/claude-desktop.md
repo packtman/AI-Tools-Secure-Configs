@@ -70,7 +70,7 @@ These settings control Claude Code and Claude Desktop behavior:
 | `allowedMcpServers` | Array | MCP server allowlist (blocks all others) |
 | `deniedMcpServers` | Array | MCP server denylist |
 | `allowManagedMcpServersOnly` | Boolean | Only managed MCP server lists apply |
-| `allowManagedPluginsOnly` | Boolean | Only managed plugin lists apply; user plugins ignored |
+| `strictKnownMarketplaces` | Array | Allowlist of plugin marketplaces; an empty array blocks all of them |
 | `channelsEnabled` | Boolean | Allow Claude channels feature |
 | `claudeMd` | String | Inject mandatory system instructions into every session |
 | `forceRemoteSettingsRefresh` | Boolean | Block session startup until server-managed settings confirm |

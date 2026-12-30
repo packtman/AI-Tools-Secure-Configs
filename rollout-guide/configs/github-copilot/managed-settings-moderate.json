@@ -48,6 +48,10 @@
     },
     "learningMode": "deny"
   },
+  "telemetry": {
+    "captureContent": false,
+    "lockCaptureContent": true
+  },
   "remoteControl": {
     "mode": "requireSSO",
     "githubDotComOrganizations": [

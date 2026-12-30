@@ -122,7 +122,6 @@
   "allowManagedHooksOnly": false,
   "allowManagedMcpServersOnly": false,
   "disableClaudeAiConnectors": true,
-  "allowManagedPluginsOnly": false,
   "disableRemoteControl": true,
   "disableSkillShellExecution": false,
   "disableDeepLinkRegistration": "disable",
@@ -192,6 +191,10 @@
       "allowAllUnixSockets": false
     },
     "credentials": {
+      "envVars": [
+        { "name": "ANTHROPIC_API_KEY", "mode": "deny" },
+        { "name": "ANTHROPIC_AUTH_TOKEN", "mode": "deny" }
+      ],
       "allowPlaintextInject": false
     }
   },
@@ -228,5 +231,6 @@
   "syncClaudeAiSkills": false,
   "disableCommandPluginSources": true,
   "isolatePeerMachines": true,
-  "crossSessionInbound": "hold"
+  "crossSessionInbound": "hold",
+  "askUserQuestionTimeout": "never"
 }

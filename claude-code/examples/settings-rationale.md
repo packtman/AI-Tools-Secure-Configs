@@ -462,6 +462,49 @@ Do not set `CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK` or `CLAUDE_CODE_SKIP_FAST_MODE
 | Standard enterprise | `"2.1.345"` or later validated version | Ensures the Moderate policy controls are implemented by the client. |
 | Developer | Keep `minimumVersion` only | Avoid blocking startup while still preventing accidental downgrade. |
 
+### Plugin and customization controls
+
+| Setting | Strict | Moderate | Baseline |
+|---------|--------|----------|----------|
+| `strictKnownMarketplaces` | `[]` | Unset | Unset |
+| `strictPluginOnlyCustomization` | `true` | Unset | Unset |
+| `disableSideloadFlags` | `true` | Unset | Unset |
+
+**What they do:** An empty `strictKnownMarketplaces` list blocks every plugin marketplace, including the official one. `strictPluginOnlyCustomization` blocks skills, agents, hooks and MCP servers that come from user or project files. `disableSideloadFlags` makes Claude Code exit if someone starts it with `--plugin-dir`, `--plugin-url`, `--agents` or `--mcp-config`.
+
+**Why they matter:** A plugin or a checked-in skill can bring its own instructions, hooks and tools. In Strict, those should arrive only through managed settings.
+
+**What breaks:** Project skills, agents, hooks and `.mcp.json` servers stop loading, and scripts that pass the blocked flags fail. To approve a marketplace, replace the empty list with a named source.
+
+### `askUserQuestionTimeout` and `dialogExpiry`
+
+| Setting | Strict | Moderate | Baseline |
+|---------|--------|----------|----------|
+| `askUserQuestionTimeout` | `"never"` | `"never"` | Unset |
+| `dialogExpiry` | `"60s"` | Unset (`"5m"`) | Unset (`"5m"`) |
+
+**What they do:** `askUserQuestionTimeout` decides whether an unanswered question continues with the options already selected. `dialogExpiry` cancels forwarded dialogs and held cross-session messages that nobody answers. It does not cover permission prompts.
+
+**Why they matter:** `"never"` is the vendor default, but users can change it in `/config`. The managed value keeps a person in the loop. A short expiry drops unattended requests sooner.
+
+### `sandbox.credentials.envVars`
+
+**What it does:** Withholds the named environment variables from sandboxed commands. Moderate covers Claude credentials. Strict also covers AWS, GitHub and OpenAI credentials.
+
+**Why it matters:** A build script or package install runs with the developer's environment. Without this, it can read every exported token.
+
+**What breaks:** Sandboxed commands that need one of these variables fail to authenticate. Give those jobs a scoped credential outside the agent session.
+
+### Reviewed but not set in any tier
+
+| Setting | Reason |
+|---------|--------|
+| `disableDesktopLocalSessions` | Leaves Desktop users with nowhere to work unless you also provide SSH hosts or cloud sessions. Set it if you do. |
+| `sandbox.bwrapPath`, `sandbox.socatPath` | Paths depend on your Linux image. Set them if the tools are not on `PATH`. |
+| `parentSettingsBehavior` | The default, `"first-wins"`, is already the safer value. |
+| `blockedMarketplaces` | Needs a list of sources specific to your organization. |
+| `autoCompactWindow` | Affects context size and cost, not access. |
+
 ### Terms intentionally not pinned in tier files
 
 These discovery terms are real documentation tokens but are not enterprise security controls for this repo's tiers:

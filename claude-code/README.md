@@ -149,6 +149,7 @@ Hooks execute at specific points in Claude Code's lifecycle. Security-relevant h
 | `PostToolUse` | Scan for leaked secrets, audit log commands |
 | `Stop` | Session-end audit summary |
 | `ConfigChange` | Log configuration modifications |
+| `InstructionsLoaded` | Record which instruction files entered context, without their contents |
 
 Hook types: `command` (shell), `http` (webhook), `mcp_tool`, `prompt` (LLM), `agent`.
 

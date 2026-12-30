@@ -131,6 +131,9 @@
   "allowManagedHooksOnly": true,
   "allowManagedMcpServersOnly": true,
   "disableClaudeAiConnectors": true,
+  "disableSideloadFlags": true,
+  "strictPluginOnlyCustomization": true,
+  "strictKnownMarketplaces": [],
   "forceRemoteSettingsRefresh": true,
   "disableRemoteControl": true,
   "disableSkillShellExecution": true,
@@ -197,6 +200,16 @@
     "enableWeakerNetworkIsolation": false,
     "enableWeakerNestedSandbox": false,
     "credentials": {
+      "envVars": [
+        { "name": "ANTHROPIC_API_KEY", "mode": "deny" },
+        { "name": "ANTHROPIC_AUTH_TOKEN", "mode": "deny" },
+        { "name": "AWS_ACCESS_KEY_ID", "mode": "deny" },
+        { "name": "AWS_SECRET_ACCESS_KEY", "mode": "deny" },
+        { "name": "AWS_SESSION_TOKEN", "mode": "deny" },
+        { "name": "GH_TOKEN", "mode": "deny" },
+        { "name": "GITHUB_TOKEN", "mode": "deny" },
+        { "name": "OPENAI_API_KEY", "mode": "deny" }
+      ],
       "allowPlaintextInject": false
     }
   },
@@ -230,5 +243,7 @@
   "syncClaudeAiSkills": false,
   "disableCommandPluginSources": true,
   "isolatePeerMachines": true,
-  "crossSessionInbound": "refuse"
+  "crossSessionInbound": "refuse",
+  "askUserQuestionTimeout": "never",
+  "dialogExpiry": "60s"
 }

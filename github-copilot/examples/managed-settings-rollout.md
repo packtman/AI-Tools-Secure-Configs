@@ -153,7 +153,7 @@ Replace `YOUR-ORG` and `YOUR-ORG/YOUR-PLUGIN-MARKETPLACE` before deploy. Never c
 | `deniedMcpServers` | filesystem MCP at `/` | filesystem MCP at `/` | filesystem MCP at `/` | Same concrete disk-exfil block in every tier. |
 | `sandbox.enabled` | omitted | `true` | `true` | CLI sandbox floor for enterprise. Baseline leaves it optional. |
 | `sandbox.allowBypass` | omitted | `false` | `false` | Model cannot request unsandboxed commands. |
-| `sandbox.learningMode` | omitted | `deny` | `deny` | Enforce Windows restrictions while recording blocked access. |
+| `sandbox.learningMode` | omitted | `deny` | `deny` | Matches the vendor default. Copilot reads this key only from native Windows device management and ignores it in `managed-settings.json`. |
 | `sandbox.failIfUnavailable` | omitted | `true` | `true` | Stop if local isolation fails. |
 | `sandbox.userPolicy.network.allowOutbound` | omitted | omitted | `false` | Block outbound network from sandboxed commands. |
 | `sandbox.addCurrentWorkingDirectory` | omitted | omitted | `false` | Remove the automatic working directory grant. |

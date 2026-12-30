@@ -80,6 +80,12 @@ The managed policies are a starting point. For tighter control, create custom po
 
 ---
 
+### Actions taken for the user
+
+Strict and Moderate explicitly deny `q:PassRequest` and `q:UsePlugin`. `q:PassRequest` lets Amazon Q call AWS APIs with the user's own permissions, so a chat can become a change in the account. Moderate also denies agent sessions and code transformation. Strict already denies every `qdeveloper` action. An explicit denial still applies when another attached policy allows the action.
+
+---
+
 ## 3. Service Control Policies (SCPs)
 
 SCPs are the highest-authority guardrails in AWS Organizations. They override IAM policies and are the only way to enforce restrictions across all accounts in an OU.
