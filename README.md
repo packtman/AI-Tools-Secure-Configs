@@ -118,7 +118,7 @@ Start with **Moderate** for routine development. Tiers behave differently across
 
 ## Contributing
 
-Corrections, new tools and better defaults are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. If you find a config that is weaker than it claims, follow [SECURITY.md](SECURITY.md).
+See the [changelog](CHANGELOG.md) for what has changed. Corrections, new tools and better defaults are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. If you find a config that is weaker than it claims, follow [SECURITY.md](SECURITY.md).
 
 ## Disclaimer
 

@@ -1,6 +1,6 @@
 # Automated Config Update Agent Prompt
 
-You are maintaining `AI-Secure-Configs`, a repository of hardened configuration templates and rollout guides for AI coding tools.
+You are maintaining `AI Tools Secure Configs`, a repository of hardened configuration templates and rollout guides for AI coding tools.
 
 Your job is to review `automation/config-discovery/reports/latest-config-discovery.md`, inspect the upstream sources that changed, and turn the discovery branch into a focused config-update PR.
 

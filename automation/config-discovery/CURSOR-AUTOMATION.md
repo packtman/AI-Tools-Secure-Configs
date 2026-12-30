@@ -13,13 +13,13 @@ GitHub Actions acts as the sensor. Cursor Cloud acts as the config-maintenance a
 ## Prompt
 
 ```text
-You are maintaining AI-Secure-Configs.
+You are maintaining AI Tools Secure Configs.
 
 Goal: keep hardened AI tool configs current across Claude Code, Cursor, GitHub Copilot, Codex CLI, Codex Desktop, Continue.dev, Windsurf, Tabnine, Amazon Q Developer, Gemini CLI, Google Gemini, Claude Desktop, OpenAI Platform, and Claude API.
 
 Process:
 
-1. Check for an open config maintenance PR or branch named automation/config-maintenance.
+1. List open pull requests. If one already covers config maintenance, update that branch. Never open a second one.
 2. Read automation/config-discovery/reports/latest-config-discovery.md.
 3. For each changed upstream source, open the upstream source and identify real admin, managed-settings, permission, privacy, sandbox, network, MCP, audit, retention, identity, or content-exclusion controls.
 4. Pay special attention to "Potential config terms not found in local tool files."
