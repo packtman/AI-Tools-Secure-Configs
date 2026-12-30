@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="AI Tools Secure Configs">
+  <rect width="1200" height="320" rx="16" fill="#0b1f2a"/>
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="72" y="142" font-size="60" font-weight="700" fill="#f4f8f9">AI Tools Secure Configs</text>
+    <text x="72" y="196" font-size="27" fill="#a9c3cb">Hardened, ready-to-adapt policies for AI coding tools</text>
+    <g font-size="21" font-weight="600">
+      <circle cx="80" cy="249" r="7" fill="#f2b84b"/><text x="98" y="256" fill="#f4f8f9">Strict</text>
+      <circle cx="196" cy="249" r="7" fill="#3fc1ad"/><text x="214" y="256" fill="#f4f8f9">Moderate</text>
+      <circle cx="348" cy="249" r="7" fill="#7aa7e8"/><text x="366" y="256" fill="#f4f8f9">Baseline</text>
+    </g>
+  </g>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M1000 62 L1088 94 V160 C1088 212 1050 244 1000 262 C950 244 912 212 912 160 V94 Z" fill="#12313f" stroke="#3fc1ad" stroke-width="6"/>
+    <path d="M966 132 L996 160 L966 188" stroke="#f4f8f9" stroke-width="10"/>
+    <path d="M1008 190 H1040" stroke="#f2b84b" stroke-width="10"/>
+  </g>
+</svg>

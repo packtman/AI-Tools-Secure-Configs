@@ -1,0 +1,20 @@
+name: New tool or control
+description: Suggest a tool to cover or a setting to add
+labels: [enhancement]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: What should be covered, and what risk does it address?
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Vendor documentation link

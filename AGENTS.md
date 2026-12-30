@@ -19,7 +19,14 @@ Each top-level directory (e.g. `claude-code/`, `cursor/`, `github-copilot/`) pro
 
 ### Development workflow
 
-There is no build, test suite, or dev server. Development consists of editing documentation and config files. To validate changes:
+There is no build or dev server. Development consists of editing documentation and config files. Run both checks before opening a pull request (Python 3.11+ and PyYAML):
+
+```bash
+python3 automation/validate_configs.py      # configs parse, relative links resolve
+python3 automation/check_review_policy.py   # tier policy regression tests
+```
+
+To validate a single file:
 
 ```bash
 # Validate JSON files
@@ -46,4 +53,4 @@ bash -n path/to/script.sh
 
 - JSONC files (`.jsonc`) contain comments and cannot be validated with standard JSON parsers; they are documentation-oriented config examples.
 - The `claude-code/CLAUDE.md` file is a security instructions template (not project documentation for this repo itself).
-- There is no CI/CD pipeline configured (no `.github/workflows/` directory).
+- `.github/workflows/validate.yml` runs both checks on every pull request and on pushes to `main`. `config-discovery.yml` is started manually.
