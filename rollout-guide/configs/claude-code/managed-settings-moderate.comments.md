@@ -191,3 +191,11 @@ The separate `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` also disables manual backg
 
 ### `CLAUDE_CODE_DISABLE_FAST_MODE: "1"`
 Session kill switch for Fast mode. Read at startup. The `fastMode` settings key cannot turn Fast mode back on while this is set. Do not set `CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK` or `CLAUDE_CODE_SKIP_FAST_MODE_NETWORK_ERRORS`.
+
+## Settings added in the December 2026 review
+
+### `askUserQuestionTimeout: "never"`
+Keeps unanswered questions waiting for a person. Users can otherwise turn on automatic continuation in `/config`.
+
+### `sandbox.credentials.envVars`
+Withholds `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` from sandboxed commands, so build scripts cannot read them.

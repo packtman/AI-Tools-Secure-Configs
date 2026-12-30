@@ -2,7 +2,7 @@
   "_comment": "STRICT Gemini CLI config — read-only tools only, Docker sandbox enforced, no MCP servers, no telemetry prompt logging. Use for regulated environments (finance, healthcare, government).",
 
   "general": {
-    "disableAutoUpdate": true
+    "enableAutoUpdate": false
   },
 
   "privacy": {
@@ -33,6 +33,11 @@
   "mcpServers": {},
 
   "security": {
+    "disableYoloMode": true,
+    "disableAlwaysAllow": true,
+    "environmentVariableRedaction": {
+      "enabled": true
+    },
     "folderTrust": {
       "enabled": true
     },

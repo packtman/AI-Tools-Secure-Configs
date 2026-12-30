@@ -128,7 +128,6 @@
   "allowManagedMcpServersOnly": false,
   // Do not inherit connectors from personal accounts.
   "disableClaudeAiConnectors": true,
-  "allowManagedPluginsOnly": false,
   "disableRemoteControl": true,
   "disableSkillShellExecution": false,
   "disableDeepLinkRegistration": "disable",
@@ -206,6 +205,11 @@
       "allowAllUnixSockets": false
     },
     "credentials": {
+      // Keep Claude credentials out of sandboxed commands.
+      "envVars": [
+        { "name": "ANTHROPIC_API_KEY", "mode": "deny" },
+        { "name": "ANTHROPIC_AUTH_TOKEN", "mode": "deny" }
+      ],
       "allowPlaintextInject": false
     }
   },
@@ -247,5 +251,7 @@
   "disableCommandPluginSources": true,
   "isolatePeerMachines": true,
   // Hold messages from other sessions for review.
-  "crossSessionInbound": "hold"
+  "crossSessionInbound": "hold",
+  // Wait for a person. Do not continue unanswered questions.
+  "askUserQuestionTimeout": "never"
 }

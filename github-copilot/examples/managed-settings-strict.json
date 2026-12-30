@@ -39,6 +39,10 @@
       "gh": false
     }
   },
+  "telemetry": {
+    "captureContent": false,
+    "lockCaptureContent": true
+  },
   "remoteControl": {
     "mode": "disabled"
   },

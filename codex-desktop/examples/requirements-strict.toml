@@ -13,11 +13,18 @@ allow_remote_control = false
 # Local system requirements or macOS MDM only. Cloud policy ignores this key.
 cli_auth_credentials_store = "keyring"
 enforce_residency = "us"
+# Load hooks only from managed configuration.
+allow_managed_hooks_only = true
 
 # Disable all extended features
 [features]
 apps = false
-enable_mcp_apps = false
+plugins = false
+remote_plugin = false
+plugin_sharing = false
+skill_mcp_dependency_install = false
+# Persisted goals continue work without a new prompt.
+goals = false
 browser_use_external = false
 browser_use_full_cdp_access = false
 browser_use = false
@@ -36,6 +43,7 @@ allow_global_persistent_approval = false
 disable_auto_review = true
 
 [computer_use]
+allow_locked_computer_use = false
 default_app_access = "deny"
 allow_persistent_approval = false
 
@@ -77,6 +85,10 @@ prefix_rules = [
 # No MCP servers allowed
 # (empty mcp_servers table disables all MCP)
 [mcp_servers]
+
+# Block plugin marketplaces. Add approved entries under marketplaces.allowed_sources.
+[marketplaces]
+restrict_to_allowed_sources = true
 
 [feedback]
 enabled = false

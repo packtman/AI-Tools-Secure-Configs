@@ -18,6 +18,7 @@ This directory contains comprehensive, security-hardened configurations for **Go
 | `examples/settings-strict.json` | **Strict** — Maximum lockdown (regulated environments) |
 | `examples/settings-moderate.json` | **Moderate** — Balanced security for enterprise teams |
 | `examples/settings-baseline.json` | **Baseline** — Essential security (startups, individual devs) |
+| `examples/admin-policy-{strict,moderate,baseline}.toml` | Admin policy rules for shell, file and MCP tools |
 | `examples/system-settings-enterprise.json` | System-level override file for enterprise deployment |
 | `examples/system-defaults-enterprise.json` | System-level defaults file |
 | `examples/deployment-guide.md` | Multi-platform deployment guide |
@@ -62,6 +63,18 @@ Gemini CLI provides two mechanisms for controlling which tools the AI can use:
 | `tools.sandbox` | Isolation | Execute tools in Docker/Podman sandbox |
 
 **Security recommendation:** Use `tools.core` (allowlist) over `tools.exclude` (blocklist).
+
+### Admin Policy Rules
+
+Copy one `admin-policy-*.toml` file to the admin policy directory. It takes priority over user rules.
+
+| OS | Directory | Required ownership |
+|----|-----------|--------------------|
+| macOS | `/Library/Application Support/GeminiCli/policies` | Owned by root, not writable by group or others |
+| Linux | `/etc/gemini-cli/policies` | Owned by root, not writable by group or others |
+| Windows | `C:\ProgramData\gemini-cli\policies` | No write access for `Users` or `Everyone` |
+
+Gemini CLI ignores the directory if ownership is wrong, so test a denied command after you deploy.
 
 ### MCP Server Governance
 
@@ -138,7 +151,7 @@ The existing `google-gemini/` directory covers Gemini API safety settings and GC
 - [ ] Set `telemetry.logPrompts = false` to avoid capturing sensitive prompts
 - [ ] Set `privacy.usageStatisticsEnabled = false` unless explicitly approved
 - [ ] Configure telemetry to point at your OTLP collector if audit logging is needed
-- [ ] Disable auto-updates if IT needs to test versions: `general.disableAutoUpdate = true`
+- [ ] Disable auto-updates if IT needs to test versions: `general.enableAutoUpdate = false`
 
 ### Phase 3: Project-Level Controls
 - [ ] Deploy `.gemini/settings.json` to repositories with project-specific restrictions

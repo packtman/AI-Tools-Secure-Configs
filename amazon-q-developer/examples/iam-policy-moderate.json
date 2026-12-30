@@ -37,6 +37,17 @@
         "codewhisperer:UpdateProfile"
       ],
       "Resource": "*"
+    },
+    {
+      "Sid": "DenyActionsOnBehalfOfUser",
+      "Effect": "Deny",
+      "Action": [
+        "q:PassRequest",
+        "q:UsePlugin",
+        "qdeveloper:StartAgentSession",
+        "qdeveloper:TransformCode"
+      ],
+      "Resource": "*"
     }
   ]
 }

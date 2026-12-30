@@ -81,6 +81,14 @@
     "learningMode": "deny"
   },
 
+  // WHAT: Keeps prompts, responses and tool content out of telemetry, and stops local settings from adding them.
+  // WHY: Exported content can include source code and credentials. This does not turn telemetry on.
+  // BREAKS IF REMOVED: A user can enable content capture in local settings.
+  "telemetry": {
+    "captureContent": false,
+    "lockCaptureContent": true
+  },
+
   // WHAT: Allows remote control of sessions on this device only from an SSO-authorized client for the listed orgs.
   // WHY: Moderate permits remote pairing for support workflows, but only after SSO for the enterprise org.
   // BREAKS IF githubDotComOrganizations IS WRONG: Remote control fails for every user, or the wrong org is trusted.

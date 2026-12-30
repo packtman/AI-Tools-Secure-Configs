@@ -66,6 +66,15 @@
         "qdeveloper:*"
       ],
       "Resource": "*"
+    },
+    {
+      "Sid": "DenyActionsOnBehalfOfUser",
+      "Effect": "Deny",
+      "Action": [
+        "q:PassRequest",
+        "q:UsePlugin"
+      ],
+      "Resource": "*"
     }
   ]
 }

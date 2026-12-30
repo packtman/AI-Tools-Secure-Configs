@@ -45,7 +45,7 @@
     },
     "allowManagedPermissionRulesOnly": true,
     "allowManagedMcpServersOnly": true,
-    "allowManagedPluginsOnly": true,
+    "strictKnownMarketplaces": [],
     "channelsEnabled": false,
     "forceRemoteSettingsRefresh": true,
     "claudeMd": "Follow security guidelines. Never commit secrets. Use approved package registries only.",

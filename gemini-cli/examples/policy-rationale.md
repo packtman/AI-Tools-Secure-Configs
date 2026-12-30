@@ -139,9 +139,9 @@ Every setting below explains **what it does**, **why you should care**, and **th
 
 ---
 
-## `general.disableAutoUpdate`
+## `general.enableAutoUpdate`
 
-**What it does:** Prevents Gemini CLI from automatically downloading and installing updates.
+**What it does:** Controls whether Gemini CLI installs updates automatically.
 
 **Why it matters:** Auto-updates ensure security patches but bypass IT testing and approval processes.
 
@@ -167,6 +167,20 @@ Every setting below explains **what it does**, **why you should care**, and **th
 
 ---
 
+## Approval and secret handling
+
+| Setting | Strict | Moderate | Baseline | What it does |
+|---|---|---|---|---|
+| `security.disableYoloMode` | `true` | `true` | `true` | Blocks the mode that approves every tool call, even when started with a flag. |
+| `security.disableAlwaysAllow` | `true` | `true` | Unset | Removes "Always allow" from confirmation dialogs, so approvals don't accumulate. |
+| `security.environmentVariableRedaction.enabled` | `true` | `true` | Unset | Redacts environment variables that may hold secrets. Add exceptions under `allowed`. |
+
+## Admin policy files
+
+`admin-policy-strict.toml`, `admin-policy-moderate.toml` and `admin-policy-baseline.toml` add enforced allow, deny and ask rules on top of the settings file. Strict denies all shell commands, file changes and MCP tools, so it overrides the read-only shell commands listed in `settings-strict.json`. Moderate asks before each of these. In non-interactive runs, a rule that asks is treated as a denial.
+
+---
+
 ## Summary: Recommended Profiles
 
 ### Maximum Lockdown (Regulated)
@@ -178,7 +192,7 @@ Every setting below explains **what it does**, **why you should care**, and **th
   "security": { "auth": { "enforcedType": "oauth-personal" } },
   "telemetry": { "enabled": true, "logPrompts": false },
   "privacy": { "usageStatisticsEnabled": false },
-  "general": { "disableAutoUpdate": true }
+  "general": { "enableAutoUpdate": false }
 }
 ```
 

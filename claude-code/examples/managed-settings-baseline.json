@@ -74,7 +74,6 @@
   "allowManagedPermissionRulesOnly": false,
   "allowManagedHooksOnly": false,
   "allowManagedMcpServersOnly": false,
-  "allowManagedPluginsOnly": false,
   "disableRemoteControl": false,
   "disableWorkflows": false,
   "disableAgentView": false,
