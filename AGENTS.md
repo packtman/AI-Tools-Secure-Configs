@@ -53,7 +53,7 @@ bash -n path/to/script.sh
 
 - JSONC files (`.jsonc`) are commented copies of the `.json` file beside them. Change both together. `validate_configs.py` fails if they differ.
 - Before adding a setting, confirm its name in the vendor documentation and link it in the pull request.
-- This repo is a reference that people read and adapt. Do not add install commands, download steps or scripts that fetch configs from it.
+- This repo is a set of security guidelines that people read and adapt. Do not add install commands, download steps or scripts that fetch configs from it.
 - Open one pull request per change. Check open pull requests first and update an existing one instead of opening a similar one.
 - Add user-visible changes to `CHANGELOG.md` under the current month.
 - The `claude-code/CLAUDE.md` file is a security instructions template (not project documentation for this repo itself).

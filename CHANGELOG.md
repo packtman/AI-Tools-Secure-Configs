@@ -1,6 +1,6 @@
 # Changelog
 
-Changes to configurations, guides and tooling, newest first. Use it to decide whether your own policy needs a review. This repo is a reference, so it has no releases to install.
+Changes to configurations, guides and tooling, newest first. Use it to decide whether your own policy needs a review. These are guidelines, so there are no releases to install.
 
 ## December 2026
 
@@ -13,7 +13,7 @@ Changes to configurations, guides and tooling, newest first. Use it to decide wh
 ### Changed
 
 - Each tool's README opens with its status, how its tier files are used, and what was last verified.
-- The main page presents the repo as a reference to read and adapt, with no install steps.
+- The main page presents the repo as security guidelines, with no install steps.
 - Configs that no product loads are marked as reference checklists, in place of a placeholder schema address.
 - Windsurf documentation uses the new name, Devin Desktop, and its current policy paths.
 - Retired Claude and OpenAI model names are replaced.
