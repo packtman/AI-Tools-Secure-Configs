@@ -2,7 +2,7 @@
 
 ## Cursor Cloud specific instructions
 
-This is a **documentation and configuration reference repository** (AI-Secure-Configs). It contains security-hardened configuration templates and deployment guides for AI coding tools. There is no runnable application, no build system, and no package dependencies.
+This is a **documentation and configuration reference repository** (AI Tools Secure Configs). It contains security-hardened configuration templates and deployment guides for AI coding tools. There is no runnable application, no build system, and no package dependencies.
 
 ### Repository structure
 
@@ -11,9 +11,9 @@ Each top-level directory (e.g. `claude-code/`, `cursor/`, `github-copilot/`) pro
 ### File types
 
 - `.md` — Documentation and deployment checklists
-- `.json` / `.jsonc` — Configuration templates (70 JSON + 4 JSONC files)
-- `.yaml` / `.yml` — Configuration templates (10 files)
-- `.toml` — Configuration templates (14 files)
+- `.json` / `.jsonc` — Configuration templates
+- `.yaml` / `.yml` — Configuration templates
+- `.toml` — Configuration templates
 - `.sh` — Example hook scripts in `claude-code/examples/hook-scripts/`
 - `.mdc` — Cursor rule files
 
@@ -51,6 +51,9 @@ bash -n path/to/script.sh
 
 ### Notes
 
-- JSONC files (`.jsonc`) contain comments and cannot be validated with standard JSON parsers; they are documentation-oriented config examples.
+- JSONC files (`.jsonc`) are commented copies of the `.json` file beside them. Change both together. `validate_configs.py` fails if they differ.
+- Before adding a setting, confirm its name in the vendor documentation and link it in the pull request.
+- Open one pull request per change. Check open pull requests first and update an existing one instead of opening a similar one.
+- Add user-visible changes to `CHANGELOG.md` under Unreleased.
 - The `claude-code/CLAUDE.md` file is a security instructions template (not project documentation for this repo itself).
 - `.github/workflows/validate.yml` runs both checks on every pull request and on pushes to `main`. `config-discovery.yml` is started manually.

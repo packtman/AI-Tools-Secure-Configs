@@ -18,6 +18,9 @@ For a new tool or a change to a tier's defaults, open an issue first so the appr
 3. Update the tool's rationale document: what the setting does, the threat it addresses and what goes wrong without it.
 4. Use placeholders for hostnames, organization names and identities. Never commit real credentials.
 
+5. If the file has a commented `.jsonc` copy, change both.
+6. Add a line to `CHANGELOG.md` under Unreleased.
+
 ## Adding a tool
 
 Create a folder with:
@@ -38,6 +41,6 @@ python3 automation/validate_configs.py
 python3 automation/check_review_policy.py
 ```
 
-The first command after the install checks that configs parse and links resolve. The second runs the policy regression tests. Both also run on every pull request.
+The first command after the install checks that configs parse, commented copies match and links resolve. The second runs the policy regression tests. Both also run on every pull request.
 
 Contributions are licensed under the [MIT License](LICENSE).

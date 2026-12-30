@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that every config parses and every relative Markdown link resolves.
+"""Check that configs parse, commented copies match and relative links resolve.
 
 Run from anywhere: python3 automation/validate_configs.py
 Needs Python 3.11+ and PyYAML.
@@ -24,7 +24,9 @@ FENCE = re.compile(r"^(```|~~~).*?^\1", re.M | re.S)
 
 def check_config(path):
     text = path.read_text(encoding="utf-8")
-    if path.suffix == ".json":
+    if path.suffix == ".jsonc":
+        check_commented_copy(path)
+    elif path.suffix == ".json":
         json.loads(text)
     elif path.suffix == ".toml":
         tomllib.loads(text)
@@ -34,6 +36,21 @@ def check_config(path):
         result = subprocess.run(["bash", "-n", str(path)], capture_output=True, text=True)
         if result.returncode:
             raise ValueError(result.stderr.strip())
+
+
+def load_plain(text):
+    """Parse JSON or JSONC, ignoring whole-line comments and top-level _ keys."""
+    lines = (line for line in text.splitlines() if not line.lstrip().startswith("//"))
+    data = json.loads("\n".join(lines))
+    return {key: value for key, value in data.items() if not key.startswith("_")}
+
+
+def check_commented_copy(path):
+    plain = path.with_suffix(".json")
+    if not plain.exists():
+        raise ValueError(f"no matching {plain.name}")
+    if load_plain(path.read_text(encoding="utf-8")) != load_plain(plain.read_text(encoding="utf-8")):
+        raise ValueError(f"differs from {plain.name}")
 
 
 def broken_links(path):
@@ -60,7 +77,7 @@ def main():
         path = ROOT / name
         if not path.is_file():
             continue
-        if path.suffix in {".json", ".toml", ".yaml", ".yml", ".sh"}:
+        if path.suffix in {".json", ".jsonc", ".toml", ".yaml", ".yml", ".sh"}:
             configs += 1
             try:
                 check_config(path)

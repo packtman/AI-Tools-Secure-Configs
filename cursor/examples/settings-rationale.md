@@ -1,6 +1,6 @@
 # Cursor Security Settings — Complete Rationale Guide
 
-This document provides the definitive security reasoning behind every setting in the AI-Secure-Configs Cursor configuration. For each setting, it explains what it does, why it matters, the recommended value across three environment tiers, and the consequences of misconfiguration.
+This document provides the definitive security reasoning behind every setting in the AI Tools Secure Configs Cursor configuration. For each setting, it explains what it does, why it matters, the recommended value across three environment tiers, and the consequences of misconfiguration.
 
 ## Environment Tiers
 
