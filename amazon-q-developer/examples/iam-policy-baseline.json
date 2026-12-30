@@ -1,6 +1,5 @@
 {
   "Version": "2012-10-17",
-  "_comment": "BASELINE — Broad Q developer access with essential guardrails. Suitable for startups and individual developers.",
   "Statement": [
     {
       "Sid": "AllowQFullDeveloperAccess",

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ai-secure-configs.example/schemas/openai/org-policy.json",
+  "_usage": "Reference checklist. The product does not load this file. Apply the values through OpenAI Platform settings and Admin API.",
   "_comment": "STRICT OpenAI organization policy. Maximum access control, IP allowlisting, MFA enforced, tight spending limits. Use for regulated industries.",
 
   "organization": {
@@ -28,7 +28,7 @@
   "spending_limit_usd": 1000,
 
   "allowed_models": [
-    "gpt-4o-mini"
+    "gpt-6-luna"
   ],
 
   "content_filtering": {

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ai-secure-configs.example/schemas/claude-api/org-policy.json",
+  "_usage": "Reference checklist. The product does not load this file. Apply the values through Claude Console and Admin API.",
   "_comment": "STRICT Claude API organization policy. Maximum access control, tight rate limits, and aggressive spend caps. Use for regulated industries with compliance requirements.",
 
   "organization": {
@@ -31,7 +31,7 @@
     "notification_emails": ["security@acme.com", "finops@acme.com"]
   },
 
-  "allowed_models": ["claude-sonnet-4-20250514", "claude-haiku-4-20250414"],
+  "allowed_models": ["claude-sonnet-5-5", "claude-haiku-5-5"],
 
   "data_controls": {
     "zero_data_retention": true,

@@ -139,7 +139,7 @@ jobs:
             Leave file changes unstaged. The workflow commits after you finish.
           claude_args: |
             --max-turns 60
-            --model claude-sonnet-4-20250514
+            --model claude-sonnet-5-5
             --allowedTools "Read,Edit,Write,MultiEdit,WebFetch,Bash(git diff *),Bash(git status *),Bash(python3 *),Bash(yamllint *),Bash(bash -n *)"
 
       - name: Commit agent changes

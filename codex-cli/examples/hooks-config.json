@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ai-secure-configs.example/schemas/codex-cli/hooks-config.json",
+  "_usage": "Reference example. Codex does not load this file as written. Adapt the commands to the hooks format in the Codex documentation.",
   "_comment": "Example Codex CLI hooks configuration for security enforcement. Deploy alongside your .codex/config.toml.",
 
   "hooks": {

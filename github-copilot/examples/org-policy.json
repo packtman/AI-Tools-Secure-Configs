@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ai-secure-configs.example/schemas/github-copilot/org-policy.json",
+  "_usage": "Reference checklist. The product does not load this file. Apply the values through GitHub enterprise and organization Copilot settings.",
   "_comment": "Reference document for GitHub Copilot organization/enterprise policy settings. Configure via Enterprise Settings → AI Controls tab (Copilot, Agents, MCP) and Organization Settings → Copilot.",
 
   "organization": "acme-corp",

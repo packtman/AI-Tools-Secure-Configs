@@ -10,4 +10,4 @@ sandbox_mode = "workspace-write"
 approval_policy = "on-request"
 
 # Project-specific model pinning.
-model = "o4-mini"
+model = "gpt-5.6-terra"

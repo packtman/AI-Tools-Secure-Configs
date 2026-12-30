@@ -1,6 +1,13 @@
-# Windsurf (Codeium) — Secure Admin Configuration
+# Devin Desktop (formerly Windsurf): Secure Admin Configuration
 
-This directory contains security-hardened configurations for **Windsurf** (formerly Codeium), targeting administrators who need to enforce enterprise policies, RBAC, and governance controls.
+| At a glance | |
+|---|---|
+| **Status** | Active. [Renamed Devin Desktop](https://devin.ai/blog/windsurf-is-now-devin-desktop) on June 2, 2026. |
+| **Tier files** | Reference. Apply the values through the admin portal and [device policies](#enterprise-policies). |
+| **Last verified** | Policy paths checked against the vendor guide on December 30, 2026 |
+| **Roll back** | Restore the previous values, then confirm the change took effect. |
+
+This directory contains security-hardened configurations for **Devin Desktop**, the product Cognition renamed from Windsurf on June 2, 2026, targeting administrators who need to enforce enterprise policies, RBAC, and governance controls.
 
 ## What Is Covered
 
@@ -20,9 +27,11 @@ This directory contains security-hardened configurations for **Windsurf** (forme
 ### Enterprise Policies
 
 Windsurf supports centralized policy management via:
-- **Windows:** Registry policies at `Software\Policies\Windsurf\{ProductName}`
-- **macOS:** Configuration profiles via MDM
-- **Linux:** JSON policy files
+- **Windows:** Registry policies at `Software\Policies\Windsurf\Devin`. Releases before the rename used `Software\Policies\Windsurf\Windsurf`.
+- **macOS:** Configuration profiles via MDM. A sample ships in `Devin.app/Contents/Resources/app/policies`.
+- **Linux:** `/etc/vscode/policy.json`
+
+On devices, `AllowedExtensions` is a JSON string of publisher names, such as `{"github": true, "ms-python": true}`. The tier files list extension IDs, so convert them before you deploy. See the [vendor policy guide](https://docs.devin.ai/desktop/enterprise-policies).
 
 Policies can control extension allowlists, update modes, and feature access.
 

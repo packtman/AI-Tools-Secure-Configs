@@ -57,7 +57,7 @@ client = httpx.Client(
 response = client.post(
     "https://api.openai.com/v1/chat/completions",
     headers={"Authorization": f"Bearer {api_key}"},
-    json={"model": "gpt-4o", "messages": [{"role": "user", "content": "Hello"}]}
+    json={"model": "gpt-6-luna", "messages": [{"role": "user", "content": "Hello"}]}
 )
 ```
 

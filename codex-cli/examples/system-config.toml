@@ -13,7 +13,7 @@ approvals_reviewer = "auto_review"
 cli_auth_credentials_store = "keyring"
 
 # Default model.
-model = "o4-mini"
+model = "gpt-5.6-terra"
 
 # Disable network in workspace-write sandbox mode at the system level.
 [sandbox_workspace_write]

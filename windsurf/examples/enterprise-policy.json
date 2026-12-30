@@ -1,6 +1,6 @@
 {
-  "$schema": "https://ai-secure-configs.example/schemas/windsurf/enterprise-policy.json",
-  "_comment": "Windsurf enterprise policy. Deploy via registry (Windows), MDM profile (macOS), or /etc/windsurf/policy.json (Linux). Configure admin-level controls in Admin Portal.",
+  "_usage": "Reference checklist. The product does not load this file. Apply the values through Devin Desktop admin portal and device policies.",
+  "_comment": "Windsurf enterprise policy. Deploy via registry (Windows), MDM profile (macOS), or /etc/vscode/policy.json (Linux). Configure admin-level controls in Admin Portal.",
 
   "AllowedExtensions": [
     "esbenp.prettier-vscode",

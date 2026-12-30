@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ai-secure-configs.example/schemas/openai/org-rbac-policy.json",
+  "_usage": "Reference checklist. The product does not load this file. Apply the values through OpenAI Platform settings and Admin API.",
   "_comment": "Example RBAC and project structure for OpenAI organization. Use as a reference when provisioning via the Admin API.",
 
   "organization": {

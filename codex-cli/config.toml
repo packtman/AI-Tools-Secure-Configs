@@ -13,7 +13,7 @@ approvals_reviewer = "auto_review"
 cli_auth_credentials_store = "keyring"
 
 # Model selection — pin to a specific model to prevent drift.
-model = "o4-mini"
+model = "gpt-5.6-terra"
 
 # Sandbox network settings — disabled by default for security.
 [sandbox_workspace_write]

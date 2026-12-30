@@ -1,5 +1,12 @@
 # Claude Code — Secure Admin Configuration
 
+| At a glance | |
+|---|---|
+| **Status** | Active |
+| **Tier files** | Deployable. Copy a `managed-settings-*.json` file to the [managed settings path](#managed-settings-deployment). |
+| **Last verified** | Setting names checked against the vendor reference on December 30, 2026 |
+| **Roll back** | Restore the previous policy, restart the client, then confirm the change took effect. |
+
 This directory contains comprehensive, security-hardened configurations for **Claude Code** (Anthropic's AI coding agent), targeting organization administrators who need to enforce safe tool usage, permission boundaries, sandbox isolation, MCP governance, hooks-based audit logging, and compliance policies.
 
 ## Review defaults

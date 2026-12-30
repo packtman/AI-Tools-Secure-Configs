@@ -13,7 +13,6 @@ Do not stop after updating source snapshots or reports. If an upstream source in
 - GitHub Copilot
 - Codex CLI
 - Codex Desktop
-- Continue.dev
 - Windsurf
 - Tabnine
 - Amazon Q Developer

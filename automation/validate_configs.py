@@ -26,6 +26,8 @@ def check_config(path):
     text = path.read_text(encoding="utf-8")
     if path.suffix == ".json":
         json.loads(text)
+        if "ai-secure-configs.example" in text:
+            raise ValueError("placeholder schema address; use _usage to say how the file is applied")
     elif path.suffix == ".toml":
         tomllib.loads(text)
     elif path.suffix in {".yaml", ".yml"}:

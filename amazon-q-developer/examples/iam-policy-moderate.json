@@ -1,6 +1,5 @@
 {
   "Version": "2012-10-17",
-  "_comment": "MODERATE — Standard developer access to Q features. Region-locked. Admin actions denied. Use for enterprise development teams.",
   "Statement": [
     {
       "Sid": "AllowQDeveloperUse",

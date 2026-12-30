@@ -6,7 +6,7 @@ sandbox_mode = "workspace-write"
 approval_policy = "on-request"
 approvals_reviewer = "auto_review"
 cli_auth_credentials_store = "keyring"
-model = "o4-mini"
+model = "gpt-5.6-terra"
 
 [sandbox_workspace_write]
 network_access = false

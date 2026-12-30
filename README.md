@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/packtman/AI-Tools-Secure-Configs/actions/workflows/validate.yml"><img src="https://github.com/packtman/AI-Tools-Secure-Configs/actions/workflows/validate.yml/badge.svg?branch=main" alt="Validate configs"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
-  <a href="#supported-tools"><img src="https://img.shields.io/badge/tools-14-0f766e" alt="14 tools covered"></a>
+  <a href="#supported-tools"><img src="https://img.shields.io/badge/tools-13-0f766e" alt="13 tools covered"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen" alt="Pull requests welcome"></a>
 </p>
 
@@ -19,7 +19,7 @@
 
 # AI Tools Secure Configs
 
-Security-hardened configurations for 14 AI tools, from Claude Code, Cursor and GitHub Copilot to the OpenAI and Claude APIs. They are written for the IT, security and platform teams who decide what an AI agent may read, run and send.
+Security-hardened configurations for 13 AI tools, from Claude Code, Cursor and GitHub Copilot to the OpenAI and Claude APIs. They are written for the IT, security and platform teams who decide what an AI agent may read, run and send.
 
 - **Three tiers for every tool.** Pick Strict, Moderate or Baseline and adapt from there.
 - **Reasons, not just settings.** Each tool has a rationale document covering what a setting does, the threat it addresses and what goes wrong without it.
@@ -75,14 +75,13 @@ Start with **Moderate** for routine development. Tiers behave differently across
 |---|---|---|---|---|
 | [**Claude Code**](claude-code/) | Managed settings, permissions, sandbox, hooks, MCP | [managed settings](claude-code/examples/managed-settings-strict.json) | [managed settings](claude-code/examples/managed-settings-moderate.json) | [managed settings](claude-code/examples/managed-settings-baseline.json) |
 | [**OpenAI Codex CLI**](codex-cli/) | Sandbox modes, approval policies, hooks | [config](codex-cli/examples/config-strict.toml) | [config](codex-cli/examples/config-moderate.toml) | [config](codex-cli/examples/config-baseline.toml) |
-| [**OpenAI Codex Desktop**](codex-desktop/) | Client config, managed requirements, MDM | [config](codex-desktop/examples/config-strict.toml)<br>[requirements](codex-desktop/examples/requirements-strict.toml) | [config](codex-desktop/examples/config-moderate.toml)<br>[requirements](codex-desktop/examples/requirements-moderate.toml) | [config](codex-desktop/examples/config-baseline.toml)<br>[requirements](codex-desktop/examples/requirements-baseline.toml) |
+| [**OpenAI Codex Desktop**](codex-desktop/) (now in the ChatGPT app) | Client config, managed requirements, MDM | [config](codex-desktop/examples/config-strict.toml)<br>[requirements](codex-desktop/examples/requirements-strict.toml) | [config](codex-desktop/examples/config-moderate.toml)<br>[requirements](codex-desktop/examples/requirements-moderate.toml) | [config](codex-desktop/examples/config-baseline.toml)<br>[requirements](codex-desktop/examples/requirements-baseline.toml) |
 | [**Cursor**](cursor/) | Permissions, sandbox, team policy, rules | [permissions](cursor/examples/permissions-strict.json)<br>[sandbox](cursor/examples/sandbox-strict.json)<br>[enterprise policy](cursor/examples/enterprise-policy-strict.json) | [permissions](cursor/examples/permissions-moderate.json)<br>[sandbox](cursor/examples/sandbox-moderate.json)<br>[enterprise policy](cursor/examples/enterprise-policy-moderate.json) | [permissions](cursor/examples/permissions-baseline.json)<br>[sandbox](cursor/examples/sandbox-baseline.json)<br>[enterprise policy](cursor/examples/enterprise-policy-baseline.json) |
 | [**GitHub Copilot**](github-copilot/) | Managed settings, org policy, content exclusion | [managed settings](github-copilot/examples/managed-settings-strict.json)<br>[org policy](github-copilot/examples/org-policy-strict.json) | [managed settings](github-copilot/examples/managed-settings-moderate.json)<br>[org policy](github-copilot/examples/org-policy-moderate.json) | [managed settings](github-copilot/examples/managed-settings-baseline.json)<br>[org policy](github-copilot/examples/org-policy-baseline.json) |
 | [**Google Gemini CLI**](gemini-cli/) | Tool restrictions, sandbox, MCP | [settings](gemini-cli/examples/settings-strict.json) | [settings](gemini-cli/examples/settings-moderate.json) | [settings](gemini-cli/examples/settings-baseline.json) |
-| [**Windsurf**](windsurf/) | Enterprise policy, Cascade Hooks, RBAC | [enterprise policy](windsurf/examples/enterprise-policy-strict.json) | [enterprise policy](windsurf/examples/enterprise-policy-moderate.json) | [enterprise policy](windsurf/examples/enterprise-policy-baseline.json) |
+| [**Devin Desktop**](windsurf/) (formerly Windsurf) | Enterprise policy, Cascade Hooks, RBAC | [enterprise policy](windsurf/examples/enterprise-policy-strict.json) | [enterprise policy](windsurf/examples/enterprise-policy-moderate.json) | [enterprise policy](windsurf/examples/enterprise-policy-baseline.json) |
 | [**Amazon Q Developer**](amazon-q-developer/) | IAM policies, SCPs, KMS encryption | [iam policy](amazon-q-developer/examples/iam-policy-strict.json) | [iam policy](amazon-q-developer/examples/iam-policy-moderate.json) | [iam policy](amazon-q-developer/examples/iam-policy-baseline.json) |
 | [**Tabnine Enterprise**](tabnine/) | Command permissions, workspace restrictions | [command permissions](tabnine/examples/command-permissions-strict.json) | [command permissions](tabnine/examples/command-permissions-moderate.json) | [command permissions](tabnine/examples/command-permissions-baseline.json) |
-| [**Continue.dev**](continue-dev/) | Config, permissions, secrets management | [config](continue-dev/examples/config-strict.yaml)<br>[permissions](continue-dev/examples/permissions-strict.yaml) | [config](continue-dev/examples/config-moderate.yaml)<br>[permissions](continue-dev/examples/permissions-moderate.yaml) | [config](continue-dev/examples/config-baseline.yaml)<br>[permissions](continue-dev/examples/permissions-baseline.yaml) |
 
 ### Desktop apps and API platforms
 
@@ -92,6 +91,26 @@ Start with **Moderate** for routine development. Tiers behave differently across
 | [**Anthropic Claude API**](claude-api/) | Workspace RBAC, rate limits, key policy | [org policy](claude-api/examples/org-policy-strict.json) | [org policy](claude-api/examples/org-policy-moderate.json) | [org policy](claude-api/examples/org-policy-baseline.json) |
 | [**OpenAI API Platform**](openai-platform/) | Org RBAC, content filters, network security | [org policy](openai-platform/examples/org-policy-strict.json) | [org policy](openai-platform/examples/org-policy-moderate.json) | [org policy](openai-platform/examples/org-policy-baseline.json) |
 | [**Google Gemini**](google-gemini/) | Safety settings, VPC controls, org policy | [safety settings](google-gemini/examples/safety-settings-strict.json) | [safety settings](google-gemini/examples/safety-settings-moderate.json) | [safety settings](google-gemini/examples/safety-settings-baseline.json) |
+
+### Tool status
+
+| Tool | Status | Tier files |
+|---|---|---|
+| Claude Code | Active | Deployable |
+| OpenAI Codex CLI | Active | Deployable |
+| OpenAI Codex Desktop | Merged into the ChatGPT desktop app, July 2026 | Deployable |
+| Cursor | Active | Deployable, except the enterprise policy |
+| GitHub Copilot | Active | Managed settings are deployable, org policy is a reference |
+| Google Gemini CLI | Enterprise and paid API keys only since June 2026 | Deployable |
+| Devin Desktop | Renamed from Windsurf, June 2026 | Reference |
+| Amazon Q Developer | IDE plugins and paid plans end April 30, 2027 | Deployable IAM policies |
+| Tabnine Enterprise | Active | Reference |
+| Claude Desktop | Active | MCP settings are deployable, policy keys are a reference |
+| Anthropic Claude API | Active | Reference |
+| OpenAI API Platform | Active | Reference |
+| Google Gemini | Active | Reference |
+
+**Deployable** files are read by the product. **Reference** files are checklists of values to set in an admin console, API or application. Each tool's README shows what was last verified and when.
 
 > [!NOTE]
 > Policy syntax differs between tools. Don't copy one tool's JSON into another.

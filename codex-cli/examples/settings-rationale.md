@@ -260,7 +260,7 @@ Specifies which OpenAI model the Codex CLI uses for code generation and reasonin
 
 | Factor | Explanation |
 |--------|-------------|
-| **Reproducibility** | Pinning to a specific model (e.g., `o4-mini`) ensures consistent behavior across runs. Unpinned configurations may silently switch to a newer model with different capabilities or behaviors. |
+| **Reproducibility** | Pinning to a specific model (e.g., `gpt-5.6-terra`) ensures consistent behavior across runs. Unpinned configurations may silently switch to a newer model with different capabilities or behaviors. |
 | **Security review** | Your security assessment applies to a specific model. A new model may have different safety characteristics, token limits, or tool-use capabilities. |
 | **Cost predictability** | Different models have different per-token costs. An automatic upgrade to a more expensive model causes unexpected cost increases. |
 | **Compliance** | Some regulatory frameworks require documenting which AI model is used. Drift breaks this documentation. |
@@ -270,7 +270,7 @@ Specifies which OpenAI model the Codex CLI uses for code generation and reasonin
 
 | Environment | Model | Rationale |
 |-------------|-------|-----------|
-| Production CI | Pinned (e.g., `o4-mini`) | Reproducibility and cost control |
+| Production CI | Pinned (e.g., `gpt-5.6-terra`) | Reproducibility and cost control |
 | Development | Pinned or latest | Developers may want latest capabilities |
 | Security-sensitive | Pinned + approved model list | Only models that have passed security review |
 

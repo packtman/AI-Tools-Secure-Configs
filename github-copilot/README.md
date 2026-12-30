@@ -1,5 +1,12 @@
 # GitHub Copilot — Secure Admin Configuration
 
+| At a glance | |
+|---|---|
+| **Status** | Active |
+| **Tier files** | `managed-settings-*.json` is deployable. `org-policy-*.json` is a reference for GitHub settings. |
+| **Last verified** | Sandbox, telemetry and remote control settings checked against the vendor reference on December 30, 2026 |
+| **Roll back** | Restore the previous policy, restart the client, then confirm the change took effect. |
+
 This directory contains security-hardened configurations for **GitHub Copilot** (Business and Enterprise), targeting organization and enterprise administrators who need to enforce content exclusion, network controls, and feature policies.
 
 ## Review and sandbox policy

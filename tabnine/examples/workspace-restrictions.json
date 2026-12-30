@@ -1,5 +1,5 @@
 {
-  "$schema": "https://ai-secure-configs.example/schemas/tabnine/workspace-restrictions.json",
+  "_usage": "Reference checklist. The product does not load this file. Apply the values through Tabnine Admin Console.",
   "_comment": "Workspace-scoped tool restrictions for Tabnine agents. These prevent access to sensitive paths outside the workspace.",
 
   "workspace_boundary": {

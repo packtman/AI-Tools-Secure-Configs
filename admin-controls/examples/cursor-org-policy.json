@@ -101,10 +101,9 @@
     "allowed_providers": ["anthropic", "openai"],
     "blocked_providers": ["xai"],
     "allowed_models": [
-      "claude-sonnet-4-*",
-      "claude-opus-4-*",
-      "gpt-4o",
-      "o3-*"
+      "claude-sonnet-5-5",
+      "claude-opus-5-5",
+      "gpt-6-luna"
     ],
     "blocked_models": []
   },
