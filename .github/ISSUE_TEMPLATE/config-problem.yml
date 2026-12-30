@@ -1,0 +1,30 @@
+name: Config problem
+description: A setting is wrong, outdated or doesn't work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: If this is a security bypass, follow SECURITY.md and leave the details out of this issue.
+  - type: input
+    id: file
+    attributes:
+      label: File
+      placeholder: claude-code/examples/managed-settings-moderate.json
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tool version and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Vendor documentation link
