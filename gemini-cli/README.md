@@ -66,7 +66,7 @@ Gemini CLI provides two mechanisms for controlling which tools the AI can use:
 
 ### Admin Policy Rules
 
-Copy one `admin-policy-*.toml` file to the admin policy directory. It takes priority over user rules.
+Use the `admin-policy-*.toml` files as a starting point for your own admin policy, which takes priority over user rules. Your reviewed file goes in this directory.
 
 | OS | Directory | Required ownership |
 |----|-----------|--------------------|
